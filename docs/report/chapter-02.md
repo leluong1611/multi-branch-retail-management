@@ -13,7 +13,21 @@ ACT-01 quản trị viên; ACT-02 quản lý toàn chuỗi; ACT-03 quản lý ch
 36 FR và 15 NFR được mô tả tại bộ đặc tả. Các nhóm chính gồm quản lý danh mục, kho, chuyển kho, bán hàng, khách hàng, điểm, báo cáo và quản trị. Yêu cầu phi chức năng gồm toàn vẹn, giao dịch, đồng thời, bảo mật, hiệu năng, sao lưu, triển khai và kiểm thử.
 
 ## 2.5. Use Case
-30 UC chia thành sáu nhóm chức năng. UC-27 sử dụng điểm thưởng mở rộng UC-23 thanh toán hóa đơn. Trigger tích điểm là xử lý nội bộ. Sơ đồ tổng quan và sáu sơ đồ chi tiết sẽ chèn sau khi xác minh bố cục và xuất ảnh.
+30 UC chia thành sáu nhóm chức năng. UC-27 sử dụng điểm thưởng mở rộng UC-23 thanh toán hóa đơn. Trigger tích điểm là xử lý nội bộ. Sơ đồ tổng quan và sáu sơ đồ chi tiết đã có bản SVG tạo từ ma trận quyền; cần kiểm tra trực quan trước khi chốt báo cáo.
+
+![Hình 2.1 – UCD-00](../design/images/UCD-00.svg)
+
+![Hình 2.2 – UCD-01](../design/images/UCD-01.svg)
+
+![Hình 2.3 – UCD-02](../design/images/UCD-02.svg)
+
+![Hình 2.4 – UCD-03](../design/images/UCD-03.svg)
+
+![Hình 2.5 – UCD-04](../design/images/UCD-04.svg)
+
+![Hình 2.6 – UCD-05](../design/images/UCD-05.svg)
+
+![Hình 2.7 – UCD-06](../design/images/UCD-06.svg)
 
 ## 2.6. Quy tắc và dữ liệu
 40 BR quy định tồn không âm, FEFO/FIFO, giá bán thống nhất, điểm thưởng và trả hàng. Tích một điểm trên mỗi 10.000 đồng thực trả, sử dụng một điểm tương đương 100 đồng. Thực trả 0 không cần phương thức thanh toán. 24 DR mô tả dữ liệu cần quản lý, chưa phải danh sách bảng vật lý.
