@@ -39,10 +39,18 @@
 | DEC-26 | Chuyển kho thiếu | Quản lý xác nhận hao hụt, ghi lý do, nhập thực nhận | Đã chốt |
 | DEC-27 | Lô không hạn | FIFO | Đã chốt |
 | DEC-28 | Lỗi CSDL sau nhận tiền | Thông báo, đối chiếu, hoàn tiền nếu không thể hoàn tất | Đã chốt |
+| DEC-29 | Business Rules | BR-01 đến BR-40 | Đã chốt |
+| DEC-30 | Nhận thừa | Ghi sai lệch, chưa hoàn tất đến khi đối chiếu đúng số gửi | Đã chốt |
+| DEC-31 | Lô cùng hạn | Ưu tiên nhập trước | Đã chốt |
+| DEC-32 | Quản lý hạn | Một loại quản lý hạn cho mỗi mặt hàng | Đã chốt |
+| DEC-33 | Thời hạn trả | Tối đa 72 giờ từ thanh toán thành công | Đã chốt |
+| DEC-34 | Điểm thu hồi | Số dư hiện tại cộng điểm được hoàn đủ thu hồi | Đã chốt |
+| DEC-35 | Ngày hết hạn | Không bán từ ngày hết hạn | Đã chốt |
+| DEC-36 | Thực trả 0 | Hoàn tất không thu tiền, không tích thêm điểm | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
-- Chi tiết BR: nhận thừa khi chuyển kho, thứ tự lô cùng hạn hoặc có và không có hạn, cách kiểm tra đủ điểm thu hồi, mốc thời gian và ngoại lệ thanh toán.
+- Yêu cầu dữ liệu và thiết kế lưu phương thức thanh toán khi thực trả 0.
 - Quan hệ Include khác nếu cần khi vẽ sơ đồ.
 - Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
