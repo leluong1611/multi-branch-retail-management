@@ -47,10 +47,18 @@
 | DEC-34 | Điểm thu hồi | Số dư hiện tại cộng điểm được hoàn đủ thu hồi | Đã chốt |
 | DEC-35 | Ngày hết hạn | Không bán từ ngày hết hạn | Đã chốt |
 | DEC-36 | Thực trả 0 | Hoàn tất không thu tiền, không tích thêm điểm | Đã chốt |
+| DEC-37 | Yêu cầu dữ liệu | DR-01 đến DR-24 | Đã chốt |
+| DEC-38 | Nhân viên | Chung thông tin với tài khoản | Đã chốt |
+| DEC-39 | Đơn vị tính | Một đơn vị cố định mỗi hàng | Đã chốt |
+| DEC-40 | Mã vạch | Không bắt buộc | Đã chốt |
+| DEC-41 | Thanh toán 0 đồng | Không cần phương thức | Đã chốt |
+| DEC-42 | Khách hàng | Họ tên, điện thoại và thông tin thành viên | Đã chốt |
+| DEC-43 | Danh mục | Cha – con | Đã chốt |
+| DEC-44 | Số lượng giao dịch | Số nguyên dương | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
-- Yêu cầu dữ liệu và thiết kế lưu phương thức thanh toán khi thực trả 0.
+- Thiết kế lưu lô qua nhiều lần nhập và cấu trúc dữ liệu chi tiết.
 - Quan hệ Include khác nếu cần khi vẽ sơ đồ.
 - Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
