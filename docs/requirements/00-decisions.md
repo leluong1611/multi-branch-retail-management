@@ -17,17 +17,25 @@
 | DEC-04 | Kiến trúc dữ liệu | Cơ sở dữ liệu tập trung | Đã chốt |
 | DEC-05 | Hệ quản trị CSDL | PostgreSQL | Đề xuất |
 | DEC-06 | Phát biểu bài toán | Nội dung bước 3 | Đã chốt |
-
 | DEC-07 | Mục tiêu hệ thống | OBJ-01 đến OBJ-12 và các tiêu chí đánh giá dự kiến | Đã chốt |
+| DEC-08 | Phạm vi hệ thống | SCP-01 đến SCP-12 và OUT-01 đến OUT-09 | Đã chốt |
+| DEC-09 | Hạn sử dụng | Quản lý theo lô hàng và hạn sử dụng | Đã chốt |
+| DEC-10 | Trả hàng | Hỗ trợ trả hàng và hoàn tiền | Đã chốt |
+| DEC-11 | Khuyến mãi | Không quản lý | Đã chốt |
+| DEC-12 | Điểm thưởng | Tích điểm và sử dụng điểm khi mua hàng | Đã chốt |
+| DEC-13 | Chuyển kho | Lập phiếu → Xuất chuyển → Đang vận chuyển → Xác nhận nhận hàng | Đã chốt |
+| DEC-14 | Thanh toán | Tiền mặt và chuyển khoản | Đã chốt |
+| DEC-15 | Giá bán | Thống nhất toàn chuỗi | Đã chốt |
+| DEC-16 | Cảnh báo tồn kho | Cảnh báo dưới mức tối thiểu | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
-- Phạm vi hệ thống.
 - Chính sách tích điểm thưởng.
 - Quy trình nhập, xuất và chuyển kho.
-- Phương thức thanh toán.
+- Quy trình xác nhận thanh toán.
 - Chính sách đổi trả hàng.
-- Quản lý hạn sử dụng.
+- Quy tắc chọn lô và xử lý hàng hết hạn.
+- Cách xác định ngưỡng tồn tối thiểu.
 - Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
 
