@@ -23,7 +23,7 @@ Actor chính: ACT-02.
 
 | Mã | Yêu cầu chức năng |
 |---|---|
-| FR-03 | Cho phép quản lý danh mục hàng hóa. |
+| FR-03 | Cho phép quản lý danh mục hàng hóa theo cấu trúc cha – con (DEC-43). |
 | FR-04 | Cho phép thêm, cập nhật, tìm kiếm và thay đổi trạng thái kinh doanh của hàng hóa. |
 | FR-05 | Cho phép quản lý giá bán thống nhất trên toàn chuỗi. |
 
@@ -87,7 +87,7 @@ Actor chính: ACT-05, ACT-03 đối với trường hợp ngoại lệ.
 | Mã | Yêu cầu chức năng |
 |---|---|
 | FR-21 | Cho phép tra cứu hàng hóa, lập hóa đơn và tính tổng tiền. |
-| FR-22 | Cho phép ghi nhận thanh toán bằng tiền mặt hoặc chuyển khoản, đồng thời cập nhật tồn kho khi giao dịch thành công. |
+| FR-22 | Cho phép ghi nhận thanh toán bằng tiền mặt hoặc chuyển khoản; thực trả 0 không cần phương thức thanh toán. Cập nhật tồn kho khi giao dịch thành công. |
 | FR-23 | Cho phép tra cứu hóa đơn và lịch sử bán hàng. |
 | FR-24 | Cho phép trả toàn bộ hóa đơn, hoàn tiền và điều chỉnh tồn kho, doanh thu, điểm thưởng theo quy định. |
 
@@ -148,4 +148,4 @@ Actor chính: ACT-01.
 |---|---|
 | FR-36 | Hỗ trợ quản trị viên thực hiện sao lưu và phục hồi cơ sở dữ liệu. |
 
-Sao lưu và phục hồi có thể thực hiện bằng công cụ quản trị CSDL hoặc script, không bắt buộc có giao diện riêng. Quyền cụ thể sẽ được xác định trong ma trận phân quyền. Các quy định nghiệp vụ đã chốt vẫn được áp dụng.
+Sao lưu và phục hồi có thể thực hiện bằng công cụ quản trị CSDL hoặc script, không bắt buộc có giao diện riêng. Quyền cụ thể theo 12-permission-matrix.md. Các quy định nghiệp vụ đã chốt vẫn được áp dụng.
