@@ -33,4 +33,7 @@ Khách hàng và nhà cung cấp không trực tiếp sử dụng phần mềm n
 | Báo cáo toàn chuỗi | ACT-02 |
 | Sao lưu, phục hồi | ACT-01 |
 
-Bảng trên mô tả trách nhiệm chính, không phải danh sách quyền truy cập đầy đủ. Quyền cụ thể sẽ được xác định ở phần ma trận phân quyền.
+Bảng trên mô tả trách nhiệm chính, không phải danh sách quyền truy cập đầy đủ. Quyền cụ thể xem 12-permission-matrix.md.
+
+
+Quyền thao tác và quyền chỉ xem áp dụng theo 12-permission-matrix.md (DEC-45). Danh sách Actor chính không bao gồm mọi quyền chỉ xem bổ sung. Quản lý chi nhánh nhận xác nhận hao hụt sau đối chiếu; nhân viên kho chỉ ghi sai lệch. Quản trị viên tạo tài khoản.
