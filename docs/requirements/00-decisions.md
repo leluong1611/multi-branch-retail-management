@@ -32,12 +32,14 @@
 | DEC-19 | Tác nhân | ACT-01 đến ACT-05 và phạm vi trách nhiệm dự kiến | Đã chốt |
 | DEC-20 | Yêu cầu chức năng | FR-01 đến FR-36 | Đã chốt |
 | DEC-21 | Yêu cầu phi chức năng | NFR-01 đến NFR-15 và tiêu chí kiểm tra dự kiến | Đã chốt |
+| DEC-22 | Danh sách Use Case | UC-01 đến UC-30 và cách phân nhóm | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
 - Chi tiết xác nhận thanh toán và các trường hợp ngoại lệ.
 - Điều kiện trả hàng, xử lý thiếu điểm và sai lệch chuyển kho.
 - Thứ tự chọn lô không có hạn sử dụng.
+- Quan hệ Include, Extend và đặc tả chi tiết Use Case.
 - Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
 
