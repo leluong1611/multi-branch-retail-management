@@ -1,65 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="612" viewBox="0 0 1110 612" font-family="Arial, sans-serif" fill="#172554" role="img">
-  <title>UCD-02 - Chi nhánh và hàng hóa</title>
-  <defs>
-    <marker id="extend-arrow" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#334155" />
-    </marker>
-  </defs>
-  <rect width="1110" height="612" fill="#ffffff" />
-  <rect x="305.0" y="26.0" width="775.0" height="518.0" fill="none" stroke="#64748b" />
-  <text x="692.5" y="53.0" text-anchor="middle" font-size="18" font-weight="bold">Chi nhánh và hàng hóa</text>
-  <path d="M152.0 122.0 H233 L525.0 97.0" fill="none" stroke="#334155" stroke-width="1.25" />
-  <path d="M152.0 234.0 H233 L525.0 97.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 122.0 H233 L525.0 197.0" fill="none" stroke="#334155" stroke-width="1.25" />
-  <path d="M152.0 234.0 H233 L525.0 197.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 346.0 H233 L525.0 197.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 458.0 H233 L525.0 197.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 122.0 H233 L525.0 297.0" fill="none" stroke="#334155" stroke-width="1.25" />
-  <path d="M152.0 234.0 H233 L525.0 297.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 346.0 H233 L525.0 297.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 458.0 H233 L525.0 297.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <path d="M152.0 122.0 H233 L525.0 397.0" fill="none" stroke="#334155" stroke-width="1.25" />
-  <path d="M152.0 122.0 H233 L525.0 497.0" fill="none" stroke="#334155" stroke-width="1.25" />
-  <path d="M152.0 234.0 H233 L525.0 497.0" fill="none" stroke="#334155" stroke-width="1.25" />
-  <path d="M152.0 346.0 H233 L525.0 497.0" fill="none" stroke="#64748b" stroke-width="1.25" stroke-dasharray="5 4" />
-  <g stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round">
-    <circle cx="130.0" cy="102.0" r="7" />
-    <path d="M130.0 109.0 v24 m-19 -14 h38 M130.0 133.0 l-15 16 m15 -16 l15 16" />
-  </g>
-  <text x="130.0" y="167.0" text-anchor="middle" font-size="12" font-weight="bold">ACT-02</text>
-  <text x="130.0" y="184.0" text-anchor="middle" font-size="14">Quản lý toàn chuỗi</text>
-  <g stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round">
-    <circle cx="130.0" cy="214.0" r="7" />
-    <path d="M130.0 221.0 v24 m-19 -14 h38 M130.0 245.0 l-15 16 m15 -16 l15 16" />
-  </g>
-  <text x="130.0" y="279.0" text-anchor="middle" font-size="12" font-weight="bold">ACT-03</text>
-  <text x="130.0" y="296.0" text-anchor="middle" font-size="14">Quản lý chi nhánh</text>
-  <g stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round">
-    <circle cx="130.0" cy="326.0" r="7" />
-    <path d="M130.0 333.0 v24 m-19 -14 h38 M130.0 357.0 l-15 16 m15 -16 l15 16" />
-  </g>
-  <text x="130.0" y="391.0" text-anchor="middle" font-size="12" font-weight="bold">ACT-04</text>
-  <text x="130.0" y="408.0" text-anchor="middle" font-size="14">Nhân viên kho</text>
-  <g stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round">
-    <circle cx="130.0" cy="438.0" r="7" />
-    <path d="M130.0 445.0 v24 m-19 -14 h38 M130.0 469.0 l-15 16 m15 -16 l15 16" />
-  </g>
-  <text x="130.0" y="503.0" text-anchor="middle" font-size="12" font-weight="bold">ACT-05</text>
-  <text x="130.0" y="520.0" text-anchor="middle" font-size="14">Nhân viên bán hàng</text>
-  <ellipse cx="724.0" cy="97.0" rx="199.0" ry="38.0" fill="#eff6ff" stroke="#475569" />
-  <text x="724.0" y="91.0" text-anchor="middle" font-size="12" font-weight="bold">UC-07</text>
-  <text x="724.0" y="112.0" text-anchor="middle" font-size="14">Quản lý chi nhánh</text>
-  <ellipse cx="724.0" cy="197.0" rx="199.0" ry="38.0" fill="#eff6ff" stroke="#475569" />
-  <text x="724.0" y="191.0" text-anchor="middle" font-size="12" font-weight="bold">UC-08</text>
-  <text x="724.0" y="212.0" text-anchor="middle" font-size="14">Quản lý danh mục hàng hóa</text>
-  <ellipse cx="724.0" cy="297.0" rx="199.0" ry="38.0" fill="#eff6ff" stroke="#475569" />
-  <text x="724.0" y="291.0" text-anchor="middle" font-size="12" font-weight="bold">UC-09</text>
-  <text x="724.0" y="312.0" text-anchor="middle" font-size="14">Quản lý hàng hóa</text>
-  <ellipse cx="724.0" cy="397.0" rx="199.0" ry="38.0" fill="#eff6ff" stroke="#475569" />
-  <text x="724.0" y="391.0" text-anchor="middle" font-size="12" font-weight="bold">UC-10</text>
-  <text x="724.0" y="412.0" text-anchor="middle" font-size="14">Cập nhật giá bán</text>
-  <ellipse cx="724.0" cy="497.0" rx="199.0" ry="38.0" fill="#eff6ff" stroke="#475569" />
-  <text x="724.0" y="491.0" text-anchor="middle" font-size="12" font-weight="bold">UC-11</text>
-  <text x="724.0" y="512.0" text-anchor="middle" font-size="14">Quản lý nhà cung cấp</text>
-  <text x="692.5" y="574.0" text-anchor="middle" font-size="13" fill="#475569">Nét đứt giữa Actor và UC: chỉ xem. Phạm vi theo ma trận phân quyền.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="673" viewBox="0 0 1100 673" role="img" font-family="Arial, sans-serif">
+  <title>Chuỗi bán lẻ đa chi nhánh — Chi nhánh và hàng hóa</title>
+  <rect width="1100" height="673" fill="#fff" />
+  <rect x="214" y="79" width="672" height="530" fill="#fff" stroke="#91a6bd" stroke-width="1.4" />
+  <text x="550" y="43" text-anchor="middle" font-size="25" fill="#18283e" font-weight="700">Chuỗi bán lẻ đa chi nhánh</text>
+  <text x="550" y="108" text-anchor="middle" font-size="18" fill="#18283e" font-weight="700">Chi nhánh và hàng hóa</text>
+  <path id="e1_7" d="M128 288 L153 278.0 H198 L360.0 155.0 H385.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_7" d="M972 288 L947 280.5 H902 L740.0 155.0 H715.0" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e1_8" d="M128 288 L153 293.0 H198 L360.0 449.0 H387.75" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_8" d="M972 288 L947 290.5 H902 L740.0 449.0 H712.25" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e3_8" d="M972 422 L947 422.0 H902 L740.0 461.0 H712.25" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e4_8" d="M128 422 L153 419.5 H198 L360.0 461.0 H387.75" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e1_9" d="M128 288 L153 298.0 H198 L360.0 549.0 H387.75" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_9" d="M972 288 L947 295.5 H902 L740.0 549.0 H712.25" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e3_9" d="M972 422 L947 427.0 H902 L740.0 561.0 H712.25" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e4_9" d="M128 422 L153 424.5 H198 L360.0 561.0 H387.75" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e1_10" d="M128 288 L153 283.0 H198 L360.0 255.0 H385.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e1_11" d="M128 288 L153 288.0 H198 L360.0 355.0 H385.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_11" d="M972 288 L947 285.5 H902 L740.0 349.0 H712.25" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e3_11" d="M972 422 L947 417.0 H902 L740.0 361.0 H712.25" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <ellipse cx="550" cy="155" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="150" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-07</text>
+  <text x="550" y="172" text-anchor="middle" font-size="17" fill="#18283e">Quản lý chi nhánh</text>
+  <ellipse cx="550" cy="255" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="250" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-10</text>
+  <text x="550" y="272" text-anchor="middle" font-size="17" fill="#18283e">Cập nhật giá bán</text>
+  <ellipse cx="550" cy="355" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="350" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-11</text>
+  <text x="550" y="372" text-anchor="middle" font-size="17" fill="#18283e">Quản lý nhà cung cấp</text>
+  <ellipse cx="550" cy="455" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="450" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-08</text>
+  <text x="550" y="472" text-anchor="middle" font-size="17" fill="#18283e">Quản lý danh mục hàng hóa</text>
+  <ellipse cx="550" cy="555" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="550" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-09</text>
+  <text x="550" y="572" text-anchor="middle" font-size="17" fill="#18283e">Quản lý hàng hóa</text>
+  <circle cx="106" cy="270" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M106 278 v26 m-21 -16 h42 M106 304 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="106" y="345" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-02</text>
+  <text x="106" y="367" text-anchor="middle" font-size="17" fill="#18283e">Quản lý toàn chuỗi</text>
+  <circle cx="106" cy="404" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M106 412 v26 m-21 -16 h42 M106 438 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="106" y="479" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-05</text>
+  <text x="106" y="501" text-anchor="middle" font-size="17" fill="#18283e">Nhân viên bán hàng</text>
+  <circle cx="994" cy="270" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M994 278 v26 m-21 -16 h42 M994 304 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="994" y="345" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-03</text>
+  <text x="994" y="367" text-anchor="middle" font-size="17" fill="#18283e">Quản lý chi nhánh</text>
+  <circle cx="994" cy="404" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M994 412 v26 m-21 -16 h42 M994 438 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="994" y="479" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-04</text>
+  <text x="994" y="501" text-anchor="middle" font-size="17" fill="#18283e">Nhân viên kho</text>
+  <text x="550" y="644" text-anchor="middle" font-size="15" fill="#405975">Nét liền: thao tác. Nét đứt: chỉ xem. Phạm vi theo ma trận phân quyền.</text>
 </svg>
