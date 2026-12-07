@@ -60,7 +60,7 @@ Quản lý chọn loại báo cáo, chi nhánh và thời gian. Hệ thống ki�
 | RPT-11 | Trả hàng và hoàn tiền |
 
 ### BP-14 – Quản lý tài khoản và phân quyền
-Người quản lý tạo tài khoản, gán vai trò và phạm vi chi nhánh. Người dùng đăng nhập; hệ thống xác thực, kiểm tra quyền trước khi thực hiện nghiệp vụ và lưu lịch sử thao tác cần thiết.
+Quản trị viên tạo tài khoản, gán vai trò và phạm vi chi nhánh. Người dùng đăng nhập; hệ thống xác thực, kiểm tra quyền trước khi thực hiện nghiệp vụ và lưu lịch sử thao tác cần thiết.
 
 ### BP-15 – Quản trị và vận hành
 Quản trị viên theo dõi CSDL, kiểm tra tính nhất quán giao dịch, phân tích và tối ưu truy vấn, sao lưu, phục hồi và kiểm tra kết nối ứng dụng.
@@ -77,7 +77,7 @@ Quản trị viên theo dõi CSDL, kiểm tra tính nhất quán giao dịch, ph
 | POL-06 | 1 điểm sử dụng tương đương 100 đồng. |
 | POL-07 | Tích điểm trên số tiền thực trả sau khi dùng điểm. |
 | POL-08 | Điểm thưởng không hết hạn. |
-| POL-09 | Trả hàng trong vòng 3 ngày kể từ khi mua, chỉ trả toàn bộ hóa đơn. |
+| POL-09 | Trả hàng tối đa 72 giờ từ thanh toán thành công, chỉ trả toàn bộ hóa đơn. |
 | POL-10 | Có hóa đơn gốc và đáp ứng điều kiện trả hàng. |
 | POL-11 | Trả tại chi nhánh đã mua. |
 | POL-12 | Chỉ nhập lại hàng đủ điều kiện bán. |
@@ -85,7 +85,7 @@ Quản trị viên theo dõi CSDL, kiểm tra tính nhất quán giao dịch, ph
 | POL-14 | Khách vãng lai được mua hàng nhưng không tích điểm. |
 | POL-15 | Hóa đơn lưu giá bán tại thời điểm mua. |
 | POL-16 | Không xóa vật lý dữ liệu đã phát sinh giao dịch. |
-| POL-17 | Mỗi hóa đơn dùng một phương thức: tiền mặt hoặc chuyển khoản. |
+| POL-17 | Hóa đơn có số tiền thực trả lớn hơn 0 dùng một phương thức: tiền mặt hoặc chuyển khoản; thực trả 0 không cần phương thức. |
 | POL-18 | Số điện thoại khách hàng thân thiết không trùng nhau. |
 
 ## 4.3. Quy định bổ sung
@@ -101,7 +101,7 @@ Ví dụ: hóa đơn 200.000 đồng, dùng 50 điểm tương đương 5.000 đ
 
 ## 4.4. Nội dung cần làm rõ ở các bước sau
 
-Actor đã chốt theo DEC-19. Quyền cụ thể và các ngoại lệ chưa có quy định sẽ được làm rõ ở các bước sau.
+Actor đã chốt theo DEC-19. Quyền cụ thể theo 12-permission-matrix.md; ngoại lệ theo đặc tả Use Case và Business Rules.
 
 ## 4.5. Bổ sung theo DEC-24 đến DEC-28
 
@@ -119,6 +119,6 @@ Chi tiết xem 09-use-case-specifications.md. Các chính sách cũ vẫn giữ 
 - Lô cùng hạn ưu tiên nhập trước; mỗi mặt hàng thống nhất loại quản lý hạn.
 - Trả hàng tối đa 72 giờ từ thanh toán thành công; kiểm tra số dư cộng điểm được hoàn đủ thu hồi.
 - Không bán từ ngày hết hạn.
-- Thực trả 0 vẫn hoàn tất hóa đơn, không thu tiền, không tích thêm điểm.
+- Thực trả 0 vẫn hoàn tất hóa đơn, không thu tiền, không cần phương thức thanh toán (DEC-41), không tích thêm điểm.
 
 Chi tiết tại 10-business-rules.md.
