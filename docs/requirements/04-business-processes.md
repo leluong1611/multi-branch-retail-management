@@ -112,3 +112,13 @@ Actor đã chốt theo DEC-19. Quyền cụ thể và các ngoại lệ chưa c�
 - Đã nhận tiền nhưng giao dịch CSDL thất bại: thông báo, đối chiếu và hoàn lại tiền nếu không thể hoàn tất.
 
 Chi tiết xem 09-use-case-specifications.md. Các chính sách cũ vẫn giữ nguyên.
+
+## 4.6. Bổ sung theo DEC-30 đến DEC-36
+
+- Nhận thừa: ghi sai lệch, chưa hoàn tất đến khi đối chiếu đúng số gửi.
+- Lô cùng hạn ưu tiên nhập trước; mỗi mặt hàng thống nhất loại quản lý hạn.
+- Trả hàng tối đa 72 giờ từ thanh toán thành công; kiểm tra số dư cộng điểm được hoàn đủ thu hồi.
+- Không bán từ ngày hết hạn.
+- Thực trả 0 vẫn hoàn tất hóa đơn, không thu tiền, không tích thêm điểm.
+
+Chi tiết tại 10-business-rules.md.
