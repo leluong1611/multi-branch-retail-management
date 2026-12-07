@@ -31,6 +31,7 @@
 | DEC-18 | Chính sách nghiệp vụ | POL-01 đến POL-18 và quy định bổ sung | Đã chốt |
 | DEC-19 | Tác nhân | ACT-01 đến ACT-05 và phạm vi trách nhiệm dự kiến | Đã chốt |
 | DEC-20 | Yêu cầu chức năng | FR-01 đến FR-36 | Đã chốt |
+| DEC-21 | Yêu cầu phi chức năng | NFR-01 đến NFR-15 và tiêu chí kiểm tra dự kiến | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
