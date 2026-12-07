@@ -72,4 +72,4 @@ Hệ thống có 30 Use Case, liên kết với 36 yêu cầu chức năng và 5
 - Báo cáo chia thành hai nhóm chính.
 - Quản lý toàn chuỗi và quản lý chi nhánh dự kiến thiết lập mức tồn tối thiểu.
 - UC-06 có thể thực hiện bằng công cụ CSDL hoặc script, không bắt buộc có giao diện riêng.
-- Quan hệ Include, Extend và quyền hạn chi tiết chưa chốt. Ví dụ kiểm tra tồn kho chỉ dùng để minh họa UML, không thêm vào danh sách chính thức.
+- UC-27 «extend» UC-23 đã chốt theo DEC-23. Quan hệ Include khác và quyền hạn chi tiết chưa chốt. Ví dụ kiểm tra tồn kho chỉ dùng để minh họa UML, không thêm vào danh sách chính thức.
