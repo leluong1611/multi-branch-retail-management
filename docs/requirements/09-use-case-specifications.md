@@ -376,7 +376,7 @@ Luồng chính:
 5. nếu xác nhận thiếu do hao hụt, ghi lý do và số lượng hao hụt, xác nhận thực nhận.
 6. cập nhật tồn nhận theo thực nhận và hoàn tất trong cùng giao dịch.
 
-Luồng thay thế và ngoại lệ: Chưa rõ nguyên nhân: giữ chưa hoàn tất; nhận thừa chưa có chính sách xử lý cụ thể: giữ chưa hoàn tất; lỗi CSDL: hoàn tác.
+Luồng thay thế và ngoại lệ: Chưa rõ nguyên nhân: giữ chưa hoàn tất; nhận thừa: ghi sai lệch, giữ chưa hoàn tất đến khi đối chiếu đúng số gửi; lỗi CSDL: hoàn tác.
 
 ## UC-22 – Lập hóa đơn bán hàng
 
@@ -447,10 +447,10 @@ Luồng chính:
 
 1. Tiếp nhận.
 2. tra hóa đơn.
-3. kiểm tra trong 3 ngày và đúng chi nhánh.
+3. kiểm tra tối đa 72 giờ từ thanh toán thành công và đúng chi nhánh.
 4. kiểm tra hàng nguyên vẹn chưa mở bao bì hoặc lỗi được xác nhận.
 5. lập chứng từ toàn bộ.
-6. kiểm tra điểm cần thu hồi.
+6. kiểm tra số dư hiện tại cộng điểm được hoàn đủ thu hồi.
 7. ghi hoàn tiền thực trả, hoàn điểm đã dùng, thu hồi điểm đã tích, nhập lại hàng đủ điều kiện bán, điều chỉnh doanh thu và hoàn tất giao dịch CSDL.
 
 Luồng thay thế và ngoại lệ: Quá hạn, sai chi nhánh, đã trả hoặc không đủ điều kiện: từ chối; thiếu điểm thu hồi: chờ quản lý, chỉ hoàn tất khi đủ điểm; lỗi CSDL: hoàn tác, đối chiếu việc hoàn tiền thực tế trước khi xử lý lại.
@@ -551,8 +551,12 @@ UC-27 «extend» UC-23 khi khách muốn dùng điểm và đủ điều kiện.
 
 ## Quy định áp dụng chung
 
-- FEFO cho lô có hạn còn hiệu lực; FIFO cho hàng không có hạn. Thứ tự khi cùng một hàng có cả hai loại lô hoặc trùng ngày cần làm rõ ở BR.
+- FEFO cho lô có hạn còn hiệu lực; FIFO cho hàng không có hạn. Mỗi mặt hàng thống nhất một loại quản lý hạn; lô cùng hạn ưu tiên nhập trước. Không bán từ ngày hết hạn.
 - Tích điểm làm tròn xuống tiền thực trả / 10.000; 1 điểm dùng bằng 100 đồng. Không cộng điểm hai lần.
 - Chuyển kho thiếu: số gửi = số thực nhận + hao hụt được xác nhận. Không tính hàng đang chuyển vào tồn có thể bán ở kho nhận.
 - Hoàn tác SQL không hoàn lại tiền thực tế. Phải đối chiếu trước khi thử lại hoặc hoàn tiền.
 - Quyền chi tiết và các trường hợp chưa quy định sẽ được làm rõ ở bước BR và ma trận phân quyền.
+
+## Bổ sung theo DEC-30 đến DEC-36
+
+UC-23: Nếu thực trả bằng 0 thì hoàn tất không thu tiền, không tích thêm điểm; vẫn giảm tồn và trừ điểm đã dùng. Cách lưu phương thức thanh toán sẽ xác định khi thiết kế. UC-21 và UC-25 áp dụng quy tắc nhận thừa và thu hồi điểm tại 10-business-rules.md.
