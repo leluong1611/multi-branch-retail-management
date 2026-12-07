@@ -28,7 +28,7 @@ Tất cả ca dưới đây chưa chạy. Khi thực hiện cần ghi dữ liệ
 | TC-22 | UC-22 | Lập hóa đơn đúng giá, số lượng; từ chối hàng hết hạn |
 | TC-23 | UC-23 | Thanh toán giảm tồn và tích điểm đúng một lần; thực trả 0 không cần phương thức; lỗi hoàn tác và đối chiếu tiền |
 | TC-24 | UC-24 | Tra cứu hóa đơn đúng phạm vi |
-| TC-25 | UC-25 | Trả toàn bộ trong 72 giờ đúng chi nhánh; hoàn tiền và điểm đúng; thiếu điểm hoặc trả lần hai bị từ chối |
+| TC-25 | UC-25 | Trả toàn bộ trong 72 giờ đúng chi nhánh; hoàn tiền và điểm đúng; thiếu điểm thu hồi thì chờ quản lý và chưa hoàn tất đến khi đủ điểm; trả lần hai bị từ chối |
 | TC-26 | UC-26 | Đăng ký, sửa, tìm khách; trùng điện thoại bị từ chối; lịch sử toàn chuỗi |
 | TC-27 | UC-27 | Dùng 50 điểm giảm 5000 đồng; vượt số dư bị từ chối |
 | TC-28 | UC-28 | Số dư khớp lịch sử điểm |
