@@ -5,7 +5,7 @@
 - Đề tài: Chuỗi bán lẻ đa chi nhánh.
 - Mô hình: Chuỗi cửa hàng tiện lợi.
 - Số lượng thành viên: 5.
-- Phiên bản tài liệu: v0.1.
+- Phiên bản tài liệu: v1.0 (bản đặc tả hoàn thiện, chờ nhóm review PR).
 
 ## 2. Danh sách quyết định
 
@@ -56,6 +56,9 @@
 | DEC-43 | Danh mục | Cha – con | Đã chốt |
 | DEC-44 | Số lượng giao dịch | Số nguyên dương | Đã chốt |
 | DEC-45 | Phân quyền | Ma trận 30 UC, PER-01 đến PER-15, ba vai trò CSDL dự kiến; hoàn thiện theo quyền quyết định được giao | Đã chốt |
+| DEC-46 | Ma trận truy vết | 30 UC, 36 FR, 40 BR, 24 DR, 15 NFR; liên kết kiểm tra | Hoàn thiện theo quyền được giao |
+| DEC-47 | Nghiệm thu | 30 TC, 15 TN, 10 TP và kiểm tra bổ sung | Kế hoạch, chưa chạy |
+| DEC-48 | SRS | v1.0, bộ tài liệu tham chiếu thống nhất, chờ nhóm review PR | Hoàn thiện theo quyền được giao |
 
 ## 3. Nội dung chưa thống nhất
 
