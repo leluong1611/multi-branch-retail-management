@@ -101,4 +101,14 @@ Ví dụ: hóa đơn 200.000 đồng, dùng 50 điểm tương đương 5.000 đ
 
 ## 4.4. Nội dung cần làm rõ ở các bước sau
 
-Danh sách Actor và quyền cụ thể, điều kiện kiểm tra hàng trả, cách quản lý xử lý thiếu điểm và sai lệch chuyển kho, chi tiết xác nhận thanh toán, thứ tự chọn lô không có hạn sử dụng và các trường hợp ngoại lệ sẽ được đặc tả tiếp. Không tự thay đổi các chính sách đã chốt.
+Actor đã chốt theo DEC-19. Quyền cụ thể và các ngoại lệ chưa có quy định sẽ được làm rõ ở các bước sau.
+
+## 4.5. Bổ sung theo DEC-24 đến DEC-28
+
+- Trả hàng: hàng nguyên vẹn, chưa mở bao bì hoặc có lỗi được xác nhận; giữ các điều kiện POL-09 đến POL-12.
+- Thiếu điểm thu hồi: chờ quản lý, chỉ hoàn tất khi đủ điểm.
+- Chuyển kho thiếu: quản lý xác nhận hao hụt, ghi lý do và nhập số lượng thực nhận; ghi nhận hao hụt và tăng tồn nhận theo thực nhận khi hoàn tất.
+- Hàng không có hạn sử dụng: ưu tiên lô nhập trước (FIFO).
+- Đã nhận tiền nhưng giao dịch CSDL thất bại: thông báo, đối chiếu và hoàn lại tiền nếu không thể hoàn tất.
+
+Chi tiết xem 09-use-case-specifications.md. Các chính sách cũ vẫn giữ nguyên.
