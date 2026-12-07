@@ -559,4 +559,4 @@ UC-27 «extend» UC-23 khi khách muốn dùng điểm và đủ điều kiện.
 
 ## Bổ sung theo DEC-30 đến DEC-36
 
-UC-23: Nếu thực trả bằng 0 thì hoàn tất không thu tiền, không tích thêm điểm; vẫn giảm tồn và trừ điểm đã dùng. Cách lưu phương thức thanh toán sẽ xác định khi thiết kế. UC-21 và UC-25 áp dụng quy tắc nhận thừa và thu hồi điểm tại 10-business-rules.md.
+UC-23: Nếu thực trả bằng 0 thì hoàn tất không thu tiền, không tích thêm điểm; vẫn giảm tồn và trừ điểm đã dùng. Không cần phương thức thanh toán khi thực trả 0 (DEC-41). UC-21 và UC-25 áp dụng quy tắc nhận thừa và thu hồi điểm tại 10-business-rules.md.
