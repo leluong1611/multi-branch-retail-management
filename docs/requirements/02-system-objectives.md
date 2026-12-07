@@ -1,6 +1,6 @@
 # 2. MỤC TIÊU HỆ THỐNG
 
-Trạng thái: Dự thảo – Chờ xác nhận.
+Trạng thái: Đã chốt 12 mục tiêu và các tiêu chí đánh giá dự kiến (DEC-07).
 
 ## 2.1. Mục tiêu tổng quát
 
