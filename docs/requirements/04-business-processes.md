@@ -72,12 +72,12 @@ Quản trị viên theo dõi CSDL, kiểm tra tính nhất quán giao dịch, ph
 | POL-01 | Ưu tiên bán và chuyển lô còn hạn có ngày hết hạn gần nhất. |
 | POL-02 | Không bán hàng hết hạn. |
 | POL-03 | Cảnh báo hàng sắp hết hạn trước 7 ngày. |
-| POL-04 | Mức tồn tối thiểu riêng theo sản phẩm và chi nhánh. |
+| POL-04 | Mức tồn tối thiểu riêng theo sản phẩm và chi nhánh, so sánh với lượng đủ điều kiện bán, loại trừ hàng hết hạn và đang vận chuyển (DEC-53). |
 | POL-05 | Cứ 10.000 đồng thực trả được 1 điểm, làm tròn xuống. |
 | POL-06 | 1 điểm sử dụng tương đương 100 đồng. |
 | POL-07 | Tích điểm trên số tiền thực trả sau khi dùng điểm. |
 | POL-08 | Điểm thưởng không hết hạn. |
-| POL-09 | Trả hàng tối đa 72 giờ từ thanh toán thành công, chỉ trả toàn bộ hóa đơn. |
+| POL-09 | Chỉ trả toàn bộ hóa đơn. Kiểm tra tối đa 72 giờ từ thanh toán thành công khi tiếp nhận yêu cầu hợp lệ. Yêu cầu hợp lệ đang chờ đủ điểm được tiếp tục sau 72 giờ (DEC-51). |
 | POL-10 | Có hóa đơn gốc và đáp ứng điều kiện trả hàng. |
 | POL-11 | Trả tại chi nhánh đã mua. |
 | POL-12 | Chỉ nhập lại hàng đủ điều kiện bán. |
@@ -117,8 +117,16 @@ Chi tiết xem 09-use-case-specifications.md. Các chính sách cũ vẫn giữ 
 
 - Nhận thừa: ghi sai lệch, chưa hoàn tất đến khi đối chiếu đúng số gửi.
 - Lô cùng hạn ưu tiên nhập trước; mỗi mặt hàng thống nhất loại quản lý hạn.
-- Trả hàng tối đa 72 giờ từ thanh toán thành công; kiểm tra số dư cộng điểm được hoàn đủ thu hồi.
+- Khi tiếp nhận yêu cầu trả hàng hợp lệ, kiểm tra tối đa 72 giờ kể từ thanh toán thành công. Kiểm tra số dư cộng điểm được hoàn đủ thu hồi. Yêu cầu hợp lệ đang chờ đủ điểm được tiếp tục sau 72 giờ (DEC-51).
 - Không bán từ ngày hết hạn.
 - Thực trả 0 vẫn hoàn tất hóa đơn, không thu tiền, không cần phương thức thanh toán (DEC-41), không tích thêm điểm.
 
 Chi tiết tại 10-business-rules.md.
+
+## 4.7. Bổ sung theo DEC-49 đến DEC-53
+
+- Khi hàng nhập từ nhà cung cấp, chuyển đến hoặc trả lại đủ điều kiện bán, ghi nhận lần nhập theo thời điểm xác nhận nhập tại kho hiện tại. Dùng mốc đó cho FIFO và khi FEFO gặp cùng hạn. Truy vết số nhập, xuất, còn lại theo lần nhập (DEC-49).
+- Với phiếu chưa xác nhận xuất, có thể điều chỉnh lô có ghi nhận. Kiểm tra lại tồn và FEFO/FIFO trước khi xác nhận xuất. Sau xác nhận, giữ nguyên thông tin thực gửi và ghi sai lệch theo dòng hàng, lô (DEC-50).
+- Ghi thời điểm tiếp nhận yêu cầu trả hợp lệ, trạng thái và thời điểm hoàn tất. Yêu cầu đang chờ đủ điểm được tiếp tục sau hạn 72 giờ nếu đã tiếp nhận đúng hạn (DEC-51).
+- Khi đã nhận hoặc hoàn tiền, đối chiếu theo BR-28 và DR-19 trước khi xử lý lại nếu có lỗi. Dữ liệu đối chiếu tồn tại độc lập với giao dịch nghiệp vụ bị hoàn tác. Nếu mất kết nối CSDL hoàn toàn, cần bằng chứng bên ngoài (DEC-52).
+- Khi cảnh báo dưới ngưỡng, dùng lượng đủ điều kiện bán, loại trừ hàng hết hạn và đang vận chuyển. Báo cáo phân biệt tồn thực tế với tồn có thể bán (DEC-53).

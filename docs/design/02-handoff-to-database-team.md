@@ -6,7 +6,7 @@
 2. Tự vẽ ERD, kiểm tra lực lượng quan hệ, thực thể yếu hoặc phân cấp.
 3. Chuyển sang mô hình quan hệ, chứng minh 3NF và phụ thuộc hàm.
 4. Lập từ điển dữ liệu, đối chiếu FR, BR, DR.
-5. Làm rõ nhiều lần nhập cùng lô, phân bổ bán theo lô, tồn đang vận chuyển, trả hàng và điểm thưởng.
+5. Đối chiếu thiết kế với DEC-49 đến DEC-53, đặc biệt là lần nhập, lô thực gửi, mốc tiếp nhận trả hàng, bằng chứng đối chiếu độc lập và tồn có thể bán. Kiểm tra thêm phân bổ bán theo lô và điểm thưởng.
 6. Sau review thiết kế mới tạo migration và dữ liệu mẫu.
 
 Sinh viên tự thực hiện ERD và chuẩn hóa. AI chỉ hướng dẫn và rà soát. Môi trường phát triển hiện tại dùng PostgreSQL 17 (DEC-05). PR #8 còn chờ review theo yêu cầu của giảng viên. Chưa có người review và không tự merge.

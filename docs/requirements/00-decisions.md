@@ -43,7 +43,7 @@
 | DEC-30 | Nhận thừa | Ghi sai lệch, chưa hoàn tất đến khi đối chiếu đúng số gửi | Đã chốt |
 | DEC-31 | Lô cùng hạn | Ưu tiên nhập trước | Đã chốt |
 | DEC-32 | Quản lý hạn | Một loại quản lý hạn cho mỗi mặt hàng | Đã chốt |
-| DEC-33 | Thời hạn trả | Tối đa 72 giờ từ thanh toán thành công | Đã chốt |
+| DEC-33 | Thời hạn trả | Tối đa 72 giờ từ thanh toán thành công, kiểm tra tại thời điểm tiếp nhận yêu cầu hợp lệ theo DEC-51 | Đã chốt |
 | DEC-34 | Điểm thu hồi | Số dư hiện tại cộng điểm được hoàn đủ thu hồi | Đã chốt |
 | DEC-35 | Ngày hết hạn | Không bán từ ngày hết hạn | Đã chốt |
 | DEC-36 | Thực trả 0 | Hoàn tất không thu tiền, không tích thêm điểm | Đã chốt |
@@ -59,12 +59,17 @@
 | DEC-46 | Ma trận truy vết | 30 UC, 36 FR, 40 BR, 24 DR, 15 NFR; liên kết kiểm tra | Hoàn thiện theo quyền được giao |
 | DEC-47 | Nghiệm thu | 30 TC, 15 TN, 10 TP và kiểm tra bổ sung | Kế hoạch, chưa chạy |
 | DEC-48 | SRS | v1.0, bộ tài liệu tham chiếu thống nhất, chờ review PR #8 | Hoàn thiện theo quyền được giao |
+| DEC-49 | Quản lý lô và lần nhập | Mã lô duy nhất theo hàng hóa. Phân biệt các lần nhập cùng lô và truy vết số nhập, xuất, còn lại. FIFO theo thời điểm xác nhận nhập tại kho hiện tại, kể cả hàng chuyển đến và hàng trả nhập lại. FEFO ưu tiên hạn gần nhất, cùng hạn xét FIFO. | Đã chốt |
+| DEC-50 | Lô hàng chuyển kho | Chỉ điều chỉnh lô có ghi nhận trước xác nhận xuất. Kiểm tra lại tồn và FEFO/FIFO, giữ nguyên thông tin thực gửi sau xác nhận. Truy sai lệch đến từng dòng hàng và lô. | Đã chốt |
+| DEC-51 | Thời hạn trả hàng | Kiểm tra 72 giờ tại lúc tiếp nhận yêu cầu hợp lệ. Yêu cầu đang chờ đủ điểm được tiếp tục sau 72 giờ. Ghi thời điểm tiếp nhận, trạng thái và thời điểm hoàn tất. Áp dụng điều kiện trả và thu hồi điểm đã chốt. | Đã chốt |
+| DEC-52 | Đối chiếu thanh toán | Ghi đối chiếu nhận tiền và hoàn tiền gồm mã giao dịch, số tiền, thời gian, nhân viên, phương thức, trạng thái và nội dung xử lý. Dữ liệu đối chiếu tồn tại độc lập với giao dịch nghiệp vụ bị hoàn tác. Khi CSDL mất kết nối hoàn toàn, cần bằng chứng bên ngoài trước khi xử lý lại. Ngăn thu tiền, hoàn tiền, trừ tồn và cộng điểm trùng. Không tích hợp ngân hàng thật. | Đã chốt |
+| DEC-53 | Cảnh báo tồn kho | So sánh ngưỡng với lượng đủ điều kiện bán, loại trừ hàng hết hạn và hàng đang vận chuyển. Báo cáo phân biệt tồn thực tế với tồn có thể bán. | Đã chốt |
 
 PostgreSQL 17.12 đã được cài đặt và kết nối thành công với DBeaver. Docker Desktop, WSL2, Git, VS Code và Codex đã hoạt động. Draw.io đã được cài đặt. Chưa có bằng chứng giảng viên phê duyệt lựa chọn công nghệ.
 
 ## 3. Nội dung chưa thống nhất
 
-- Thiết kế lưu lô qua nhiều lần nhập và cấu trúc dữ liệu chi tiết.
+- Cấu trúc dữ liệu để thực hiện DEC-49 đến DEC-53 và công nghệ lưu bằng chứng đối chiếu theo DEC-52 sẽ được xác định ở giai đoạn thiết kế.
 - Quan hệ Include khác nếu cần khi vẽ sơ đồ.
 - Công nghệ Backend, Frontend và ORM.
 

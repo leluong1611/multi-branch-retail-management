@@ -7,9 +7,9 @@ Nguồn: [DR](../requirements/11-data-requirements.md), [BR](../requirements/10-
 | Nhóm DR | Câu hỏi cần tự giải quyết |
 |---|---|
 | 01–05 | Định danh chi nhánh, kho, danh mục, hàng, nhà cung cấp thế nào? Làm sao bảo đảm một kho mỗi chi nhánh và danh mục không có vòng lặp? |
-| 06–09 | Phân biệt lô và lần nhập thế nào? FIFO khi cùng lô nhập nhiều lần hoặc chuyển kho ra sao? Tồn và biến động đối chiếu thế nào? |
+| 06–09 | Phân biệt lô và lần nhập thế nào? Thiết kế lưu thời điểm xác nhận nhập tại kho hiện tại và lượng còn lại từng lần nhập thế nào (DEC-49)? Tồn và biến động đối chiếu thế nào? |
 | 10–13 | Chứng từ và dòng hàng định danh thế nào? Xác nhận một lần bằng cách nào? |
-| 14–16 | Lưu số yêu cầu, gửi, nhận và hao hụt thế nào để không tính trùng tồn? |
+| 14–16 | Ghi điều chỉnh lô trước khi xuất, giữ nguyên thông tin thực gửi và truy sai lệch đến đúng dòng hàng và lô như thế nào (DEC-50)? |
 | 17–19 | Một dòng bán lấy nhiều lô thế nào? Giá lịch sử, thanh toán 0 đồng và chống xác nhận trùng ra sao? |
 | 20–22 | Đối chiếu điểm với lịch sử, trả toàn hóa đơn, phân bổ hàng nhập lại và chống trả trùng thế nào? |
 | 23–24 | Phạm vi chi nhánh, mật khẩu băm, nhật ký và quyền truy cập được lưu thế nào? |
@@ -26,7 +26,7 @@ Nguồn: [DR](../requirements/11-data-requirements.md), [BR](../requirements/10-
 - [ ] ERD và chuẩn hóa do sinh viên tự làm, có bằng chứng.
 - [ ] Kiểm tra khóa, quan hệ, tính bắt buộc, vòng lặp danh mục, FK và chính sách xóa.
 - [ ] Làm rõ FIFO nhiều lần nhập cùng lô, phân bổ bán và trả theo lô, hàng đang vận chuyển.
-- [ ] Kiểm tra thanh toán 0, điểm, trả hàng 72 giờ, chống giao dịch trùng.
+- [ ] Kiểm tra thanh toán 0, điểm, mốc tiếp nhận trả hàng, đối chiếu nhận hoặc hoàn tiền sau hoàn tác và cách phân biệt tồn thực tế với tồn có thể bán theo DEC-51 đến DEC-53.
 - [ ] Rà soát thiết kế vật lý cho PostgreSQL 17 trước khi viết migration.
 - [ ] Chạy migration trên DB sạch; kiểm tra seed, ràng buộc, backup/restore và ghi kết quả thực tế.
 - [ ] Đối chiếu yêu cầu số bảng, số bản ghi và các yêu cầu kỹ thuật với slide giảng viên.

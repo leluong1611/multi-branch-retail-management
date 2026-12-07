@@ -28,7 +28,7 @@ Bản SRS được tổ chức theo các file dưới đây để không phải 
 
 ## Bàn giao thiết kế
 
-Sinh viên tự vẽ Use Case, ERD và chứng minh chuẩn hóa. AI chỉ hướng dẫn và rà soát ERD, chuẩn hóa. Chưa chốt cấu trúc bảng và cách theo dõi nhiều lần nhập cùng lô. Các yêu cầu kỹ thuật và sản phẩm bàn giao trong slide giảng viên vẫn bắt buộc.
+Sinh viên tự vẽ Use Case, ERD và chứng minh chuẩn hóa. AI chỉ hướng dẫn và rà soát ERD, chuẩn hóa. Áp dụng DEC-49 đến DEC-53 trong [nhật ký quyết định](00-decisions.md) khi thiết kế dữ liệu lô, chuyển kho, trả hàng, đối chiếu thanh toán và cảnh báo tồn. Cấu trúc bảng và cơ chế lưu bằng chứng đối chiếu sẽ được xác định ở giai đoạn thiết kế. Các yêu cầu kỹ thuật và sản phẩm bàn giao trong slide giảng viên vẫn bắt buộc.
 
 ## Môi trường phát triển
 

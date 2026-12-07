@@ -4,7 +4,7 @@
 Đề tài sử dụng mô hình giả định của chuỗi cửa hàng tiện lợi. Chưa có khảo sát thực địa hay phỏng vấn doanh nghiệp; các vấn đề được xác định từ phân tích nghiệp vụ, không phải số liệu khảo sát thực tế.
 
 ## 2.2. Quy trình nghiệp vụ
-Hàng nhập được ghi theo lô và tăng tồn khi xác nhận. Xuất kho cần lý do và đủ tồn. Chuyển kho giảm tồn nơi gửi khi xuất chuyển, tăng tồn nơi nhận khi hoàn tất nhận; sai lệch phải xử lý trước khi hoàn tất. Bán hàng kiểm tra tồn và hạn sử dụng, cập nhật hóa đơn, tồn và điểm trong giao dịch. Trả toàn bộ hóa đơn tại chi nhánh bán trong tối đa 72 giờ từ thanh toán thành công, theo điều kiện đã chốt.
+Hàng nhập được ghi theo lô và tăng tồn khi xác nhận. Xuất kho cần lý do và đủ tồn. Chuyển kho giảm tồn nơi gửi khi xuất chuyển, tăng tồn nơi nhận khi hoàn tất nhận; sai lệch phải xử lý trước khi hoàn tất. Bán hàng kiểm tra tồn và hạn sử dụng, cập nhật hóa đơn, tồn và điểm trong giao dịch. Yêu cầu hợp lệ trả toàn bộ hóa đơn tại chi nhánh bán phải được tiếp nhận trong tối đa 72 giờ từ thanh toán thành công. Yêu cầu đang chờ đủ điểm được tiếp tục sau 72 giờ (DEC-51).
 
 ## 2.3. Tác nhân
 ACT-01 quản trị viên; ACT-02 quản lý toàn chuỗi; ACT-03 quản lý chi nhánh; ACT-04 nhân viên kho; ACT-05 nhân viên bán hàng. Khách hàng và nhà cung cấp không trực tiếp thao tác hệ thống.

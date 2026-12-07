@@ -15,25 +15,25 @@ Tất cả ca dưới đây chưa chạy. Khi thực hiện cần ghi dữ liệ
 | TC-09 | UC-09 | Thêm sửa tìm hàng; trùng mã bị từ chối |
 | TC-10 | UC-10 | Đổi giá chung; hóa đơn cũ giữ giá |
 | TC-11 | UC-11 | Thêm sửa tra cứu nhà cung cấp đúng quyền |
-| TC-12 | UC-12 | Tồn và lịch sử khớp giao dịch theo kho, lô |
+| TC-12 | UC-12 | Tồn và lịch sử khớp theo kho, lô và lần nhập. Hiển thị đúng tồn thực tế và tồn có thể bán theo quyền. |
 | TC-13 | UC-13 | Đặt ngưỡng riêng từng chi nhánh |
-| TC-14 | UC-14 | Cảnh báo dưới ngưỡng và trong 7 ngày; hàng hết hạn không bán |
-| TC-15 | UC-15 | Nhập 10 tăng 10 khi xác nhận; số lượng 0 bị từ chối |
-| TC-16 | UC-16 | Xuất 3 từ tồn 10 còn 7; xuất vượt tồn bị từ chối |
+| TC-14 | UC-14 | Cảnh báo dưới ngưỡng theo tồn có thể bán, loại trừ hàng hết hạn và đang vận chuyển. Kiểm tra cảnh báo sắp hết hạn trong 7 ngày và việc từ chối bán hàng hết hạn. |
+| TC-15 | UC-15 | Nhập 10 chỉ tăng 10 khi xác nhận. Từ chối số lượng 0. Cùng mã lô được dùng cho hai hàng khác nhau. Nhiều lần nhập cùng lô của một mặt hàng được phân biệt và truy vết. |
+| TC-16 | UC-16 | Xuất 3 từ tồn 10 còn 7 và truy được số lượng xuất, còn lại theo lần nhập. Từ chối xuất vượt tồn. |
 | TC-17 | UC-17 | Tra cứu đúng phiếu nhập xuất và thời gian |
-| TC-18 | UC-18 | Lập phiếu khác chi nhánh, chưa đổi tồn; cùng chi nhánh bị từ chối |
-| TC-19 | UC-19 | Gửi 30 giảm kho gửi 30, không tăng kho nhận; không xuất hai lần |
-| TC-20 | UC-20 | Nhận đủ 30 tăng kho nhận 30; không nhận hai lần |
-| TC-21 | UC-21 | Gửi 30 nhận 28, quản lý xác nhận hao hụt 2; nhận thừa chưa hoàn tất |
+| TC-18 | UC-18 | Lập phiếu khác chi nhánh, chưa đổi tồn. Từ chối cùng chi nhánh. Cho phép điều chỉnh lô có ghi nhận khi chưa xác nhận xuất. |
+| TC-19 | UC-19 | Kiểm tra lại tồn và FEFO/FIFO, không tự thay lô mà không ghi nhận. Gửi 30 giảm kho gửi 30, chưa tăng kho nhận. Không xuất hai lần và không sửa thông tin thực gửi sau xác nhận. |
+| TC-20 | UC-20 | Nhận đủ 30 thì tăng kho nhận 30 một lần. Dùng thời điểm xác nhận nhập tại kho nhận để xét FIFO. |
+| TC-21 | UC-21 | Sai lệch truy được đến đúng dòng hàng và lô. Gửi 30 nhận 28, quản lý xác nhận hao hụt 2. Nhận thừa chưa hoàn tất. |
 | TC-22 | UC-22 | Lập hóa đơn đúng giá, số lượng; từ chối hàng hết hạn |
-| TC-23 | UC-23 | Thực trả lớn hơn 0 dùng tiền mặt hoặc chuyển khoản và xác nhận đủ tiền. Hóa đơn thành viên đủ điều kiện tích đúng điểm theo BR-31. Thực trả bằng 0 hoàn tất không yêu cầu phương thức, không thu tiền, không tích điểm mới và vẫn trừ điểm đã dùng. Hóa đơn, tồn và điểm liên quan cập nhật nhất quán một lần. Lỗi CSDL phải hoàn tác và đối chiếu nếu đã nhận tiền. |
+| TC-23 | UC-23 | Thực trả lớn hơn 0 dùng tiền mặt hoặc chuyển khoản và xác nhận đủ tiền. Hóa đơn thành viên đủ điều kiện tích đúng điểm theo BR-31. Thực trả 0 không yêu cầu phương thức, không thu tiền, không tích điểm mới và vẫn trừ điểm đã dùng. Cập nhật hóa đơn, tồn và điểm nhất quán một lần. Khi lỗi sau nhận tiền, vẫn đối chiếu được sau hoàn tác. Nếu mất kết nối hoàn toàn, cần bằng chứng bên ngoài trước khi xử lý lại. |
 | TC-24 | UC-24 | Tra cứu hóa đơn đúng phạm vi |
-| TC-25 | UC-25 | Trả toàn bộ trong 72 giờ đúng chi nhánh; hoàn tiền và điểm đúng; thiếu điểm thu hồi thì chờ quản lý và chưa hoàn tất đến khi đủ điểm; trả lần hai bị từ chối |
+| TC-25 | UC-25 | Tiếp nhận yêu cầu hợp lệ trả toàn bộ trong tối đa 72 giờ kể từ thanh toán tại đúng chi nhánh. Yêu cầu hợp lệ đang chờ đủ điểm được tiếp tục sau 72 giờ. Ghi thời điểm tiếp nhận, trạng thái và thời điểm hoàn tất. Hoàn tiền và điểm đúng, ghi thời điểm xác nhận nhập lại nếu có, đối chiếu hoàn tiền khi lỗi và từ chối hoàn tất trả lần hai. |
 | TC-26 | UC-26 | Đăng ký, sửa, tìm khách; trùng điện thoại bị từ chối; lịch sử toàn chuỗi |
 | TC-27 | UC-27 | Dùng 50 điểm giảm 5000 đồng; vượt số dư bị từ chối |
 | TC-28 | UC-28 | Số dư khớp lịch sử điểm |
 | TC-29 | UC-29 | Doanh thu, trả hàng, khách và điểm khớp dữ liệu nguồn |
-| TC-30 | UC-30 | Báo cáo tồn, chuyển kho, cảnh báo khớp giao dịch |
+| TC-30 | UC-30 | Tồn thực tế, tồn có thể bán và hàng đang vận chuyển khớp chứng từ và không tính trùng. Cảnh báo dưới ngưỡng dựa trên tồn có thể bán. |
 
 ## Kiểm tra phi chức năng
 
@@ -59,7 +59,8 @@ Tất cả ca dưới đây chưa chạy. Khi thực hiện cần ghi dữ liệ
 
 - TP-01 đến TP-10: theo 12-permission-matrix.md.
 - Thử hai phiên cùng bán 4 và 3 sản phẩm khi tồn 5; không được âm tồn, chỉ giao dịch đủ tồn được hoàn tất.
-- Kiểm tra FEFO, FIFO, lô cùng hạn; kiểm tra trả hàng đúng mốc 72 giờ và điểm hoàn đủ thu hồi.
+- Kiểm tra FEFO, FIFO, lô cùng hạn; kiểm tra tiếp nhận yêu cầu trả đúng mốc 72 giờ, yêu cầu đang chờ đủ điểm và điểm hoàn đủ thu hồi.
 - Kiểm tra ràng buộc, Trigger tích điểm, nhật ký, giao dịch lỗi giữa chừng trên CSDL thật.
 - Các mốc 2 giây và 5 giây đo theo NFR-08, NFR-09, ghi cấu hình và dữ liệu.
+- Đối chiếu các ca DBT-26 đến DBT-35 trong [kế hoạch kiểm tra CSDL](../design/04-database-validation-plan.md) với TC-12, TC-14 đến TC-16, TC-18 đến TC-21, TC-23, TC-25 và TC-30. Các ca này kiểm tra DEC-49 đến DEC-53 và chưa chạy.
 - Nghiệm thu cuối kỳ còn phải đối chiếu đầy đủ slide giảng viên, không chỉ các ca trên. Ít nhất 15 kiểm thử tự động tầng dữ liệu bằng Testcontainers; các ca thủ công không thay thế yêu cầu này.

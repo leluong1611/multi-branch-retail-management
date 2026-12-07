@@ -58,4 +58,4 @@ Quản lý dữ liệu chi nhánh, hàng hóa, nhà cung cấp, lô hàng, hạn
 
 ## 3.6. Quy tắc nghiệp vụ và chi tiết thiết kế
 
-Áp dụng các quy trình, chính sách và [quy tắc nghiệp vụ](10-business-rules.md) đã chốt cho điểm thưởng, trả hàng, lựa chọn lô, hạn sử dụng, ngưỡng tồn tối thiểu, thanh toán và sai lệch chuyển kho. Quyền thao tác và quyền xem theo [ma trận phân quyền](12-permission-matrix.md). Cấu trúc bảng và cách theo dõi nhiều lần nhập cùng lô sẽ được xác định ở bước thiết kế.
+Áp dụng các quy trình, chính sách và [quy tắc nghiệp vụ](10-business-rules.md) đã chốt cho điểm thưởng, trả hàng, lựa chọn lô, hạn sử dụng, ngưỡng tồn tối thiểu, thanh toán và sai lệch chuyển kho. Quyền thao tác và quyền xem theo [ma trận phân quyền](12-permission-matrix.md). Áp dụng DEC-49 đến DEC-53 cho lô và lần nhập, chuyển kho, thời hạn tiếp nhận trả hàng, đối chiếu thanh toán và cảnh báo tồn. Cấu trúc bảng và cách triển khai đối chiếu sẽ được xác định ở bước thiết kế.
