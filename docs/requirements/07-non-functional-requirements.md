@@ -45,7 +45,7 @@ Các yêu cầu dưới đây giúp hệ thống hoạt động đúng, an toàn
 
 | Mã | Yêu cầu | Cách kiểm tra dự kiến |
 |---|---|---|
-| NFR-13 | Mã nguồn được tổ chức rõ ràng, có tài liệu hướng dẫn cài đặt và sử dụng để các thành viên có thể tiếp tục phát triển. | Thành viên khác đọc README và cài đặt thử. |
+| NFR-13 | Mã nguồn được tổ chức rõ ràng, có tài liệu hướng dẫn cài đặt và sử dụng để người khác có thể tiếp tục phát triển. | Người khác đọc README và cài đặt thử. |
 | NFR-14 | Hệ thống có thể khởi chạy bằng docker compose up, bao gồm CSDL, migration, dữ liệu mẫu và ứng dụng trên máy sạch. | Khởi chạy dự án trên môi trường sạch. |
 
 ## 7.7. Khả năng kiểm thử

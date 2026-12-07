@@ -16,4 +16,10 @@ Quản lý chi nhánh, hàng hóa, nhập xuất và chuyển kho, bán hàng, t
 
 ## Tiến độ
 
-Đang hoàn thiện đặc tả và thiết kế. Hiện một người thực hiện năm nhóm công việc; chưa có thành viên khác review. PostgreSQL là đề xuất, backend/frontend chưa chốt. Chưa có ứng dụng chạy được; hướng dẫn cài đặt và Docker sẽ bổ sung khi triển khai thực tế.
+Đang hoàn thiện đặc tả trước khi thiết kế cơ sở dữ liệu. Một sinh viên thực hiện toàn bộ năm nhóm công việc. Chưa có người review PR #8 và chưa được đánh dấu review hoàn thành. Yêu cầu review của giảng viên vẫn áp dụng. Chưa có ứng dụng chạy được.
+
+## Môi trường phát triển
+
+- Đã chốt PostgreSQL 17 cho môi trường phát triển hiện tại. PostgreSQL 17.12 đã được cài đặt và kết nối thành công với DBeaver.
+- Docker Desktop, WSL2, Git, VS Code và Codex đã hoạt động. Draw.io đã được cài đặt.
+- Backend, Frontend và ORM chưa chốt. Chưa có bằng chứng giảng viên phê duyệt lựa chọn công nghệ.

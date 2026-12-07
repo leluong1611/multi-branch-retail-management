@@ -1,6 +1,6 @@
 # Checklist review SRS v1.0
 
-- [ ] Thành viên khác review PR #8.
+- [ ] Có người khác review PR #8 theo yêu cầu của giảng viên. Hiện chưa có người review, chưa được đánh dấu hoàn thành và không tự merge PR #8.
 - [ ] Đối chiếu 5 ACT, 36 FR, 15 NFR, 30 UC, 40 BR, 24 DR, 15 PER.
 - [ ] Kiểm tra ngoại lệ thanh toán, trả hàng, chuyển kho, FEFO/FIFO và điểm thưởng.
 - [ ] Kiểm tra quyền xem và thao tác theo chi nhánh.

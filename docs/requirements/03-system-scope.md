@@ -54,8 +54,8 @@ Ngoài ra, không quản lý chương trình khuyến mãi (DEC-11).
 
 Quản lý dữ liệu chi nhánh, hàng hóa, nhà cung cấp, lô hàng, hạn sử dụng, tồn kho, nhập xuất chuyển kho, hóa đơn, trả hàng, khách hàng thân thiết, điểm thưởng, tài khoản và lịch sử thao tác. Sử dụng dữ liệu giả lập, không sử dụng thông tin cá nhân thực tế.
 
-Ứng dụng kết nối CSDL quan hệ tập trung, kiểm chứng toàn vẹn, bảo mật, hiệu năng và giao dịch đồng thời. Công nghệ cụ thể chưa chốt.
+Ứng dụng kết nối CSDL quan hệ tập trung, kiểm chứng toàn vẹn, bảo mật, hiệu năng và giao dịch đồng thời. Môi trường phát triển hiện tại dùng PostgreSQL 17 (DEC-05). Backend, Frontend và ORM chưa chốt.
 
-## 3.6. Nội dung cần đặc tả tiếp
+## 3.6. Quy tắc nghiệp vụ và chi tiết thiết kế
 
-Chính sách chi tiết về điểm thưởng, trả hàng, lựa chọn lô, xử lý hàng hết hạn, ngưỡng tồn tối thiểu, xác nhận thanh toán, sai lệch chuyển kho, phân quyền và quy trình nghiệp vụ chưa được chốt.
+Áp dụng các quy trình, chính sách và [quy tắc nghiệp vụ](10-business-rules.md) đã chốt cho điểm thưởng, trả hàng, lựa chọn lô, hạn sử dụng, ngưỡng tồn tối thiểu, thanh toán và sai lệch chuyển kho. Quyền thao tác và quyền xem theo [ma trận phân quyền](12-permission-matrix.md). Cấu trúc bảng và cách theo dõi nhiều lần nhập cùng lô sẽ được xác định ở bước thiết kế.

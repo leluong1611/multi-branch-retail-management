@@ -26,7 +26,7 @@ Tất cả ca dưới đây chưa chạy. Khi thực hiện cần ghi dữ liệ
 | TC-20 | UC-20 | Nhận đủ 30 tăng kho nhận 30; không nhận hai lần |
 | TC-21 | UC-21 | Gửi 30 nhận 28, quản lý xác nhận hao hụt 2; nhận thừa chưa hoàn tất |
 | TC-22 | UC-22 | Lập hóa đơn đúng giá, số lượng; từ chối hàng hết hạn |
-| TC-23 | UC-23 | Thanh toán giảm tồn và tích điểm đúng một lần; thực trả 0 không cần phương thức; lỗi hoàn tác và đối chiếu tiền |
+| TC-23 | UC-23 | Thực trả lớn hơn 0 dùng tiền mặt hoặc chuyển khoản và xác nhận đủ tiền. Hóa đơn thành viên đủ điều kiện tích đúng điểm theo BR-31. Thực trả bằng 0 hoàn tất không yêu cầu phương thức, không thu tiền, không tích điểm mới và vẫn trừ điểm đã dùng. Hóa đơn, tồn và điểm liên quan cập nhật nhất quán một lần. Lỗi CSDL phải hoàn tác và đối chiếu nếu đã nhận tiền. |
 | TC-24 | UC-24 | Tra cứu hóa đơn đúng phạm vi |
 | TC-25 | UC-25 | Trả toàn bộ trong 72 giờ đúng chi nhánh; hoàn tiền và điểm đúng; thiếu điểm thu hồi thì chờ quản lý và chưa hoàn tất đến khi đủ điểm; trả lần hai bị từ chối |
 | TC-26 | UC-26 | Đăng ký, sửa, tìm khách; trùng điện thoại bị từ chối; lịch sử toàn chuỗi |
@@ -51,7 +51,7 @@ Tất cả ca dưới đây chưa chạy. Khi thực hiện cần ghi dữ liệ
 | TN-10 | NFR-10 | Sử dụng EXPLAIN ANALYZE để so sánh. |
 | TN-11 | NFR-11 | Sao lưu, xóa thử dữ liệu rồi phục hồi. |
 | TN-12 | NFR-12 | Thao tác thử các chức năng trên giao diện. |
-| TN-13 | NFR-13 | Thành viên khác đọc README và cài đặt thử. |
+| TN-13 | NFR-13 | Người khác đọc README và cài đặt thử. |
 | TN-14 | NFR-14 | Khởi chạy dự án trên môi trường sạch. |
 | TN-15 | NFR-15 | Chạy bộ kiểm thử tự động. |
 

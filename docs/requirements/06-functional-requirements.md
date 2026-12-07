@@ -87,7 +87,7 @@ Actor chính: ACT-05, ACT-03 đối với trường hợp ngoại lệ.
 | Mã | Yêu cầu chức năng |
 |---|---|
 | FR-21 | Cho phép tra cứu hàng hóa, lập hóa đơn và tính tổng tiền. |
-| FR-22 | Cho phép ghi nhận thanh toán bằng tiền mặt hoặc chuyển khoản; thực trả 0 không cần phương thức thanh toán. Cập nhật tồn kho khi giao dịch thành công. |
+| FR-22 | Ghi nhận thanh toán bằng tiền mặt hoặc chuyển khoản khi thực trả lớn hơn 0. Khi thực trả bằng 0, hoàn tất mà không yêu cầu phương thức và không thu tiền. Cập nhật hóa đơn, tồn kho và điểm thưởng liên quan trong cùng giao dịch CSDL. |
 | FR-23 | Cho phép tra cứu hóa đơn và lịch sử bán hàng. |
 | FR-24 | Cho phép trả toàn bộ hóa đơn, hoàn tiền và điều chỉnh tồn kho, doanh thu, điểm thưởng theo quy định. |
 
@@ -110,7 +110,7 @@ Actor chính: ACT-05; tích điểm tự động bởi hệ thống.
 
 | Mã | Yêu cầu chức năng |
 |---|---|
-| FR-27 | Tự động tích điểm cho khách hàng thân thiết bằng Trigger khi hóa đơn được thanh toán thành công. |
+| FR-27 | Tự động tích điểm cho khách hàng thân thiết bằng Trigger khi hóa đơn được thanh toán thành công và đủ điều kiện theo BR-31, BR-35. Khi thực trả bằng 0, không phát sinh điểm thưởng mới. |
 | FR-28 | Cho phép sử dụng điểm thưởng để giảm số tiền phải thanh toán. |
 | FR-29 | Cho phép tra cứu số dư và lịch sử biến động điểm thưởng. |
 

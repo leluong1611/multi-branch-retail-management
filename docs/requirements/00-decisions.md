@@ -4,8 +4,8 @@
 
 - Đề tài: Chuỗi bán lẻ đa chi nhánh.
 - Mô hình: Chuỗi cửa hàng tiện lợi.
-- Số lượng thành viên: 5.
-- Phiên bản tài liệu: v1.0 (bản đặc tả hoàn thiện, chờ nhóm review PR).
+- Nhân sự: Một sinh viên thực hiện toàn bộ năm nhóm công việc.
+- Phiên bản tài liệu: v1.0, chờ review PR #8 theo yêu cầu của giảng viên. Chưa có người review và chưa được đánh dấu review hoàn thành.
 
 ## 2. Danh sách quyết định
 
@@ -15,7 +15,7 @@
 | DEC-02 | Mô hình kinh doanh | Chuỗi cửa hàng tiện lợi | Đã chốt |
 | DEC-03 | Mô hình kho | Mỗi chi nhánh có kho riêng | Đã chốt |
 | DEC-04 | Kiến trúc dữ liệu | Cơ sở dữ liệu tập trung | Đã chốt |
-| DEC-05 | Hệ quản trị CSDL | PostgreSQL | Đề xuất |
+| DEC-05 | Hệ quản trị CSDL | PostgreSQL 17 cho môi trường phát triển hiện tại | Đã chốt cho môi trường phát triển |
 | DEC-06 | Phát biểu bài toán | Nội dung bước 3 | Đã chốt |
 | DEC-07 | Mục tiêu hệ thống | OBJ-01 đến OBJ-12 và các tiêu chí đánh giá dự kiến | Đã chốt |
 | DEC-08 | Phạm vi hệ thống | SCP-01 đến SCP-12 và OUT-01 đến OUT-09 | Đã chốt |
@@ -58,18 +58,20 @@
 | DEC-45 | Phân quyền | Ma trận 30 UC, PER-01 đến PER-15, ba vai trò CSDL dự kiến; hoàn thiện theo quyền quyết định được giao | Đã chốt |
 | DEC-46 | Ma trận truy vết | 30 UC, 36 FR, 40 BR, 24 DR, 15 NFR; liên kết kiểm tra | Hoàn thiện theo quyền được giao |
 | DEC-47 | Nghiệm thu | 30 TC, 15 TN, 10 TP và kiểm tra bổ sung | Kế hoạch, chưa chạy |
-| DEC-48 | SRS | v1.0, bộ tài liệu tham chiếu thống nhất, chờ nhóm review PR | Hoàn thiện theo quyền được giao |
+| DEC-48 | SRS | v1.0, bộ tài liệu tham chiếu thống nhất, chờ review PR #8 | Hoàn thiện theo quyền được giao |
+
+PostgreSQL 17.12 đã được cài đặt và kết nối thành công với DBeaver. Docker Desktop, WSL2, Git, VS Code và Codex đã hoạt động. Draw.io đã được cài đặt. Chưa có bằng chứng giảng viên phê duyệt lựa chọn công nghệ.
 
 ## 3. Nội dung chưa thống nhất
 
 - Thiết kế lưu lô qua nhiều lần nhập và cấu trúc dữ liệu chi tiết.
 - Quan hệ Include khác nếu cần khi vẽ sơ đồ.
-- Công nghệ Backend và Frontend.
+- Công nghệ Backend, Frontend và ORM.
 
 ## 4. Nguyên tắc quản lý thay đổi
 
 - Không tự ý thay đổi các quyết định đã chốt.
-- Thay đổi phạm vi đã chốt phải được nhóm thảo luận; chi tiết trong phạm vi được hoàn thiện theo quyền quyết định người dùng giao.
+- Thay đổi phạm vi đã chốt phải được thảo luận và xác nhận. Chi tiết trong phạm vi được hoàn thiện theo quyền quyết định người dùng giao.
 - Cập nhật tài liệu khi có quyết định mới.
-- Các thành viên sử dụng chung bản đặc tả.
-- Mọi thay đổi phải được kiểm tra trước khi gộp vào nhánh main.
+- Sử dụng SRS v1.0 cho cả năm nhóm công việc.
+- Mọi thay đổi phải được kiểm tra trước khi gộp vào nhánh `main`. Không tự merge PR #8.

@@ -13,7 +13,7 @@ Quản lý toàn chuỗi nhập thông tin chi nhánh, kiểm tra mã và thông
 Quản lý toàn chuỗi nhập mã, tên, danh mục, đơn vị tính và giá bán; kiểm tra trùng lặp và lưu vào danh mục chung. Các chi nhánh dùng chung danh mục và giá bán.
 
 ### BP-03 – Quản lý nhà cung cấp
-Nhân viên có quyền nhập, kiểm tra, lưu và cập nhật thông tin nhà cung cấp để sử dụng khi lập phiếu nhập.
+Quản lý toàn chuỗi và quản lý chi nhánh thêm, kiểm tra và cập nhật thông tin nhà cung cấp dùng chung. Nhân viên kho chỉ xem thông tin để lập phiếu nhập.
 
 ### BP-04 – Nhập kho
 Nhân viên kho nhận hàng, lập phiếu nhập, ghi hàng hóa, số lượng, giá nhập, mã lô và hạn sử dụng. Kiểm tra thông tin và hàng thực tế. Nếu hợp lệ thì xác nhận nhập, tăng tồn theo lô; nếu không thì điều chỉnh hoặc từ chối nhập.
@@ -25,7 +25,7 @@ Nhân viên kho lập phiếu, chọn hàng, lô, số lượng và lý do xuấ
 Lập phiếu ghi chi nhánh gửi, nhận và hàng cần chuyển. Kiểm tra tồn theo lô, xác nhận xuất chuyển và giảm tồn kho gửi. Hàng chuyển sang trạng thái đang vận chuyển. Kho nhận kiểm tra hàng thực tế, xác nhận nhận hàng và tăng tồn khi hoàn tất. Nếu có sai lệch thì ghi nhận và chờ quản lý xử lý. Tổng hàng trong kho và đang vận chuyển được bảo toàn nếu không có hao hụt hay giao dịch khác.
 
 ### BP-07 – Bán hàng và thanh toán
-Nhân viên lập hóa đơn, kiểm tra tồn và hạn sử dụng, xác định khách thành viên nếu có, kiểm tra điểm khách muốn dùng, tính tiền và xác nhận thanh toán bằng tiền mặt hoặc chuyển khoản. Khi thành công, ghi hóa đơn, giảm tồn, ghi doanh thu, trừ điểm đã dùng và tích điểm bằng Trigger nếu đủ điều kiện. Các cập nhật CSDL liên quan thực hiện trong cùng giao dịch; nếu lỗi thì hoàn tác.
+Nhân viên lập hóa đơn, kiểm tra tồn và hạn sử dụng, xác định khách thành viên nếu có, kiểm tra điểm khách muốn dùng, tính số tiền thực trả. Nếu thực trả lớn hơn 0, xác nhận thanh toán bằng tiền mặt hoặc chuyển khoản. Nếu thực trả bằng 0, hoàn tất mà không yêu cầu phương thức, không thu tiền và không tích thêm điểm. Khi thành công, ghi hóa đơn, giảm tồn, ghi doanh thu, trừ điểm đã dùng và tích điểm bằng Trigger nếu đủ điều kiện. Các cập nhật CSDL liên quan thực hiện trong cùng giao dịch; nếu lỗi thì hoàn tác.
 
 ### BP-08 – Trả hàng và hoàn tiền
 Nhân viên tra cứu hóa đơn gốc, kiểm tra thời hạn, điều kiện trả và tình trạng hàng. Lập chứng từ trả toàn bộ hóa đơn tại chi nhánh đã bán. Hoàn tiền thực trả, điều chỉnh doanh thu, hoàn điểm đã dùng và thu hồi điểm đã tích. Chỉ nhập lại hàng đủ điều kiện bán. Nếu không đủ điểm thu hồi thì chuyển quản lý xử lý, chưa hoàn tất trả hàng.
@@ -34,13 +34,13 @@ Nhân viên tra cứu hóa đơn gốc, kiểm tra thời hạn, điều kiện 
 Nhân viên tiếp nhận đăng ký, nhập thông tin, kiểm tra trùng lặp và tạo hồ sơ. Khách dùng chung hồ sơ tại mọi chi nhánh, có thể tra cứu lịch sử mua và điểm thưởng.
 
 ### BP-10 – Tích điểm thưởng
-Khi hóa đơn của khách thành viên được xác nhận thanh toán thành công, Trigger tự động tính điểm, cập nhật số dư và lưu lịch sử gắn với giao dịch.
+Khi hóa đơn của khách thành viên được xác nhận thanh toán thành công, Trigger tự động tích điểm theo BR-31 nếu đủ điều kiện, cập nhật số dư và lưu lịch sử gắn với giao dịch. Thực trả bằng 0 không phát sinh điểm mới.
 
 ### BP-11 – Sử dụng điểm thưởng
 Kiểm tra số dư và số điểm khách muốn dùng, quy đổi thành tiền giảm trừ, tính số tiền còn phải trả. Trừ điểm khi giao dịch hoàn tất và lưu lịch sử sử dụng.
 
 ### BP-12 – Kiểm soát tồn kho và hạn sử dụng
-Theo dõi tồn theo chi nhánh và lô, so sánh với mức tối thiểu, cảnh báo thiếu hàng và hàng sắp hết hạn. Không bán hàng hết hạn. Ưu tiên lô còn hạn có ngày hết hạn gần nhất khi bán và chuyển kho (FEFO).
+Theo dõi tồn theo chi nhánh và lô, so sánh với mức tối thiểu, cảnh báo thiếu hàng và hàng sắp hết hạn. Không bán từ ngày hết hạn ghi trên lô. Khi bán và chuyển kho, ưu tiên lô còn hạn có ngày hết hạn gần nhất (FEFO), cùng hạn thì ưu tiên lô nhập trước. Hàng không có hạn áp dụng FIFO.
 
 ### BP-13 – Báo cáo và thống kê
 Quản lý chọn loại báo cáo, chi nhánh và thời gian. Hệ thống kiểm tra quyền, truy vấn và hiển thị kết quả.

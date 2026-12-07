@@ -1,4 +1,4 @@
-# Hướng dẫn thiết kế và kiểm tra CSDL (TV2)
+# Hướng dẫn thiết kế và kiểm tra CSDL
 
 Trạng thái: hướng dẫn, chưa phải ERD hoặc thiết kế đã nghiệm thu.
 Nguồn: [DR](../requirements/11-data-requirements.md), [BR](../requirements/10-business-rules.md), [SRS](../requirements/SRS-v1.0.md).
@@ -19,7 +19,7 @@ Nguồn: [DR](../requirements/11-data-requirements.md), [BR](../requirements/10-
 - Mô hình quan hệ: ghi tên quan hệ, thuộc tính, khóa ứng viên, PK, FK, UNIQUE và quy tắc tham chiếu.
 - Chuẩn hóa: tự liệt kê phụ thuộc hàm từ nghiệp vụ, khóa ứng viên, kiểm tra 1NF/2NF/3NF; chứng minh ít nhất ba quan hệ, kiểm tra nối không mất mát khi phân rã. Giải thích dữ liệu dư thừa nếu có.
 - Từ điển: mỗi cột có tên, kiểu, NULL, DEFAULT, ràng buộc, ý nghĩa, ví dụ giả lập, DR/BR.
-- Không chốt số bảng bằng số DR. PostgreSQL vẫn là đề xuất.
+- Không chốt số bảng bằng số DR. Môi trường phát triển hiện tại dùng PostgreSQL 17 (DEC-05).
 
 ## 3. Cổng kiểm tra trước migration
 - [ ] Đủ 24 DR, đối chiếu 40 BR và quyền theo chi nhánh.
@@ -27,7 +27,7 @@ Nguồn: [DR](../requirements/11-data-requirements.md), [BR](../requirements/10-
 - [ ] Kiểm tra khóa, quan hệ, tính bắt buộc, vòng lặp danh mục, FK và chính sách xóa.
 - [ ] Làm rõ FIFO nhiều lần nhập cùng lô, phân bổ bán và trả theo lô, hàng đang vận chuyển.
 - [ ] Kiểm tra thanh toán 0, điểm, trả hàng 72 giờ, chống giao dịch trùng.
-- [ ] Chốt hệ quản trị và thiết kế vật lý trước khi viết migration.
+- [ ] Rà soát thiết kế vật lý cho PostgreSQL 17 trước khi viết migration.
 - [ ] Chạy migration trên DB sạch; kiểm tra seed, ràng buộc, backup/restore và ghi kết quả thực tế.
 - [ ] Đối chiếu yêu cầu số bảng, số bản ghi và các yêu cầu kỹ thuật với slide giảng viên.
 - [ ] Hoàn thiện chương 3 từ thiết kế thực tế.

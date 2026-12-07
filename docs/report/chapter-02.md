@@ -30,7 +30,7 @@ ACT-01 quản trị viên; ACT-02 quản lý toàn chuỗi; ACT-03 quản lý ch
 ![Hình 2.7 – UCD-06](../design/images/UCD-06.svg)
 
 ## 2.6. Quy tắc và dữ liệu
-40 BR quy định tồn không âm, FEFO/FIFO, giá bán thống nhất, điểm thưởng và trả hàng. Tích một điểm trên mỗi 10.000 đồng thực trả, sử dụng một điểm tương đương 100 đồng. Thực trả 0 không cần phương thức thanh toán. 24 DR mô tả dữ liệu cần quản lý, chưa phải danh sách bảng vật lý.
+40 BR quy định tồn không âm, FEFO/FIFO, giá bán thống nhất, điểm thưởng và trả hàng. Tích một điểm trên mỗi 10.000 đồng thực trả, sử dụng một điểm tương đương 100 đồng. Thực trả bằng 0 được hoàn tất mà không yêu cầu phương thức thanh toán, không thu tiền và không phát sinh điểm thưởng mới. Hóa đơn, tồn kho và điểm đã dùng vẫn được cập nhật trong cùng giao dịch. 24 DR mô tả dữ liệu cần quản lý, chưa phải danh sách bảng vật lý.
 
 ## 2.7. Phân quyền và nghiệm thu
 15 PER xác định quyền theo vai trò và chi nhánh. Ma trận truy vết liên kết yêu cầu với Use Case và tiêu chí nghiệm thu. 30 TC, 15 TN và 10 TP là kế hoạch kiểm tra, chưa chạy.

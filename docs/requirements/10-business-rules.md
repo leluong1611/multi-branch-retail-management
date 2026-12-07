@@ -51,7 +51,7 @@ Trạng thái: Đã chốt (DEC-29 đến DEC-36).
 |---|---|---|
 | BR-24 | Số lượng bán lớn hơn 0 và không vượt tồn có thể bán. | UC-22, UC-23 |
 | BR-25 | Hóa đơn lưu giá bán tại thời điểm mua. | UC-22, UC-23 |
-| BR-26 | Mỗi hóa đơn dùng một phương thức tiền mặt hoặc chuyển khoản. Nếu thực trả bằng 0, được hoàn tất mà không thu tiền, không tích thêm điểm; không cần phương thức thanh toán (DEC-41). | UC-23 |
+| BR-26 | Khi thực trả lớn hơn 0, hóa đơn dùng một phương thức là tiền mặt hoặc chuyển khoản. Khi thực trả bằng 0, hóa đơn được hoàn tất mà không yêu cầu phương thức, không thu tiền và không tích thêm điểm (DEC-41). | UC-23 |
 | BR-27 | Không xác nhận thanh toán thành công nhiều lần cho một hóa đơn. | UC-23 |
 | BR-28 | Nếu CSDL lỗi sau nhận tiền, thông báo, đối chiếu và hoàn tiền nếu không thể hoàn tất. | UC-23 |
 

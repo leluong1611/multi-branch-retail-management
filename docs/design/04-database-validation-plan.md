@@ -18,7 +18,7 @@ Trạng thái: dự kiến, chưa chạy. Không thay thế ERD và chứng minh
 | DBT-12 | Gửi 30, nhận 31 | Chờ đối chiếu, chưa tăng tồn nhận | BR-23 |
 | DBT-13 | Gửi và nhận cùng kho | Từ chối | BR-18 |
 | DBT-14 | Hóa đơn 200000, dùng 50 điểm | Thực trả 195000, tích 19 điểm | BR-31,32 |
-| DBT-15 | Hóa đơn 5000, dùng 50 điểm đủ số dư | Thực trả 0, không phương thức, không tích điểm | BR-26 |
+| DBT-15 | Hóa đơn 5000, dùng 50 điểm đủ số dư | Hóa đơn hoàn tất, thực trả 0, không yêu cầu phương thức, không thu tiền, giảm tồn và trừ 50 điểm trong cùng giao dịch, không tích điểm mới | BR-26, BR-34, BR-35 |
 | DBT-16 | Xác nhận thanh toán lại | Không trừ tồn hoặc tích điểm lần hai | BR-27,35 |
 | DBT-17 | Hai thành viên cùng điện thoại | Từ chối | BR-29 |
 | DBT-18 | Trả đúng 72 giờ, đủ điều kiện | Cho phép | BR-36,37 |
@@ -37,4 +37,4 @@ Dùng dữ liệu tiếng Việt giả lập, không dùng thông tin cá nhân 
 Mỗi ca ghi phiên bản migration, dữ liệu đầu vào, lệnh thực hiện, kết quả thực tế, đạt/không đạt và bằng chứng. Chạy trên DB thử nghiệm, không phá dữ liệu thật. Kiểm tra backup/restore trên DB riêng và đối chiếu số dòng, ràng buộc, số dư, tồn.
 
 ## Điều kiện chuyển bước
-Cần ERD, mô hình quan hệ và chứng minh chuẩn hóa do sinh viên thực hiện; sau đó mới lập từ điển cột chính thức, migration, seed và chạy kiểm tra. PostgreSQL vẫn là đề xuất.
+Cần ERD, mô hình quan hệ và chứng minh chuẩn hóa do sinh viên thực hiện; sau đó mới lập từ điển cột chính thức, migration, seed và chạy kiểm tra. Môi trường phát triển hiện tại dùng PostgreSQL 17 (DEC-05).

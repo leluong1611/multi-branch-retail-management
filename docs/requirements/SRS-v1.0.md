@@ -1,6 +1,6 @@
 # SRS v1.0 – CHUỖI BÁN LẺ ĐA CHI NHÁNH
 
-Bản đặc tả hoàn thiện để nhóm review trên PR #8. Chưa merge main. Mô hình cửa hàng tiện lợi, mỗi chi nhánh một kho, CSDL tập trung.
+Bản đặc tả chờ review trên PR #8 theo yêu cầu của giảng viên. Một sinh viên thực hiện toàn bộ năm nhóm công việc. Chưa có người review và chưa được đánh dấu review hoàn thành. Không tự merge PR #8. Mô hình cửa hàng tiện lợi, mỗi chi nhánh một kho, CSDL tập trung.
 
 ## Cách sử dụng
 
@@ -28,4 +28,8 @@ Bản SRS được tổ chức theo các file dưới đây để không phải 
 
 ## Bàn giao thiết kế
 
-Nhóm tự vẽ Use Case, ERD và chứng minh chuẩn hóa. AI chỉ hướng dẫn và rà soát ERD, chuẩn hóa. Chưa chốt cấu trúc bảng, cách theo dõi nhiều lần nhập cùng lô, công nghệ backend/frontend và hệ quản trị CSDL (PostgreSQL đang đề xuất). Các yêu cầu kỹ thuật và sản phẩm bàn giao trong slide giảng viên vẫn bắt buộc. Không tự merge; nhóm review trước khi gộp main.
+Sinh viên tự vẽ Use Case, ERD và chứng minh chuẩn hóa. AI chỉ hướng dẫn và rà soát ERD, chuẩn hóa. Chưa chốt cấu trúc bảng và cách theo dõi nhiều lần nhập cùng lô. Các yêu cầu kỹ thuật và sản phẩm bàn giao trong slide giảng viên vẫn bắt buộc.
+
+## Môi trường phát triển
+
+Đã chốt PostgreSQL 17 cho môi trường phát triển hiện tại (DEC-05). PostgreSQL 17.12 đã được cài đặt và kết nối thành công với DBeaver. Xem [môi trường phát triển trong README](../../README.md#môi-trường-phát-triển) để biết trạng thái các công cụ. Backend, Frontend và ORM chưa chốt. Chưa có bằng chứng giảng viên phê duyệt lựa chọn công nghệ.

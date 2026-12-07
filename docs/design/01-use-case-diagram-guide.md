@@ -24,4 +24,4 @@ Dựa trên SRS v1.0, danh sách UC và ma trận phân quyền. Dùng diagrams.
 
 ## Bàn giao
 
-Lưu file use-case.drawio (7 trang) và ảnh xuất từ sơ đồ trong docs/design/. Kiểm tra đủ 5 Actor, 30 UC, quyền xem và thao tác, hướng Extend. Nhóm review trước khi merge. Đây là hướng dẫn, chưa phải file sơ đồ hoàn chỉnh.
+Sơ đồ nguồn là [use-case.drawio](use-case.drawio) (7 trang), ảnh xuất nằm trong [images/](images/). Kiểm tra đủ 5 Actor, 30 UC, quyền xem và thao tác, hướng Extend. Cần review trước khi merge theo yêu cầu của giảng viên.

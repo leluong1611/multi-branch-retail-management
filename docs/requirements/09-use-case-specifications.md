@@ -289,7 +289,7 @@ Luồng thay thế và ngoại lệ: Vượt tồn: từ chối; lỗi CSDL: ho�
 
 ## UC-17 – Tra cứu lịch sử nhập, xuất kho
 
-- Actor: ACT-04.
+- Actor: ACT-02, ACT-03, ACT-04 theo phạm vi quyền trong ma trận phân quyền.
 - FR: FR-13, FR-16.
 - Mô tả: Xem giao dịch kho.
 - Tiền điều kiện: Có quyền xem kho.
@@ -404,23 +404,21 @@ Luồng thay thế và ngoại lệ: Sửa số lượng hoặc bỏ hàng trư�
 - FR: FR-22, FR-27.
 - Mô tả: Hoàn tất bán hàng.
 - Tiền điều kiện: Hóa đơn hợp lệ, chưa thanh toán.
-- Hậu điều kiện: Hóa đơn đã thanh toán, tồn và điểm cập nhật.
+- Hậu điều kiện: Hóa đơn đã thanh toán, tồn kho và điểm thưởng liên quan được cập nhật nhất quán.
 
 Luồng chính:
 
-1. Kiểm tra hóa đơn.
-2. tính tiền.
-3. chọn tiền mặt hoặc chuyển khoản.
-4. xác nhận nhận đủ tiền.
-5. kiểm tra lại tồn, hạn và điểm.
-6. ghi hóa đơn đã thanh toán, giảm tồn theo FEFO/FIFO, trừ điểm đã dùng và Trigger tích điểm trong cùng giao dịch.
-7. hoàn tất.
+1. Kiểm tra hóa đơn. Thực hiện UC-27 nếu khách dùng điểm, sau đó xác định số tiền thực trả.
+2. Nếu thực trả lớn hơn 0, chọn một phương thức là tiền mặt hoặc chuyển khoản và xác nhận đã nhận đủ tiền. Nếu thực trả bằng 0, tiếp tục mà không yêu cầu phương thức và không thu tiền (DEC-41, BR-26).
+3. Kiểm tra lại tồn có thể bán, hạn sử dụng và điểm đã dùng nếu có.
+4. Trong cùng một giao dịch CSDL, ghi nhận hóa đơn đã thanh toán và thông tin thanh toán (DR-17, DR-19), giảm tồn theo FEFO/FIFO (DR-07, DR-18), trừ điểm đã dùng nếu có và cập nhật lịch sử điểm liên quan (DR-20, DR-21). Trigger tích điểm theo BR-31 và BR-35 nếu đủ điều kiện. Thực trả bằng 0 không phát sinh điểm thưởng mới.
+5. Hoàn tất sau khi giao dịch CSDL thành công.
 
-Luồng thay thế và ngoại lệ: UC-27 nếu dùng điểm trước xác nhận; thiếu tồn/điểm, chưa đủ tiền hoặc đã thanh toán: không hoàn tất lại; lỗi CSDL: hoàn tác, thông báo, đối chiếu kết quả trước khi thử lại và hoàn tiền nếu không thể hoàn tất.
+Luồng thay thế và ngoại lệ: Thiếu tồn hoặc điểm, chưa nhận đủ tiền khi thực trả lớn hơn 0, hoặc hóa đơn đã thanh toán thì không hoàn tất giao dịch. Khi có lỗi CSDL, hoàn tác và thông báo. Nếu đã nhận tiền, đối chiếu kết quả trước khi thử lại và hoàn tiền nếu không thể hoàn tất (BR-28).
 
 ## UC-24 – Tra cứu hóa đơn
 
-- Actor: ACT-05.
+- Actor: ACT-02, ACT-03, ACT-05 theo phạm vi quyền trong ma trận phân quyền.
 - FR: FR-23.
 - Mô tả: Xem hóa đơn.
 - Tiền điều kiện: Có quyền.
@@ -494,7 +492,7 @@ Luồng thay thế và ngoại lệ: Thiếu điểm hoặc dữ liệu sai: nh�
 
 ## UC-28 – Tra cứu điểm thưởng
 
-- Actor: ACT-05.
+- Actor: ACT-02, ACT-03, ACT-05 theo phạm vi quyền trong ma trận phân quyền.
 - FR: FR-29.
 - Mô tả: Xem số dư và lịch sử.
 - Tiền điều kiện: Thành viên tồn tại.
@@ -559,7 +557,7 @@ UC-27 «extend» UC-23 khi khách muốn dùng điểm và đủ điều kiện.
 
 ## Bổ sung theo DEC-30 đến DEC-36
 
-UC-23: Nếu thực trả bằng 0 thì hoàn tất không thu tiền, không tích thêm điểm; vẫn giảm tồn và trừ điểm đã dùng. Không cần phương thức thanh toán khi thực trả 0 (DEC-41). UC-21 và UC-25 áp dụng quy tắc nhận thừa và thu hồi điểm tại 10-business-rules.md.
+UC-21 và UC-25 áp dụng quy tắc nhận thừa và thu hồi điểm trong [quy tắc nghiệp vụ](10-business-rules.md).
 
 
 Quyền thao tác và quyền chỉ xem áp dụng theo 12-permission-matrix.md (DEC-45). Danh sách Actor chính không bao gồm mọi quyền chỉ xem bổ sung. Quản lý chi nhánh nhận xác nhận hao hụt sau đối chiếu; nhân viên kho chỉ ghi sai lệch. Quản trị viên tạo tài khoản.

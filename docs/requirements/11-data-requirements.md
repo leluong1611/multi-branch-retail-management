@@ -22,7 +22,7 @@ Trạng thái: Đã chốt (DEC-37 đến DEC-44).
 | DR-16 | Sai lệch chuyển kho | Phiếu và hàng liên quan, số lượng chênh lệch, hao hụt xác nhận, lý do, người và thời gian xử lý. |
 | DR-17 | Hóa đơn bán hàng | Mã, chi nhánh, nhân viên, khách hàng nếu có, thời gian, tổng tiền, tiền giảm bằng điểm, thực trả, trạng thái. |
 | DR-18 | Chi tiết hóa đơn | Hóa đơn, hàng hóa, số lượng, giá lúc mua, thông tin lô và số lượng xuất theo lô. |
-| DR-19 | Thanh toán | Hóa đơn, phương thức nếu thực trả lớn hơn 0, số tiền, thời gian xác nhận, kết quả. Thực trả 0 không cần phương thức. |
+| DR-19 | Thanh toán | Hóa đơn, số tiền thực trả, thời gian xác nhận và kết quả. Khi thực trả lớn hơn 0, ghi một phương thức là tiền mặt hoặc chuyển khoản. Khi thực trả bằng 0, ghi số tiền bằng 0 và không yêu cầu phương thức (DEC-41, BR-26). |
 | DR-20 | Khách hàng thân thiết | Mã, họ tên, số điện thoại, ngày đăng ký, số dư điểm. |
 | DR-21 | Lịch sử điểm thưởng | Khách hàng, hóa đơn hoặc chứng từ, loại giao dịch, số điểm thay đổi, thời gian. |
 | DR-22 | Trả hàng và hoàn tiền | Mã chứng từ, hóa đơn gốc, nhân viên, thời gian, lý do, tình trạng từng hàng trả, số lượng nhập lại theo lô, tiền hoàn, điểm hoàn và thu hồi, trạng thái. |
