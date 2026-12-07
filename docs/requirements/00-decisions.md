@@ -27,15 +27,15 @@
 | DEC-14 | Thanh toán | Tiền mặt và chuyển khoản | Đã chốt |
 | DEC-15 | Giá bán | Thống nhất toàn chuỗi | Đã chốt |
 | DEC-16 | Cảnh báo tồn kho | Cảnh báo dưới mức tối thiểu | Đã chốt |
+| DEC-17 | Quy trình nghiệp vụ | BP-01 đến BP-15 | Đã chốt |
+| DEC-18 | Chính sách nghiệp vụ | POL-01 đến POL-18 và quy định bổ sung | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
-- Chính sách tích điểm thưởng.
-- Quy trình nhập, xuất và chuyển kho.
-- Quy trình xác nhận thanh toán.
-- Chính sách đổi trả hàng.
-- Quy tắc chọn lô và xử lý hàng hết hạn.
-- Cách xác định ngưỡng tồn tối thiểu.
+- Chi tiết xác nhận thanh toán và các trường hợp ngoại lệ.
+- Điều kiện trả hàng, xử lý thiếu điểm và sai lệch chuyển kho.
+- Thứ tự chọn lô không có hạn sử dụng.
+- Danh sách Actor.
 - Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
 
