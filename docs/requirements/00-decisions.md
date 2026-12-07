@@ -55,18 +55,18 @@
 | DEC-42 | Khách hàng | Họ tên, điện thoại và thông tin thành viên | Đã chốt |
 | DEC-43 | Danh mục | Cha – con | Đã chốt |
 | DEC-44 | Số lượng giao dịch | Số nguyên dương | Đã chốt |
+| DEC-45 | Phân quyền | Ma trận 30 UC, PER-01 đến PER-15, ba vai trò CSDL dự kiến; hoàn thiện theo quyền quyết định được giao | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
 - Thiết kế lưu lô qua nhiều lần nhập và cấu trúc dữ liệu chi tiết.
 - Quan hệ Include khác nếu cần khi vẽ sơ đồ.
-- Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
 
 ## 4. Nguyên tắc quản lý thay đổi
 
 - Không tự ý thay đổi các quyết định đã chốt.
-- Mọi thay đổi phải được nhóm thảo luận.
+- Thay đổi phạm vi đã chốt phải được nhóm thảo luận; chi tiết trong phạm vi được hoàn thiện theo quyền quyết định người dùng giao.
 - Cập nhật tài liệu khi có quyết định mới.
 - Các thành viên sử dụng chung bản đặc tả.
 - Mọi thay đổi phải được kiểm tra trước khi gộp vào nhánh main.
