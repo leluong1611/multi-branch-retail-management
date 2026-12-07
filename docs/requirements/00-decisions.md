@@ -33,13 +33,17 @@
 | DEC-20 | Yêu cầu chức năng | FR-01 đến FR-36 | Đã chốt |
 | DEC-21 | Yêu cầu phi chức năng | NFR-01 đến NFR-15 và tiêu chí kiểm tra dự kiến | Đã chốt |
 | DEC-22 | Danh sách Use Case | UC-01 đến UC-30 và cách phân nhóm | Đã chốt |
+| DEC-23 | Đặc tả Use Case | UC-01 đến UC-30; UC-27 extend UC-23 | Đã chốt |
+| DEC-24 | Điều kiện trả hàng | Nguyên vẹn, chưa mở bao bì hoặc lỗi được xác nhận | Đã chốt |
+| DEC-25 | Thiếu điểm thu hồi | Chờ quản lý, chỉ hoàn tất khi đủ điểm | Đã chốt |
+| DEC-26 | Chuyển kho thiếu | Quản lý xác nhận hao hụt, ghi lý do, nhập thực nhận | Đã chốt |
+| DEC-27 | Lô không hạn | FIFO | Đã chốt |
+| DEC-28 | Lỗi CSDL sau nhận tiền | Thông báo, đối chiếu, hoàn tiền nếu không thể hoàn tất | Đã chốt |
 
 ## 3. Nội dung chưa thống nhất
 
-- Chi tiết xác nhận thanh toán và các trường hợp ngoại lệ.
-- Điều kiện trả hàng, xử lý thiếu điểm và sai lệch chuyển kho.
-- Thứ tự chọn lô không có hạn sử dụng.
-- Quan hệ Include, Extend và đặc tả chi tiết Use Case.
+- Chi tiết BR: nhận thừa khi chuyển kho, thứ tự lô cùng hạn hoặc có và không có hạn, cách kiểm tra đủ điểm thu hồi, mốc thời gian và ngoại lệ thanh toán.
+- Quan hệ Include khác nếu cần khi vẽ sơ đồ.
 - Phân quyền người dùng.
 - Công nghệ Backend và Frontend.
 
