@@ -18,9 +18,10 @@
 | DEC-05 | Hệ quản trị CSDL | PostgreSQL | Đề xuất |
 | DEC-06 | Phát biểu bài toán | Nội dung bước 3 | Đã chốt |
 
+| DEC-07 | Mục tiêu hệ thống | OBJ-01 đến OBJ-12 và các tiêu chí đánh giá dự kiến | Đã chốt |
+
 ## 3. Nội dung chưa thống nhất
 
-- Mục tiêu hệ thống.
 - Phạm vi hệ thống.
 - Chính sách tích điểm thưởng.
 - Quy trình nhập, xuất và chuyển kho.
