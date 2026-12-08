@@ -1,0 +1,37 @@
+\set ON_ERROR_STOP on
+BEGIN;
+SET LOCAL search_path TO pg_catalog, public;
+SELECT pg_advisory_xact_lock(60127020);
+
+CREATE SCHEMA IF NOT EXISTS retail_migration;
+CREATE TABLE IF NOT EXISTS retail_migration.schema_version (
+  version integer PRIMARY KEY,
+  name text NOT NULL,
+  applied_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 1) AS pending \gset
+\if :pending
+\ir migrations/001_create_tables.sql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (1, '001_create_tables.sql');
+\else
+\echo Migration 1 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 2) AS pending \gset
+\if :pending
+\ir migrations/002_add_foreign_keys.sql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (2, '002_add_foreign_keys.sql');
+\else
+\echo Migration 2 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 3) AS pending \gset
+\if :pending
+\ir migrations/003_add_conditional_uniqueness.sql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (3, '003_add_conditional_uniqueness.sql');
+\else
+\echo Migration 3 already applied
+\endif
+
+COMMIT;
