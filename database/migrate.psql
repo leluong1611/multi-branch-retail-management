@@ -42,4 +42,12 @@ INSERT INTO retail_migration.schema_version (version, name) VALUES (4, '004_add_
 \echo Migration 4 already applied
 \endif
 
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 5) AS pending \gset
+\if :pending
+\ir migrations/005_add_inventory_procedures.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (5, '005_add_inventory_procedures.psql');
+\else
+\echo Migration 5 already applied
+\endif
+
 COMMIT;

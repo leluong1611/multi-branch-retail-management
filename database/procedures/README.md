@@ -1,0 +1,82 @@
+# 20C-03A · Xác nhận nhập, xuất và xuất chuyển kho
+
+Migration 005 cài [ba Procedure](001_inventory_procedures.sql) theo sổ phiên bản trong [migrate.psql](../migrate.psql). Bộ cài giữ nguyên migration 001–004 và 35 bảng nghiệp vụ.
+
+| Procedure trong `public` | Tham số và kết quả |
+|---|---|
+| P01 `sp_xac_nhan_nhap_hang(text, text)` | Mã phiếu nhập, mã nhân viên xác nhận. Hoàn tất phiếu, tạo lần nhận tại kho và bút toán tăng cho từng dòng. Mã hàng–lô phải tồn tại trước khi xác nhận. |
+| P02 `sp_xac_nhan_xuat_kho(text, text, text)` | Mã phiếu xuất, mã nhân viên xác nhận, mục đích `HUY_HET_HAN`, `HUY_HANG_HONG` hoặc `XUAT_KHAC`. Ghi phân bổ, giảm tồn, bút toán giảm và hoàn tất phiếu. Mã mục đích được thêm trước lý do đã lưu để truy vết. |
+| P03 `sp_xac_nhan_xuat_chuyen(text, text, jsonb)` | Mã phiếu chuyển, mã nhân viên kho gửi và object tùy chọn theo dạng `{"<mã dòng>":"<mã lô mới>"}`. Ghi lịch sử đổi lô, thực gửi, phân bổ, biến động và trạng thái `DANG_VAN_CHUYEN`. Kho đích chưa nhận tồn. |
+
+Procedure dùng `DA_LAP` cho trạng thái đã lập, `HOAN_TAT` cho nhập/xuất kho đã xác nhận và các mã trạng thái chuyển theo [thiết kế DEC-50](../../docs/design/12-transfer-discrepancy-design-review.md). Khóa nghiệp vụ chống xác nhận trùng là mã phiếu và pha. Gọi lại sau commit với cùng nội dung được hỗ trợ sẽ trả thông báo và giữ nguyên tồn. P03 từ chối yêu cầu đổi người xuất hoặc đổi lô đã gửi. P02 từ chối gọi lại với mục đích khác mục đích đã lưu. Chưa lưu UUID yêu cầu cho nghiệp vụ kho.
+
+### Điều kiện chọn lô
+
+- P01 kiểm tra khóa ghép hàng–lô và chế độ hạn dùng. UC-15 chưa quy định cấm nhập lô đã hết hạn. Lần nhận như vậy đi vào tồn vật lý, còn báo cáo và xuất chuyển loại lô đó khỏi phần có thể bán hoặc chuyển.
+- P02 chỉ xử lý xuất kho thủ công theo lô được chọn. Kho, mặt hàng và lô của nguồn phân bổ phải khớp dòng xuất. `HUY_HET_HAN` yêu cầu hạn dùng từ hôm nay trở về trước. Các mục đích thủ công khác dùng tồn vật lý của lô hợp lệ. Bán hàng và chuyển kho dùng luồng riêng theo BR-17. FIFO trong lô dựa vào thời điểm nhận tại kho và mã lần nhận. Khi tồn tham chiếu một dòng chuyển, phải có pha nhận đã hoàn tất tại đúng kho.
+- P03 xác nhận toàn bộ số lượng trên các dòng đã lập. Procedure khóa và lấy phần đầu của tồn nguồn đủ điều kiện cho tổng nhu cầu từng hàng. Thứ tự là hạn gần nhất còn hiệu lực, giờ nhận tại kho hiện tại, rồi mã lần nhận. Hàng không hạn dùng hai tiêu chí cuối. Những lần nhận được chọn được phân bổ vào các dòng cùng lô. Nếu nhu cầu phải lấy qua nhiều lô, phiếu phải có các dòng riêng theo cơ cấu lô FEFO. Procedure không tự gửi thiếu, tách dòng hoặc đổi lô ngoài object đã cung cấp. Mốc đánh giá hạn là ngày Việt Nam tại thời điểm xác nhận sau khi lấy khóa.
+
+### Ranh giới giao dịch, khóa và quyền
+
+Mỗi xác nhận chạy trong giao dịch `READ COMMITTED` của bên gọi. Procedure để lỗi truyền ra ngoài và dùng chung một giao dịch cho trạng thái, số dư, phân bổ, biến động và nhật ký. Xác nhận nên được gọi trong một giao dịch ngắn, một chứng từ mỗi lượt. Ứng dụng có thể đọc lại trạng thái phiếu và phân bổ khi mất phản hồi sau commit. Sequence có thể bỏ qua số đã cấp khi giao dịch hoàn tác.
+
+| Pha | Bảng đọc và khóa | Bảng ghi |
+|---|---|---|
+| P01 | `PHIEU_NHAP`, `KHO_HANG`, `TAI_KHOAN`, `CHI_TIET_PHIEU_NHAP`, `HANG_HOA`, `LO_HANG` | `TON_KHO`, `BIEN_DONG_KHO`, `PHIEU_NHAP`, `NHAT_KY_HE_THONG` |
+| P02 | `PHIEU_XUAT`, `KHO_HANG`, `TAI_KHOAN`, `CHI_TIET_PHIEU_XUAT`, `HANG_HOA`, `LO_HANG`, `TON_KHO`; đọc `PHAN_BO_XUAT_KHO` và chứng từ nguồn chuyển nếu có | `TON_KHO`, `PHAN_BO_XUAT_KHO`, `BIEN_DONG_KHO`, `PHIEU_XUAT`, `NHAT_KY_HE_THONG` |
+| P03 | `PHIEU_CHUYEN_KHO`, hai hàng `KHO_HANG`, `TAI_KHOAN`, `CHI_TIET_CHUYEN_KHO`, `HANG_HOA`, `LO_HANG`, `TON_KHO`; đọc `PHAN_BO_CHUYEN_KHO` và chứng từ nguồn chuyển nếu có | `LICH_SU_DOI_LO_CHUYEN_KHO`, `PHAN_BO_CHUYEN_KHO`, `TON_KHO` nguồn, `BIEN_DONG_KHO`, `CHI_TIET_CHUYEN_KHO`, `PHIEU_CHUYEN_KHO`, `NHAT_KY_HE_THONG` |
+
+Thứ tự khóa là đầu phiếu, kho theo mã (`COLLATE "C"`), tài khoản người xác nhận, dòng phiếu theo khóa chính, mặt hàng, lô theo khóa ghép và lần nhận theo `MaLanNhan`. Khóa `FOR NO KEY UPDATE` trên hàng `KHO_HANG` làm điểm tuần tự hóa ngay cả khi chưa có lần nhận. P01 phải lấy khóa kho trước khi tạo tồn. P02 và P03 phải lấy khóa cùng kho trước khi đọc và giảm tồn. Sau khi chờ, các lệnh đọc dưới `READ COMMITTED` thấy hiệu ứng đã commit. Khóa trọn kho đánh đổi khả năng song song của các mặt hàng trong cùng kho, nhưng dùng được với lược đồ hiện tại và giữ tập ứng viên ổn định giữa ba đường thực thi đã triển khai. Khóa dòng tồn và điều kiện `SoLuongTon >= số giảm` bảo vệ từng lần nhận. [Khóa PostgreSQL 17](https://www.postgresql.org/docs/17/explicit-locking.html) · [Mức cô lập PostgreSQL 17](https://www.postgresql.org/docs/17/transaction-iso.html)
+
+Ba Procedure dùng `SECURITY INVOKER`, cố định `search_path` và thu hồi quyền `PUBLIC`. Mã nhân viên do bên gọi truyền vào phải là tài khoản đang hoạt động của vai trò nhân viên kho (`VT04` theo seed) tại chi nhánh nguồn. Ứng dụng phải xác thực danh tính và truyền mã từ phiên đã xác thực. Không cấp quyền ghi bảng cho người dùng cuối chỉ để họ gọi Procedure. Các đường tạo hoặc tiêu thụ lần nhận tiếp theo, gồm nhận chuyển, bán và nhập lại hàng trả, phải dùng cùng khóa kho trước khi truy cập tồn. Ghi trực tiếp có thể phá giao thức, vòng đời chứng từ và tính bất biến của lịch sử. Phân quyền ghi trực tiếp và xử lý đường ghi ngoài Procedure còn phải triển khai.
+
+### Chạy kiểm thử
+
+Từ thư mục gốc repo, dùng `psql` trên database thử riêng đã nạp seed cơ bản. `-W` cho phép nhập mật khẩu kết nối trực tiếp.
+
+```powershell
+$env:PGCLIENTENCODING = 'UTF8'
+$dbUser = Read-Host 'Tài khoản PostgreSQL'
+$db = 'multi_branch_retail_inventory_test'
+psql -X -h localhost -p 5432 -U $dbUser -W -d $db -f database/migrate.psql
+if ($LASTEXITCODE -ne 0) { throw 'Migration thất bại.' }
+psql -X -h localhost -p 5432 -U $dbUser -W -d $db -f database/checks/inventory_procedure_validation.sql
+if ($LASTEXITCODE -ne 0) { throw 'Kiểm thử kho thất bại.' }
+```
+
+[Script kiểm thử](../checks/inventory_procedure_validation.sql) kiểm tra nghiệp vụ và hoàn tác dữ liệu giả lập ở chế độ mặc định. Nếu nhận lỗi, `psql` dừng và trả mã lỗi. Không dùng database chính cho các lệnh kiểm thử.
+
+### Hai phiên tranh chấp
+
+Dùng database thử riêng đã migration và nạp seed, tên `multi_branch_retail_inventory_race_test` hoặc có hậu tố như `_v2`. Chế độ `inventory_race_setup` commit fixture để hai phiên cùng nhìn thấy, nên chỉ chạy một lần cho mỗi database thử mới.
+
+```powershell
+$raceDb = 'multi_branch_retail_inventory_race_test'
+psql -X -h localhost -p 5432 -U $dbUser -W -d $raceDb `
+    -v inventory_race_setup=1 -f database/checks/inventory_procedure_validation.sql
+```
+
+1. Ca tranh chấp tồn. Phiên A mở `BEGIN`, gọi `CALL public.sp_xac_nhan_xuat_kho('IP-RACE-OUT','NV008','XUAT_KHAC');` rồi giữ giao dịch. Phiên B gọi `CALL public.sp_xac_nhan_xuat_chuyen('IP-RACE-TRANSFER','NV008');`. Khi B đang chờ, commit A. B phải báo thiếu tồn vì A đã xuất 4 trong 5 đơn vị.
+2. Ca xuất hiện lô ưu tiên mới. Phiên A mở `BEGIN`, gọi `CALL public.sp_xac_nhan_nhap_hang('IP-RACE-PHANTOM','NV008');` rồi giữ giao dịch. Phiên B gọi `CALL public.sp_xac_nhan_xuat_chuyen('IP-RACE-FEFO','NV008');`. Khi B đang chờ, commit A. B phải từ chối lô hạn xa vì lô hạn gần vừa được ghi nhận. Gọi lại bằng `CALL public.sp_xac_nhan_xuat_chuyen('IP-RACE-FEFO','NV008','{"9852":"IP-RACE-NEAR"}');`.
+3. Chạy xác nhận cuối trên cùng database bằng `-v inventory_race_verify=1 -f database/checks/inventory_procedure_validation.sql`. Script kiểm tra trạng thái phiếu, lượng tồn, lịch sử đổi lô, tồn đích và tổng biến động.
+
+Có thể dùng `SELECT pg_blocking_pids(<pid phiên B>);` từ phiên quan sát để xác nhận B bị A chặn trước lúc commit. Phiên B không cần mở giao dịch bao ngoài cho hai lệnh dự kiến thất bại.
+
+### Kết quả kiểm thử thực tế
+
+Trên PostgreSQL 17.12 thử riêng, migration 005 áp dụng trên database đã có phiên bản 004. Lượt chạy lại trình migration nhận phiên bản 005 từ sổ. Chạy lại riêng phần định nghĩa ba Procedure cũng thành công. Bộ kiểm thử mặc định chạy hai lượt trên bản cuối, mỗi lượt đạt **12/12 điều kiện** và xác nhận hoàn tác. Kiểm thử hồi quy View/Function và Q01–Q20 lần lượt đạt **16/16** và **32/32**.
+
+| Ca | Kết quả quan sát |
+|---|---|
+| P01 · Nhập và gọi lại | 8 dòng từ hai phiếu tạo đúng 8 lần nhận, tổng 27 đơn vị. Gửi lại phiếu không tăng lần nhận hoặc nhật ký. Lô đến hạn ngày xác nhận đi vào tồn vật lý. |
+| P01 · Dữ liệu sai và rollback | Từ chối phiếu trống, thiếu hạn của hàng có quản lý hạn và nhân viên khác chi nhánh. FK từ chối mã lô thuộc hàng khác. Lỗi mốc thời gian ở bước cập nhật đầu phiếu hoàn tác cả lần nhận và biến động đã ghi trong lệnh gọi. |
+| P02 · Xuất và hủy | Xuất 2 đơn vị đúng lô và hủy 2 đơn vị đã đến hạn. Từ chối hủy với lý do hết hạn khi lô còn hạn, xuất từ tồn 0, mục đích bán và lần nhận chuyển bị ghi quá sớm. Gọi lại giữ nguyên lượng đã trừ. |
+| P02 · Thiếu tồn ở dòng sau | Dòng đầu đã được xử lý trong Procedure, nhưng dòng sau thiếu tồn làm hoàn tác phân bổ, biến động và số dư dòng đầu. Phiếu vẫn đã lập. |
+| P03 · Chọn lô và phân bổ | Lô hạn gần được xuất trước. Hai lần nhận cùng hạn và cùng thời điểm được phân bổ theo mã lần nhận (3 rồi 1). Hàng không hạn dùng FIFO. Đã thử phiếu có nhiều lô, chọn sai lô ưu tiên, đổi lô hợp lệ và gọi lại sau xuất. |
+| P03 · Thực gửi và đối chiếu | Hai phiếu chuyển ghi tổng 14 đơn vị thực gửi, giữ tồn đích bằng 0. Đổi lô sai và gọi lại với lô khác không sửa thực gửi hoặc lịch sử. Số dư từng lần nhận khớp tổng biến động có dấu. |
+| Hai phiên · P02 và P03 | Quan sát B chờ A bằng `pg_blocking_pids`. A xuất 4 trong 5. Sau commit, B yêu cầu 3 và bị từ chối. Tồn nguồn còn 1, kho đích chưa tăng và phiếu của B không có phân bổ. |
+| Hai phiên · P01 và P03 | Quan sát B chờ A. Khi lần nhập lô hạn gần của A commit, B đọc lại và từ chối lô hạn xa. Gọi lại với lô gần xuất đúng 2, ghi đúng một lần đổi lô. Nguồn còn 3 ở lô gần và 4 ở lô xa, khớp sổ biến động. |
+
+Chưa đo tải lớn hoặc thời gian chờ theo mức tranh chấp nhiều kho. Nhận chuyển, xử lý chênh lệch, bán, trả và phân quyền từ ứng dụng thuộc các bước tiếp theo.
+
+Căn cứ nghiệp vụ. [SRS](../../docs/requirements/SRS-v1.0.md) · [Business Rules](../../docs/requirements/10-business-rules.md) · [DEC-49 và DEC-50](../../docs/requirements/00-decisions.md) · [Từ điển dữ liệu](../../docs/design/14-data-dictionary.md) · [Thiết kế đồng thời](../../docs/design/10-transaction-concurrency-design-review.md) · [Truy vết tồn kho](../../docs/design/11-inventory-traceability-design-review.md)
