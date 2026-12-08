@@ -225,13 +225,13 @@
       </root>
     </mxGraphModel>
   </diagram>
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
   <diagram id="erd-section-2" name="Nhập kho, xuất kho và tồn kho">
     <mxGraphModel dx="896" dy="673" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1510" pageHeight="1880" math="0" shadow="0">
       <root>
@@ -649,21 +649,21 @@
       </root>
     </mxGraphModel>
   </diagram>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   <diagram id="erd-section-3" name="Chuyển kho">
     <mxGraphModel dx="896" dy="673" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="2020" math="0" shadow="0">
       <root>
@@ -1019,7 +1019,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  
+
   <diagram id="erd-section-4" name="Bán hàng và thanh toán">
     <mxGraphModel dx="896" dy="673" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="2340" math="0" shadow="0">
       <root>
@@ -1372,7 +1372,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  
+
   <diagram id="erd-section-5" name="Khách hàng, điểm thưởng và trả hàng">
     <mxGraphModel dx="896" dy="673" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1620" math="0" shadow="0">
       <root>
@@ -1621,7 +1621,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  
+
   <diagram id="erd-section-6" name="Tài khoản, phân quyền và nhật ký">
     <mxGraphModel dx="896" dy="673" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1370" math="0" shadow="0">
       <root>
