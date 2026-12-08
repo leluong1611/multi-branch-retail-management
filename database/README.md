@@ -78,6 +78,19 @@ Script dữ liệu mẫu sử dụng tham số psql `demo_password` để truy�
 - Lô hàng: 270 lô có hạn sử dụng và 30 lô không có hạn sử dụng.
 - Định mức tồn kho: 100 sản phẩm tại mỗi chi nhánh.
 
+### Kiểm thử chạy lại seed
+
+Sinh viên trực tiếp chạy lại seed và validation trên PostgreSQL 17, tại database kiểm thử `multi_branch_retail_seed_test`.
+
+- `BEGIN` và `COMMIT` thành công. Extension `pgcrypto` đã tồn tại và không phát sinh lỗi.
+- Cả 11 câu `INSERT` trả về `INSERT 0 0`. Tổng số bản ghi vẫn là 1.470.
+- Cả 10 kiểm tra số lượng đều `PASS`. Số lượng theo bảng gồm `CHI_NHANH` 5, `KHO_HANG` 5, `DANH_MUC` 10, `HANG_HOA` 100, `NHA_CUNG_CAP` 15, `LO_HANG` 300, `VAI_TRO` 5, `TAI_KHOAN` 30, `KHACH_HANG` 500 và `DINH_MUC_TON_KHO` 500.
+- Cả 7 kiểm tra tính nhất quán đều có `SoLoi = 0`.
+- `TongTaiKhoan = 30`, `SoHashKhacNhau = 30` và `SoMatKhauHopLe = 30`.
+- Có 270 lô có hạn sử dụng và 30 lô không có hạn sử dụng.
+
+Chưa so sánh dấu vân tay (fingerprint) dữ liệu trước và sau lần chạy lại. Chuỗi tên chi nhánh hiển thị sai dấu trong Terminal có thể do sai lệch mã hóa khi nhập hoặc hiển thị. Giá trị tiếng Việt đang lưu trong PostgreSQL chưa được đối chiếu trực tiếp.
+
 Database kiểm thử được tạo riêng, không thay đổi dữ liệu trong database chính.
 
 Dữ liệu giao dịch lớn và kiểm thử hiệu năng sẽ được thực hiện ở giai đoạn tiếp theo.

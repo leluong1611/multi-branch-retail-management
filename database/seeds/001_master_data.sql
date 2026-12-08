@@ -1,6 +1,6 @@
 -- 20B: Du lieu mau, chi dung cho database phat trien moi.
 -- Chay sau migrations. Dung psql -v ON_ERROR_STOP=1 -v demo_password=...
--- Khong chay lai tren database da co du lieu.
+-- Co the chay lai tren database kiem thu da nap cung bo du lieu mau.
 BEGIN;
 
 INSERT INTO public."CHI_NHANH"
@@ -16,7 +16,8 @@ VALUES
 ('CN02', 'Retail Thanh Xuân', 'Thanh Xuân, Hà Nội', '0000000002', 'HOAT_DONG'),
 ('CN03', 'Retail Hà Đông', 'Hà Đông, Hà Nội', '0000000003', 'HOAT_DONG'),
 ('CN04', 'Retail Đống Đa', 'Đống Đa, Hà Nội', '0000000004', 'HOAT_DONG'),
-('CN05', 'Retail Nam Từ Liêm', 'Nam Từ Liêm, Hà Nội', '0000000005', 'HOAT_DONG');
+('CN05', 'Retail Nam Từ Liêm', 'Nam Từ Liêm, Hà Nội', '0000000005', 'HOAT_DONG')
+ON CONFLICT ("MaChiNhanh") DO NOTHING;
 
 -- Nhập dữ liệu 5 kho hàng
 INSERT INTO public."KHO_HANG"
@@ -45,7 +46,8 @@ INSERT INTO public."DANH_MUC"
 VALUES
 ('DM01', 'Thực phẩm', 'Các mặt hàng thực phẩm', NULL),
 ('DM05', 'Đồ uống', 'Các loại đồ uống', NULL),
-('DM08', 'Hàng tiêu dùng', 'Các mặt hàng tiêu dùng hằng ngày', NULL);
+('DM08', 'Hàng tiêu dùng', 'Các mặt hàng tiêu dùng hằng ngày', NULL)
+ON CONFLICT ("MaDanhMuc") DO NOTHING;
 
 -- Nhập danh mục con
 INSERT INTO public."DANH_MUC"
@@ -62,7 +64,8 @@ VALUES
 ('DM06', 'Nước giải khát', 'Nước ngọt, nước suối, trà', 'DM05'),
 ('DM07', 'Sữa và sản phẩm từ sữa', 'Sữa tươi, sữa chua', 'DM05'),
 ('DM09', 'Chăm sóc cá nhân', 'Dầu gội, kem đánh răng', 'DM08'),
-('DM10', 'Đồ dùng gia đình', 'Giấy vệ sinh, nước rửa chén', 'DM08');
+('DM10', 'Đồ dùng gia đình', 'Giấy vệ sinh, nước rửa chén', 'DM08')
+ON CONFLICT ("MaDanhMuc") DO NOTHING;
 
 -- ==================================================
 -- 20B: NHAP DU LIEU MAU 100 HANG HOA
@@ -211,7 +214,8 @@ SELECT
     loai_hsd,
     'HOAT_DONG',
     NULL
-FROM du_lieu;
+FROM du_lieu
+ON CONFLICT ("MaHangHoa") DO NOTHING;
 
 -- Nhập 15 nhà cung cấp giả lập
 INSERT INTO public."NHA_CUNG_CAP"
@@ -237,7 +241,8 @@ VALUES
 ('NCC12', 'Thực phẩm đóng hộp Việt An', 'Gia Lâm, Hà Nội', '0000010012', 'Bùi Văn An'),
 ('NCC13', 'Phân phối Hưng Thịnh', 'Đông Anh, Hà Nội', '0000010013', 'Ngô Đức Hưng'),
 ('NCC14', 'Thương mại Tân Phú', 'Thanh Trì, Hà Nội', '0000010014', 'Đặng Văn Phú'),
-('NCC15', 'Phân phối Đại Nam', 'Hoài Đức, Hà Nội', '0000010015', NULL);
+('NCC15', 'Phân phối Đại Nam', 'Hoài Đức, Hà Nội', '0000010015', NULL)
+ON CONFLICT ("MaNhaCungCap") DO NOTHING;
 
 -- Nhập 300 lô hàng tự động
 INSERT INTO public."LO_HANG"
