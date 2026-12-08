@@ -27,6 +27,7 @@ Sau khi chạy, làm mới kết nối tương ứng trong DBeaver. Schema `publ
 | `migrations/001_create_tables.sql` | Tạo bảng, PK, UNIQUE, DEFAULT và CHECK cùng dòng. |
 | `migrations/002_add_foreign_keys.sql` | Thêm FK sau khi các khóa đích tồn tại, bao gồm cặp dòng chuyển–lần đếm. Chính sách xóa và cập nhật là RESTRICT. |
 | `migrations/003_add_conditional_uniqueness.sql` | Chặn trùng lần thanh toán thành công, phiếu trả hoàn tất, nghĩa vụ đối soát, hiệu ứng tồn và điểm bằng chỉ mục UNIQUE có điều kiện. |
+| `migrations/004_add_reporting_objects.psql` | Cài ba View báo cáo và hai Function chỉ đọc trong cùng giao dịch, ghi phiên bản 4 vào sổ migration. |
 | `checks/smoke.sql` | Kiểm tra cơ bản trên database thử riêng, hoàn tác dữ liệu giả lập sau kiểm tra. |
 
 Cách mã hóa kỹ thuật trong migration dùng `HOAN_TAT` cho mốc xác nhận nhập/xuất, hoàn tất bán và trả. Kết quả thanh toán dùng `THANH_CONG`, `THAT_BAI` hoặc `CHO_DOI_SOAT`. Các miền khác đã dùng trong CHECK nằm ngay cạnh cột. MaVach vẫn tùy chọn và chưa áp UNIQUE. PK kỹ thuật bigint đơn dùng identity, mã nghiệp vụ còn lại do bên gọi cung cấp. FK ghép của lần đếm chốt và ba FK ghép giảm tồn dùng MATCH SIMPLE vì cùng sử dụng một cột bắt buộc và một cột tùy chọn.
@@ -94,3 +95,44 @@ Chưa so sánh dấu vân tay (fingerprint) dữ liệu trước và sau lần c
 Database kiểm thử được tạo riêng, không thay đổi dữ liệu trong database chính.
 
 Dữ liệu giao dịch lớn và kiểm thử hiệu năng sẽ được thực hiện ở giai đoạn tiếp theo.
+
+## View và Function (20C-02)
+
+| Mã và đối tượng trong `public` | Đầu vào và kết quả |
+| --- | --- |
+| V01 `v_mat_hang_dang_kinh_doanh` | Danh sách hàng đang kinh doanh gồm mã, tên, danh mục trực tiếp và danh mục cha nếu có, đơn vị tính, giá bán và trạng thái. |
+| V02 `v_tong_hop_ton_kho` | Từng cặp chi nhánh–mặt hàng có tồn hoặc định mức. Trả tồn vật lý, tồn có thể bán, ngưỡng và cờ dưới ngưỡng, theo Q06. |
+| V03 `v_doanh_thu_chi_nhanh` | Từng chi nhánh–tháng có giao dịch hợp lệ. Trả số hóa đơn, số phiếu trả, thực thu, tiền hoàn và doanh thu thuần, theo Q11. |
+| F01 `fn_ton_co_the_ban(text, text)` | Nhận mã chi nhánh và mã hàng, trả `bigint` từ V02. Cặp mã hợp lệ chưa có tồn trả 0. Mã thiếu, quá 32 ký tự hoặc không tồn tại báo `22023`. |
+| F02 `fn_tinh_diem_thuong(numeric)` | Nhận tiền thực trả sau giảm điểm, trả điểm nguyên dưới dạng `numeric`. Thương nguyên của tiền không âm chia 10.000 bằng `floor(tiền / 10000)`. NULL, số âm và giá trị không hữu hạn báo `22023`. Hàm chỉ tính điểm. |
+
+V02 loại hàng đã hết hạn và hàng ngừng kinh doanh khỏi tồn có thể bán. Kho nhận chỉ có hàng sau khi nhập lần nhận vào `TON_KHO`. V03 dùng giờ Việt Nam, ghi khoản thu vào tháng hoàn tất hóa đơn và khoản hoàn vào tháng hoàn tất phiếu trả như [quy ước Q11](queries/README.md). Cách quy kỳ là lựa chọn triển khai báo cáo.
+
+Các View dùng `security_invoker = true`, các Function dùng `SECURITY INVOKER` và `search_path = pg_catalog, pg_temp`. Tên quan hệ nghiệp vụ được ghi kèm schema. Migration thu hồi quyền của `PUBLIC` trên cả năm đối tượng. Vai trò sử dụng cần được cấp quyền theo phạm vi nghiệp vụ, bao gồm quyền đọc các bảng nền của View theo mô hình invoker. F01 cũng đọc bảng chi nhánh và hàng hóa để kiểm tra mã. Việc phân quyền theo chi nhánh vẫn phụ thuộc chính sách truy cập đã chốt. [CREATE VIEW](https://www.postgresql.org/docs/17/sql-createview.html) · [CREATE FUNCTION](https://www.postgresql.org/docs/17/sql-createfunction.html)
+
+### Cài đặt và kiểm thử
+
+Chạy từ thư mục gốc repo bằng `psql`. Dùng database thử riêng và tài khoản có quyền chạy migration. Nếu đang ở phiên bản 3, trình chạy chỉ áp dụng phiên bản 4. Lần chạy sau kiểm tra sổ phiên bản và bỏ qua phần đã áp dụng. Sau khi cài, nạp [seed cơ bản](seeds/001_master_data.sql) nếu database thử chưa có seed.
+
+```powershell
+$env:PGCLIENTENCODING = 'UTF8'
+$dbUser = Read-Host 'Tài khoản PostgreSQL'
+$db = 'multi_branch_retail_reporting_test'
+psql -X -h localhost -p 5432 -U $dbUser -W -d $db -f database/migrate.psql
+if ($LASTEXITCODE -ne 0) { throw 'Migration thất bại.' }
+psql -X -h localhost -p 5432 -U $dbUser -W -d $db -f database/checks/view_function_validation.sql
+if ($LASTEXITCODE -ne 0) { throw 'Kiểm thử View và Function thất bại.' }
+```
+
+[view_function_validation.sql](checks/view_function_validation.sql) kiểm tra quyền đối tượng, kết quả trên seed và ca giao dịch có dữ liệu. Script nạp trực tiếp Q06 và Q11 để so sánh từng dòng với V02 và V03 theo cả hai chiều. Dữ liệu giả lập được hoàn tác cuối lượt.
+
+### Kết quả kiểm thử thực tế
+
+- Trên cụm PostgreSQL 17.12 thử riêng, migration tạo đủ ba View và hai Function. Lượt chạy lại trình migration bỏ qua phiên bản 004 đã ghi. Chạy lại riêng định nghĩa 004 trong một giao dịch cũng thành công.
+- Seed tạo 1.470 bản ghi, đạt 10/10 kiểm tra số lượng và 7/7 kiểm tra nhất quán. Bộ kiểm thử View và Function chạy hai lần liên tiếp, mỗi lượt đạt **16/16 điều kiện** và xác nhận hoàn tác. Bộ kiểm thử Q01–Q20 chạy lại đạt **32/32 điều kiện**.
+- Ca tồn cho kết quả 12 đơn vị vật lý và 10 có thể bán vì 2 đơn vị hết hạn. Hàng ngừng kinh doanh có tồn vật lý 4 và tồn có thể bán 0. Kho đích chưa nhận hàng và cặp chưa có định mức hoặc tồn đều trả 0 từ F01.
+- Ca doanh thu phân đúng 25.000 đồng thực thu vào kỳ bán và 25.000 đồng hoàn vào kỳ sau. Các lần thất bại và nhiều dòng hàng không làm tăng doanh thu. V02 và V03 khớp Q06 và Q11 trên dữ liệu có giao dịch.
+- F02 trả lần lượt 0, 0, 1 và 2 cho đầu vào 0, 9.999, 10.000 và 25.999 đồng. Các đầu vào âm, NULL và không hữu hạn bị từ chối. Ca tiền lẻ ngay dưới ngưỡng 10.000 vẫn trả 0.
+- Vai trò thử bị từ chối khi đọc V01 nếu thiếu quyền đọc bảng nền và khi gọi F02 nếu thiếu `EXECUTE`. Hai thao tác thành công sau khi cấp đúng quyền trên cụm thử. Vai trò và các quyền cấp trong ca này được hoàn tác.
+
+Chưa đo hiệu năng với dữ liệu giao dịch lớn hoặc kiểm tra chính sách truy cập theo từng chi nhánh trên môi trường ứng dụng.
