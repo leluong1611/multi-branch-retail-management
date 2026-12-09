@@ -7,8 +7,9 @@ BEGIN
   IF (SELECT count(*) FROM information_schema.tables
       WHERE table_schema = 'public' AND table_type = 'BASE TABLE') <> 35
      OR (SELECT count(*) FROM information_schema.columns
-         WHERE table_schema = 'public') <> 218
-     OR (SELECT count(*) FROM retail_migration.schema_version) <> 3 THEN
+         JOIN information_schema.tables USING (table_catalog, table_schema, table_name)
+         WHERE table_schema = 'public' AND table_type = 'BASE TABLE') <> 218
+     OR (SELECT count(*) FROM retail_migration.schema_version WHERE version BETWEEN 1 AND 3) <> 3 THEN
     RAISE EXCEPTION 'Unexpected schema or migration count';
   END IF;
 END
@@ -60,8 +61,8 @@ UPDATE public."CHI_TIET_CHUYEN_KHO" SET "MaLanKiemDemChot" = -2006
 WHERE "MaChiTietChuyen" = -2004;
 
 INSERT INTO public."HOA_DON"
-  ("MaHoaDon", "MaChiNhanh", "MaNhanVien", "ThoiGianLap", "ThoiGianHoanTat", "TrangThai")
-VALUES ('T20-HD', 'T20-C1', 'T20-NV', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'HOAN_TAT');
+  ("MaHoaDon", "MaChiNhanh", "MaNhanVien", "ThoiGianLap", "TrangThai")
+VALUES ('T20-HD', 'T20-C1', 'T20-NV', CURRENT_TIMESTAMP, 'DA_LAP');
 INSERT INTO public."THANH_TOAN"
   ("MaThanhToan", "MaHoaDon", "SoTienThanhToan", "ThoiGianThanhToan", "KetQuaThanhToan")
 VALUES (-2007, 'T20-HD', 0, CURRENT_TIMESTAMP, 'THANH_CONG'),

@@ -38,20 +38,33 @@ FROM (VALUES ('PAY-OK',2,5000), ('PAY-OK',1,6000), ('PAY-RETRY',1,15000),
              ('PAY-ZERO',1,5000), ('PAY-PERSIST',1,15000), ('PAY-RACE',1,15000)) AS v(id,qty,price);
 
 \if :{?payment_setup}
+INSERT INTO public."LO_HANG" ("MaHangHoa","MaLo","HanSuDung")
+VALUES ('HH001','PAY-PERSIST-LOT',(clock_timestamp() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date + 30);
+INSERT INTO public."PHIEU_NHAP" ("MaPhieuNhap","MaKho","MaNhaCungCap","MaNhanVien","ThoiGianLap","TrangThai")
+VALUES ('PAY-PERSIST-IN','KH01','NCC01','NV008',clock_timestamp(),'DA_LAP');
+INSERT INTO public."CHI_TIET_PHIEU_NHAP" ("MaPhieuNhap","MaHangHoa","MaLo","SoLuongNhap","GiaNhap")
+VALUES ('PAY-PERSIST-IN','HH001','PAY-PERSIST-LOT',1,1000);
+CALL public.sp_xac_nhan_nhap_hang('PAY-PERSIST-IN','NV008');
 COMMIT;
 CALL public.sp_khoi_tao_thu_tien_ban('PAY-PERSIST','NV018','04000000-0000-0000-0000-000000000009',15000,'TIEN_MAT',NULL,NULL);
 CALL public.sp_ghi_nhan_thu_tien_ban('PAY-PERSIST','04000000-0000-0000-0000-000000000009','NV018',
     'DA_THUC_HIEN',15000,clock_timestamp(),'{"tham_chieu":"FIXTURE-PERSIST"}');
--- Mô phỏng các thay đổi của giao dịch nghiệp vụ sau đó, trong giao dịch sẽ rollback.
+-- Hoàn tất qua đường nghiệp vụ thật, sau đó rollback để đối chiếu bằng chứng.
 BEGIN;
-UPDATE public."HOA_DON"
-SET "TrangThai" = 'HOAN_TAT', "ThoiGianHoanTat" = clock_timestamp()
-WHERE "MaHoaDon" = 'PAY-PERSIST';
-INSERT INTO public."THANH_TOAN"
-    ("MaHoaDon","PhuongThucThanhToan","SoTienThanhToan","ThoiGianThanhToan","KetQuaThanhToan","MaDoiSoat")
-SELECT "MaHoaDon","PhuongThucThanhToan","SoTienGiaoDich",clock_timestamp(),'THANH_CONG',"MaDoiSoat"
-FROM public."DOI_SOAT_GIAO_DICH" WHERE "MaHoaDon" = 'PAY-PERSIST';
+CALL public.sp_hoan_tat_ban_hang('PAY-PERSIST','NV018','04000000-0000-0000-0000-000000000009');
 ROLLBACK;
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM public."DOI_SOAT_GIAO_DICH"
+        WHERE "MaHoaDon" = 'PAY-PERSIST' AND "TrangThaiTien" = 'DA_THUC_HIEN'
+          AND "TrangThaiNghiepVu" = 'CHO_DOI_SOAT'
+    ) OR EXISTS (SELECT 1 FROM public."THANH_TOAN" WHERE "MaHoaDon" = 'PAY-PERSIST')
+      OR (SELECT "SoLuongTon" FROM public."TON_KHO" WHERE "MaLo" = 'PAY-PERSIST-LOT') IS DISTINCT FROM 1
+      OR (SELECT "TrangThai" FROM public."HOA_DON" WHERE "MaHoaDon" = 'PAY-PERSIST') IS DISTINCT FROM 'DA_LAP' THEN
+        RAISE EXCEPTION 'Bằng chứng hoặc nghiệp vụ sau rollback không đúng.';
+    END IF;
+END $$;
 \echo OK - fixture and evidence committed, simulated sale rolled back
 \else
 
@@ -99,6 +112,10 @@ SELECT pg_temp.expect_error($q$CALL public.sp_ghi_nhan_thu_tien_ban('PAY-RETRY',
 SELECT pg_temp.expect_error($q$CALL public.sp_ghi_nhan_thu_tien_ban('PAY-RETRY','04000000-0000-0000-0000-000000000003','NV004','THAT_BAI',0,NULL,'{"tham_chieu":"WRONG-BRANCH"}')$q$,'42501');
 CALL public.sp_ghi_nhan_thu_tien_ban('PAY-RETRY','04000000-0000-0000-0000-000000000003','NV003',
     'THAT_BAI',0,NULL,'{"tham_chieu":"FIXTURE-NO-MONEY"}');
+SELECT pg_temp.expect_error($q$UPDATE public."HOA_DON" SET "ThoiGianLap" = "ThoiGianLap" - interval '1 minute'
+    WHERE "MaHoaDon" = 'PAY-RETRY'$q$,'55000');
+SELECT pg_temp.expect_error($q$UPDATE public."CHI_TIET_HOA_DON" SET "DonGiaBan" = 1
+    WHERE "MaHoaDon" = 'PAY-RETRY'$q$,'55000');
 CALL public.sp_khoi_tao_thu_tien_ban('PAY-RETRY','NV018','04000000-0000-0000-0000-000000000004',15000,'TIEN_MAT',NULL,NULL) \gset
 INSERT INTO payment_checks VALUES ('Retry uses new UUID only after verification', :'p_ket_qua' = 'KHOI_TAO_MOI' AND (
     SELECT "TrangThaiTien" = 'THAT_BAI' AND "KetQuaXuLy" = 'XAC_MINH_KHONG_NHAN_TIEN'

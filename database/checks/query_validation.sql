@@ -157,10 +157,18 @@ INSERT INTO public."CHI_TIET_PHIEU_NHAP" ("MaChiTietNhap","MaPhieuNhap","MaHangH
 VALUES (9500,'TEST-RECEIPT','HH001','TEST-SALES-LOT',6,2000);
 INSERT INTO public."TON_KHO" ("MaLanNhan","MaKho","MaHangHoa","MaLo","ThoiGianNhan","SoLuongNhan","SoLuongTon","MaChiTietNhap")
 VALUES (9500,'KH01','HH001','TEST-SALES-LOT','2026-12-30 12:00+07',6,0,9500);
+-- Nạp ảnh chụp lịch sử cho báo cáo trong giao dịch hoàn tác. Ca bảo vệ ghi mới nằm ở sales_completion_validation.sql.
+SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public."HOA_DON"'::regclass AND tgname = 'trg_bao_ve_hoa_don') AS report_sale_guard \gset
+\if :report_sale_guard
+ALTER TABLE public."HOA_DON" DISABLE TRIGGER trg_bao_ve_hoa_don;
+\endif
 INSERT INTO public."HOA_DON" ("MaHoaDon","MaChiNhanh","MaNhanVien","MaKhachHang","ThoiGianLap","ThoiGianHoanTat","SoDiemSuDung","TrangThai")
 VALUES ('TEST-SALE-A','CN01','NV018','KH0001','2026-12-31 22:00+07','2026-12-31 22:00+07',0,'HOAN_TAT'),
        ('TEST-SALE-B','CN01','NV018','KH0001','2026-12-31 23:00+07','2026-12-31 23:00+07',1,'HOAN_TAT'),
        ('TEST-SALE-C','CN01','NV018','KH0001','2026-12-31 23:30+07','2026-12-31 23:30+07',1,'HOAN_TAT');
+\if :report_sale_guard
+ALTER TABLE public."HOA_DON" ENABLE TRIGGER trg_bao_ve_hoa_don;
+\endif
 INSERT INTO public."CHI_TIET_HOA_DON" ("MaChiTietHoaDon","MaHoaDon","MaHangHoa","SoLuongBan","DonGiaBan")
 VALUES (9501,'TEST-SALE-A','HH001',2,10000), (9502,'TEST-SALE-B','HH001',1,4500),
        (9503,'TEST-SALE-B','HH001',2,4500), (9504,'TEST-SALE-C','HH001',1,100);
@@ -204,8 +212,14 @@ VALUES (19500,'KH0001','TEST-SALE-A',NULL,'TICH_DIEM',2,'2026-12-31 22:00+07'),
        (19504,'KH0001',NULL,'TEST-RETURN','THU_HOI_DIEM',-1,'2027-01-04 10:00+07');
 
 -- Cố ý tạo dữ liệu sai để thử bộ lọc báo cáo. Lược đồ cho phép các liên kết cục bộ này.
+\if :report_sale_guard
+ALTER TABLE public."HOA_DON" DISABLE TRIGGER trg_bao_ve_hoa_don;
+\endif
 INSERT INTO public."HOA_DON" ("MaHoaDon","MaChiNhanh","MaNhanVien","ThoiGianLap","ThoiGianHoanTat","TrangThai")
 VALUES ('TEST-NO-PAYMENT','CN01','NV018','2026-12-31 21:00+07','2026-12-31 21:00+07','HOAN_TAT');
+\if :report_sale_guard
+ALTER TABLE public."HOA_DON" ENABLE TRIGGER trg_bao_ve_hoa_don;
+\endif
 INSERT INTO public."CHI_TIET_HOA_DON" ("MaChiTietHoaDon","MaHoaDon","MaHangHoa","SoLuongBan","DonGiaBan")
 VALUES (9509,'TEST-NO-PAYMENT','HH001',99,4500);
 INSERT INTO public."PHIEU_TRA_HANG" ("MaPhieuTra","MaHoaDonGoc","MaNVTiepNhan","ThoiGianTiepNhan",

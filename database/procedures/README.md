@@ -132,7 +132,7 @@ Migration 007 cài [hai procedure](003_sales_payment_reconciliation.sql) theo UC
 |---|---|
 | `CHUA_THUC_HIEN` | Nhân viên bán hàng (`VT05`) đúng chi nhánh đã khởi tạo lượt thu. Nghĩa vụ giữ chỗ trong lúc chờ kết quả. |
 | `DA_THUC_HIEN` | Đã xác nhận đủ số tiền khởi tạo, có giờ giao nhận và JSON bằng chứng dạng object có nội dung. Nhân viên lập lượt ghi kết quả trực tiếp. Sau khi đã báo chưa xác định, quản lý chi nhánh xác minh kết quả. Trạng thái nghiệp vụ của **hồ sơ đối soát** là `CHO_DOI_SOAT`. |
-| `CHUA_XAC_DINH` | Số tiền thực nhận và thời điểm truyền `NULL`. Có thể đính kèm bằng chứng hiện có bằng JSON. Nghĩa vụ vẫn khóa đường thu mới. |
+| `CHUA_XAC_DINH` | Khi chưa biết kết quả giao nhận, truyền số tiền thực nhận và thời điểm `NULL`. Từ migration 008 có thể ghi số tiền dương và thời điểm thực nhận nếu có bằng chứng, ví dụ thực nhận khác số phải trả. Nghĩa vụ vẫn khóa đường thu mới. |
 | `THAT_BAI` | Quản lý (`VT03`) đang hoạt động tại chi nhánh hóa đơn xác minh không nhận tiền. Truyền số tiền 0, thời điểm giao nhận `NULL` và JSON bằng chứng có nội dung. Hồ sơ lưu người, giờ xác minh và kết luận `XAC_MINH_KHONG_NHAN_TIEN`. Lượt thu mới dùng UUID mới. |
 
 Các procedure ghi vào `DOI_SOAT_GIAO_DICH`. Chúng đọc `HOA_DON`, `CHI_TIET_HOA_DON`, `TAI_KHOAN`, `KHACH_HANG` khi dùng điểm và `THANH_TOAN` để phát hiện kết quả nghiệp vụ đã có. Bằng chứng mới được nối thành sự kiện có người ghi, thời điểm và nội dung trong `BangChungDoiSoat`. Gửi lại cùng sự kiện cuối giữ nguyên bằng chứng và kết quả. Kết quả cuối có hiệu lực một lần. Hồ sơ cũ có kết quả không rõ hoặc thiếu xác minh hợp lệ giữ chặn, cần rà soát trước khi xử lý tiếp.
@@ -163,3 +163,34 @@ CALL public.sp_khoi_tao_thu_tien_ban(
 ```
 
 Trên PostgreSQL 17.12 biệt lập, migration 007 áp dụng được từ phiên bản 006 và được bỏ qua khi chạy lại. Script đối soát đạt 7/7 điều kiện và các ca lỗi dự kiến. Phiên B chờ khóa, sau đó bị từ chối với SQLSTATE `55000`. Giao dịch mô phỏng hoàn tất bán rollback cả cập nhật hóa đơn và bản ghi `THANH_TOAN`, còn hồ sơ tiền đã nhận và tham chiếu bằng chứng vẫn đọc được. Hồi quy P01–P03 đạt 12/12, nhận chuyển đạt 10/10, View/Function đạt 16/16 và Q01–Q20 đạt 32/32.
+
+## 20C-04B · Hoàn tất bán hàng và tích điểm
+
+[Migration 008](../migrations/008_add_sales_completion.psql) cài [`sp_hoan_tat_ban_hang(text, text, uuid)`](004_sales_completion.sql). Tham số lần lượt là mã hóa đơn, nhân viên bán hàng đang hoạt động tại chi nhánh hóa đơn và UUID đã dùng để xác nhận đủ tiền. Với hóa đơn 0 đồng, bỏ UUID hoặc truyền `NULL`. Procedure sử dụng đơn giá lịch sử của dòng, tính lại số phải trả sau giảm điểm và kiểm tra số dư điểm cùng tồn sau khi lấy khóa. Hóa đơn trả tiền phải có hồ sơ nhận đủ tiền khớp UUID, hóa đơn, chi nhánh và nghĩa vụ. Hóa đơn 0 đồng có bản ghi `THANH_TOAN` thành công với phương thức và mã đối soát `NULL`.
+
+Procedure lấy tồn đúng kho và mặt hàng. Hàng có hạn được xét từ lô còn hạn gần nhất, rồi theo giờ nhận và mã lần nhận. Hàng không hạn xét theo giờ nhận và mã lần nhận. Lần nhận từ nguồn chuyển phải thuộc phiếu đã hoàn tất nhận. Phân bổ, giảm tồn, biến động `XUAT_BAN`, bản ghi thanh toán, trừ điểm, hoàn tất hóa đơn, cập nhật hồ sơ đối soát và nhật ký cùng một giao dịch.
+
+[Các trigger](../triggers/001_sales_triggers.sql) chặn tạo hóa đơn ở trạng thái `HOAN_TAT` và cố định đầu hóa đơn, chi tiết khi đã khởi tạo lượt thu hoặc có thanh toán thành công. Nội dung vẫn được giữ nguyên khi lượt thu đã được xác minh không nhận tiền. Khi chuyển sang `HOAN_TAT`, trigger kiểm tra số phải trả và bằng chứng nhận tiền, phân bổ đủ theo dòng, đúng kho và mặt hàng, biến động xuất bán cùng mốc hoàn tất, số dư tồn khớp sổ và lịch sử sử dụng điểm đúng khách, đúng lượng. Trigger tích điểm chạy sau các kiểm tra này, dùng F02 trên số thực trả và chỉ ghi khi khách là thành viên có điểm thưởng dương. Ràng buộc duy nhất theo hóa đơn và loại lịch sử bảo vệ việc ghi điểm một lần. Tài khoản có quyền ghi nhiều bảng vẫn cần được giới hạn ở lớp phân quyền để bảo vệ dữ liệu nguồn.
+
+Thứ tự khóa là đầu hóa đơn → kho (`FOR NO KEY UPDATE`) → tài khoản → dòng hóa đơn → hàng → lô → lần nhận theo mã → khách hàng → hồ sơ đối soát. Kho là điểm tuần tự hóa chung với P01–P03 và nhận chuyển. Khách hàng được khóa cả khi hóa đơn không dùng điểm để tuần tự hóa cập nhật điểm giữa nhiều kho. Khi sửa chi tiết trực tiếp, trigger lấy khóa đầu hóa đơn theo mã và dùng `NOWAIT` để tránh chờ ngược với luồng hoàn tất. Nếu gặp SQLSTATE `55P03`, bên gọi cần đọc lại hóa đơn trước khi thử chỉnh sửa. Procedure và hàm trigger chạy với `SECURITY INVOKER`, cố định `search_path`, thu hồi quyền `PUBLIC`. Các thao tác nghiệp vụ dùng `READ COMMITTED` và danh tính đã xác thực từ bên gọi.
+
+### Sai số tiền, rollback và mất phản hồi
+
+[Bản thay thế procedure ghi tiền](005_sales_payment_amount_evidence.sql) giữ giao diện 007. Nếu thực nhận sai số tiền, ghi `CHUA_XAC_DINH` cùng số dương thực nhận, thời điểm và JSON bằng chứng. Số phải trả giữ ở `SoTienGiaoDich`, số thực nhận và thời điểm nằm trong sự kiện JSON. Hồ sơ này giữ chặn lượt thu mới, chặn hoàn tất bán và chặn xác minh không nhận tiền khi lịch sử đã có bằng chứng thực nhận dương. Việc xử lý tiếp cần đối chiếu thực tế. Bước này không tự thu thêm hoặc hoàn tiền.
+
+Commit hồ sơ tiền trước khi mở giao dịch hoàn tất bán. Nếu bán lỗi, giao dịch bán rollback và hồ sơ tiền đã commit vẫn tồn tại để đối soát. Khi mất phản hồi sau hoàn tất, tra theo hóa đơn và UUID. Gọi lại đúng UUID trên hóa đơn đã hoàn tất chỉ trả thông báo và giữ nguyên hiệu ứng. Với hóa đơn 0 đồng, gọi lại với UUID `NULL`. Khi mất phản hồi sau **khởi tạo** thu tiền, `DA_TON_TAI` và trạng thái `CHUA_THUC_HIEN` chỉ phản ánh hồ sơ, không cấp quyền thu thêm. Xác minh tình trạng thực tế trước khi quyết định tiếp tục. Hoàn tiền bù trừ thuộc 20C-05.
+
+### Kiểm thử bán hàng
+
+Chạy [script kiểm thử](../checks/sales_completion_validation.sql) trên database thử riêng `multi_branch_retail_sale_test` hoặc tên có hậu tố như `_race`, đã migration và nạp seed. Chế độ mặc định hoàn tác fixture. Trên database thử mới, `-v sale_setup=1` commit hóa đơn và bằng chứng thu để chuẩn bị hai ca tranh chấp và hai ca lỗi sau thu tiền.
+
+| Ca hai phiên | Phiên A, giữ giao dịch sau `CALL` | Phiên B, gọi khi A đang giữ khóa |
+|---|---|---|
+| Cùng kho, cùng tồn | `SB-ST-A`, `NV018`, UUID có hậu tố `000000000008` | `SB-ST-B`, `NV018`, hậu tố `000000000009` |
+| Khác kho, cùng thành viên | `SB-PT-A`, `NV018`, hậu tố `000000000010` | `SB-PT-B`, `NV019`, hậu tố `000000000011` |
+
+Các UUID dùng tiền tố `08000000-0000-0000-0000-`. Quan sát B chờ bằng `pg_blocking_pids`, commit A và xác nhận B báo thiếu tồn ở ca đầu, thiếu điểm ở ca sau. Chạy lại script với `-v sale_verify=1` để đối chiếu số dư, hóa đơn, thanh toán và bằng chứng tiền còn giữ sau rollback.
+
+Trên PostgreSQL 17.12 biệt lập, migration 008 cài được từ 007, cài được trên database mới và được bỏ qua khi chạy lại. Trong lượt kiểm thử ban đầu, cả hai phiên B ở hai ca tranh chấp đều chờ khóa và đọc lại số dư sau khi A commit. Ca lỗi thiếu tồn ở dòng sau và ca lỗi tràn số dư tại trigger đều hoàn tác nghiệp vụ bán, đồng thời giữ hồ sơ tiền đã commit. Hồi quy P01–P03 đạt 12/12 và nhận chuyển đạt 10/10.
+
+Lượt FIX01 đạt 8/8 điều kiện bán hàng, gồm chặn ghi trực tiếp thiếu hoặc sai dữ liệu, cùng 7/7 điều kiện đối soát và smoke. Fixture đối soát chạy procedure thực rồi rollback để kiểm bằng chứng. Các fixture báo cáo lịch sử cố ý nạp ảnh chụp cũ với trigger bảo vệ tạm tắt chỉ quanh lệnh nạp đầu hóa đơn trong giao dịch thử, rồi bật lại trước khi chạy kiểm tra báo cáo.

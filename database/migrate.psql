@@ -66,4 +66,12 @@ INSERT INTO retail_migration.schema_version (version, name) VALUES (7, '007_add_
 \echo Migration 7 already applied
 \endif
 
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 8) AS pending \gset
+\if :pending
+\ir migrations/008_add_sales_completion.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (8, '008_add_sales_completion.psql');
+\else
+\echo Migration 8 already applied
+\endif
+
 COMMIT;

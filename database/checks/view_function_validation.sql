@@ -123,11 +123,19 @@ INSERT INTO public."CHI_TIET_CHUYEN_KHO" ("MaChiTietChuyen","MaPhieuChuyen","MaH
 VALUES (9701,'VF-IN-TRANSIT','HH001','VF-LIVE',3,3);
 INSERT INTO public."PHAN_BO_CHUYEN_KHO" ("MaChiTietChuyen","MaLanNhan","SoLuongPhanBo") VALUES (9701,9701,3);
 
+-- Nạp ảnh chụp lịch sử theo mốc cố định để thử báo cáo tháng trong giao dịch hoàn tác.
+SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public."HOA_DON"'::regclass AND tgname = 'trg_bao_ve_hoa_don') AS report_sale_guard \gset
+\if :report_sale_guard
+ALTER TABLE public."HOA_DON" DISABLE TRIGGER trg_bao_ve_hoa_don;
+\endif
 INSERT INTO public."HOA_DON" ("MaHoaDon","MaChiNhanh","MaNhanVien","ThoiGianLap","ThoiGianHoanTat","TrangThai")
 SELECT 'VF-SALE','CN01','NV018',month_start - interval '90 minutes',month_start - interval '1 hour','HOAN_TAT'
 FROM fixture_clock
 UNION ALL
 SELECT 'VF-FAILED','CN01','NV018',month_start - interval '2 hours',NULL,'MOI_LAP' FROM fixture_clock;
+\if :report_sale_guard
+ALTER TABLE public."HOA_DON" ENABLE TRIGGER trg_bao_ve_hoa_don;
+\endif
 INSERT INTO public."CHI_TIET_HOA_DON" ("MaChiTietHoaDon","MaHoaDon","MaHangHoa","SoLuongBan","DonGiaBan")
 VALUES (9701,'VF-SALE','HH001',1,12500), (9702,'VF-SALE','HH001',1,12500);
 INSERT INTO public."PHAN_BO_BAN_HANG" ("MaChiTietHoaDon","MaLanNhan","SoLuongPhanBo")
