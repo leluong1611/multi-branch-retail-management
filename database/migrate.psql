@@ -1,0 +1,117 @@
+\set ON_ERROR_STOP on
+BEGIN;
+SET LOCAL search_path TO pg_catalog, public;
+SELECT pg_advisory_xact_lock(60127020);
+
+CREATE SCHEMA IF NOT EXISTS retail_migration;
+CREATE TABLE IF NOT EXISTS retail_migration.schema_version (
+  version integer PRIMARY KEY,
+  name text NOT NULL,
+  applied_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 1) AS pending \gset
+\if :pending
+\ir migrations/001_create_tables.sql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (1, '001_create_tables.sql');
+\else
+\echo Migration 1 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 2) AS pending \gset
+\if :pending
+\ir migrations/002_add_foreign_keys.sql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (2, '002_add_foreign_keys.sql');
+\else
+\echo Migration 2 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 3) AS pending \gset
+\if :pending
+\ir migrations/003_add_conditional_uniqueness.sql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (3, '003_add_conditional_uniqueness.sql');
+\else
+\echo Migration 3 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 4) AS pending \gset
+\if :pending
+\ir migrations/004_add_reporting_objects.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (4, '004_add_reporting_objects.psql');
+\else
+\echo Migration 4 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 5) AS pending \gset
+\if :pending
+\ir migrations/005_add_inventory_procedures.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (5, '005_add_inventory_procedures.psql');
+\else
+\echo Migration 5 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 6) AS pending \gset
+\if :pending
+\ir migrations/006_add_transfer_receipt.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (6, '006_add_transfer_receipt.psql');
+\else
+\echo Migration 6 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 7) AS pending \gset
+\if :pending
+\ir migrations/007_add_sales_payment_reconciliation.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (7, '007_add_sales_payment_reconciliation.psql');
+\else
+\echo Migration 7 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 8) AS pending \gset
+\if :pending
+\ir migrations/008_add_sales_completion.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (8, '008_add_sales_completion.psql');
+\else
+\echo Migration 8 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 9) AS pending \gset
+\if :pending
+\ir migrations/009_add_return_intake.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (9, '009_add_return_intake.psql');
+\else
+\echo Migration 9 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 10) AS pending \gset
+\if :pending
+\ir migrations/010_add_return_completion.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (10, '010_add_return_completion.psql');
+\else
+\echo Migration 10 already applied
+\endif
+
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 11) AS pending \gset
+\if :pending
+\ir migrations/011_add_sale_compensation.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (11, '011_add_sale_compensation.psql');
+\else
+\echo Migration 11 already applied
+\endif
+
+SELECT NOT EXISTS (
+    SELECT 1
+    FROM retail_migration.schema_version
+    WHERE version = 12
+) AS pending \gset
+
+\if :pending
+\ir migrations/012_add_audit_triggers.psql
+INSERT INTO retail_migration.schema_version
+    (version, name)
+VALUES
+    (12, '012_add_audit_triggers.psql');
+\else
+\echo Migration 12 already applied
+\endif
+
+COMMIT;

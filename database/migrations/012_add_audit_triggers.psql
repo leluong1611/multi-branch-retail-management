@@ -1,0 +1,4 @@
+ALTER TABLE public."NHAT_KY_HE_THONG"
+ALTER COLUMN "MaDoiTuong" TYPE varchar(256);
+
+\ir ../triggers/003_audit.sql

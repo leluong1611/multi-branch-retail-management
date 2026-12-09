@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="773" viewBox="0 0 1100 773" role="img" font-family="Arial, sans-serif">
+  <title>Chuỗi bán lẻ đa chi nhánh — Kho hàng</title>
+  <rect width="1100" height="773" fill="#fff" />
+  <rect x="214" y="79" width="672" height="630" fill="#fff" stroke="#91a6bd" stroke-width="1.4" />
+  <text x="550" y="43" text-anchor="middle" font-size="25" fill="#18283e" font-weight="700">Chuỗi bán lẻ đa chi nhánh</text>
+  <text x="550" y="108" text-anchor="middle" font-size="18" fill="#18283e" font-weight="700">Kho hàng</text>
+  <path id="e1_12" d="M128 488 L153 475.5 H198 L305.0 161.0 H387.75" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_12" d="M972 488 L947 475.5 H902 L795.0 161.0 H712.25" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e3_12" d="M128 322 L153 312.0 H198 L305.0 149.0 H387.75" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e4_12" d="M972 322 L947 322.0 H902 L795.0 149.0 H712.25" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e1_13" d="M128 488 L153 500.5 H198 L305.0 655.0 H385.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_13" d="M972 488 L947 500.5 H902 L795.0 655.0 H715.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e1_14" d="M128 488 L153 480.5 H198 L305.0 261.0 H333.667" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_14" d="M972 488 L947 480.5 H902 L795.0 255.0 H770.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e3_14" d="M128 322 L153 317.0 H198 L305.0 249.0 H333.667" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e1_15" d="M128 488 L153 485.5 H198 L305.0 361.0 H387.75" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e2_15" d="M972 488 L947 485.5 H902 L795.0 355.0 H715.0" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e3_15" d="M128 322 L153 322.0 H198 L305.0 349.0 H387.75" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e1_16" d="M128 488 L153 490.5 H198 L305.0 461.0 H387.75" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e2_16" d="M972 488 L947 490.5 H902 L795.0 455.0 H715.0" fill="none" stroke="#60738b" stroke-width="1.35" stroke-dasharray="5 4" />
+  <path id="e3_16" d="M128 322 L153 327.0 H198 L305.0 449.0 H387.75" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e1_17" d="M128 488 L153 495.5 H198 L305.0 561.0 H373.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e2_17" d="M972 488 L947 495.5 H902 L795.0 555.0 H730.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <path id="e3_17" d="M128 322 L153 332.0 H198 L305.0 549.0 H373.0" fill="none" stroke="#405975" stroke-width="1.35" />
+  <ellipse cx="550" cy="155" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="150" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-12</text>
+  <text x="550" y="172" text-anchor="middle" font-size="17" fill="#18283e">Tra cứu tồn kho</text>
+  <ellipse cx="550" cy="255" rx="220.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="250" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-14</text>
+  <text x="550" y="272" text-anchor="middle" font-size="17" fill="#18283e">Kiểm tra cảnh báo tồn kho và hạn sử dụng</text>
+  <ellipse cx="550" cy="355" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="350" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-15</text>
+  <text x="550" y="372" text-anchor="middle" font-size="17" fill="#18283e">Nhập kho</text>
+  <ellipse cx="550" cy="455" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="450" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-16</text>
+  <text x="550" y="472" text-anchor="middle" font-size="17" fill="#18283e">Xuất kho</text>
+  <ellipse cx="550" cy="555" rx="180.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="550" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-17</text>
+  <text x="550" y="572" text-anchor="middle" font-size="17" fill="#18283e">Tra cứu lịch sử nhập, xuất kho</text>
+  <ellipse cx="550" cy="655" rx="165.0" ry="33" fill="#edf5ff" stroke="#405975" stroke-width="1.4" />
+  <text x="550" y="650" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">UC-13</text>
+  <text x="550" y="672" text-anchor="middle" font-size="17" fill="#18283e">Thiết lập mức tồn tối thiểu</text>
+  <circle cx="106" cy="304" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M106 312 v26 m-21 -16 h42 M106 338 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="106" y="379" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-04</text>
+  <text x="106" y="401" text-anchor="middle" font-size="17" fill="#18283e">Nhân viên kho</text>
+  <circle cx="106" cy="470" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M106 478 v26 m-21 -16 h42 M106 504 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="106" y="545" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-02</text>
+  <text x="106" y="567" text-anchor="middle" font-size="17" fill="#18283e">Quản lý toàn chuỗi</text>
+  <circle cx="994" cy="304" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M994 312 v26 m-21 -16 h42 M994 338 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="994" y="379" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-05</text>
+  <text x="994" y="401" text-anchor="middle" font-size="17" fill="#18283e">Nhân viên bán hàng</text>
+  <circle cx="994" cy="470" r="8" fill="#fff" stroke="#18283e" stroke-width="1.7" />
+  <path d="M994 478 v26 m-21 -16 h42 M994 504 l-16 18 m16 -18 l16 18" stroke="#18283e" fill="none" stroke-width="1.7" stroke-linecap="round" />
+  <text x="994" y="545" text-anchor="middle" font-size="15" fill="#18283e" font-weight="700">ACT-03</text>
+  <text x="994" y="567" text-anchor="middle" font-size="17" fill="#18283e">Quản lý chi nhánh</text>
+  <text x="550" y="744" text-anchor="middle" font-size="15" fill="#405975">Nét liền: thao tác. Nét đứt: chỉ xem. Phạm vi theo ma trận phân quyền.</text>
+</svg>
