@@ -194,3 +194,25 @@ Các UUID dùng tiền tố `08000000-0000-0000-0000-`. Quan sát B chờ bằng
 Trên PostgreSQL 17.12 biệt lập, migration 008 cài được từ 007, cài được trên database mới và được bỏ qua khi chạy lại. Trong lượt kiểm thử ban đầu, cả hai phiên B ở hai ca tranh chấp đều chờ khóa và đọc lại số dư sau khi A commit. Ca lỗi thiếu tồn ở dòng sau và ca lỗi tràn số dư tại trigger đều hoàn tác nghiệp vụ bán, đồng thời giữ hồ sơ tiền đã commit. Hồi quy P01–P03 đạt 12/12 và nhận chuyển đạt 10/10.
 
 Lượt FIX01 đạt 8/8 điều kiện bán hàng, gồm chặn ghi trực tiếp thiếu hoặc sai dữ liệu, cùng 7/7 điều kiện đối soát và smoke. Fixture đối soát chạy procedure thực rồi rollback để kiểm bằng chứng. Các fixture báo cáo lịch sử cố ý nạp ảnh chụp cũ với trigger bảo vệ tạm tắt chỉ quanh lệnh nạp đầu hóa đơn trong giao dịch thử, rồi bật lại trước khi chạy kiểm tra báo cáo.
+
+## 20C-05A · Tiếp nhận trả hàng
+
+[Migration 009](../migrations/009_add_return_intake.psql) cài [`public.sp_tiep_nhan_tra_hang(text, text, text, text, jsonb)`](006_return_intake.sql). Tham số lần lượt là mã phiếu trả mới, mã hóa đơn gốc, mã nhân viên bán hàng (`VT05`) đang hoạt động tại chi nhánh bán, lý do, và mảng JSON phân loại. Mỗi phần tử ghi `dong_ban`, `lan_nhan_goc`, `so_luong` và `tinh_trang`. Nhân viên kiểm hàng và ghi `NGUYEN_VEN` cho hàng nguyên vẹn chưa mở hoặc `LOI_XAC_NHAN` cho hàng có lỗi đã xác nhận.
+
+```sql
+CALL public.sp_tiep_nhan_tra_hang('PT01', 'HD01', 'NV018', 'Đã kiểm hàng và xác nhận lỗi',
+    '[{"dong_ban":301,"lan_nhan_goc":801,"so_luong":2,"tinh_trang":"NGUYEN_VEN"},
+      {"dong_ban":301,"lan_nhan_goc":801,"so_luong":1,"tinh_trang":"LOI_XAC_NHAN"}]');
+```
+
+Ví dụ áp dụng cho hóa đơn có một dòng bán 3 đơn vị lấy từ lần nhận 801. Với hóa đơn nhiều dòng hoặc nhiều lần nhận, tổng từng dòng và từng cặp dòng–lần nhận phải khớp phân bổ bán gốc. Procedure tách chi tiết theo tình trạng và ghi lượng dự kiến nhập lại ở từng phân bổ. Chỉ phần nguyên vẹn của hàng đang kinh doanh và lô đủ điều kiện hạn dùng tại lúc tiếp nhận có lượng nhập lại dương.
+
+Procedure tính dự kiến hoàn tiền từ `THANH_TOAN` thành công, hoàn điểm và thu hồi từ `LICH_SU_DIEM`. `DA_TIEP_NHAN` là yêu cầu đủ điều kiện tại lúc kiểm tra. `CHO_QUAN_LY` là yêu cầu hợp lệ nhưng số dư điểm cộng điểm được hoàn chưa đủ thu hồi. Cả hai để trống mốc hoàn tất và người duyệt. PostgreSQL lấy `ThoiGianTiepNhan` bằng `clock_timestamp()` sau khi kiểm tra, tối đa 72 giờ từ mốc hoàn tất hóa đơn. 20C-05B sử dụng lại mốc đã lưu theo DEC-51 và kiểm tra lại số dư điểm, điều kiện hoàn tất và điều kiện nhập lại.
+
+Khóa theo thứ tự hóa đơn gốc → kho → tài khoản → dòng và phân bổ bán → hàng → lô → lần nhận → khách hàng → thanh toán và lịch sử điểm. Khóa đầu hóa đơn tuần tự hóa các lượt tiếp nhận. Hóa đơn đã có phiếu trả sẽ bị từ chối tạo mới, kể cả phiếu đang chờ. Khi mất phản hồi, tra cứu theo mã phiếu hoặc hóa đơn gốc. Procedure dùng `READ COMMITTED`, `SECURITY INVOKER`, cố định `search_path` và thu hồi quyền `PUBLIC`. Giao dịch chỉ tạo đầu phiếu, chi tiết, phân bổ trả và nhật ký tiếp nhận. Hoàn tiền theo DEC-52, thay đổi tồn và điểm thuộc 20C-05B.
+
+### Kiểm thử tiếp nhận
+
+Chạy [script kiểm thử](../checks/return_intake_validation.sql) trên database thử riêng `multi_branch_retail_return_test` hoặc tên có hậu tố như `_race`, đã migration và nạp seed. Chế độ mặc định hoàn tác fixture. Chạy `-v return_setup=1` trên database thử mới để commit fixture hai phiên. Cả hai phiên tiếp nhận hóa đơn `RT-RACE` bằng `NV018` và phân bổ gốc của dòng 20908, dùng mã phiếu `RT-RACE-A` và `RT-RACE-B`. Phiên A giữ giao dịch sau khi gọi. Quan sát B chờ qua `pg_blocking_pids`, commit A rồi kiểm tra B báo đã có phiếu. Chạy `-v return_verify=1` để xác nhận một phiếu và một nhật ký tiếp nhận.
+
+Trên PostgreSQL 17.12 biệt lập, migration 009 cài được trên database mới, nâng từ 008 và bỏ qua đúng phiên bản khi chạy lại. Kiểm thử đạt 8/8 điều kiện và các ca từ chối dự kiến. Hóa đơn ở giờ 71 thiếu điểm được lưu chờ quản lý, còn yêu cầu mới ở giờ 73 bị từ chối. Phiên B chờ rồi bị từ chối sau commit của A, để lại một phiếu và một nhật ký. Hồi quy P01–P03 đạt 12/12, nhận chuyển 10/10, đối soát 7/7, bán hàng 8/8, View/Function 16/16, Q01–Q20 32/32 và smoke đạt.
