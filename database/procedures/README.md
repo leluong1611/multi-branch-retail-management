@@ -252,3 +252,37 @@ Chạy [script kiểm thử](../checks/return_completion_validation.sql) trên d
 UUID dùng tiền tố `10000000-0000-0000-0000-`. Chạy `-v completion_verify=1` để xác minh chỉ một lần hoàn tất và bằng chứng của phiếu thiếu điểm vẫn chờ đối soát.
 
 Trên PostgreSQL 17.12 biệt lập, migration 010 cài mới, nâng từ 009 và chạy lại thành công. Bộ hoàn tất đạt 8/8 điều kiện và các ca lỗi dự kiến, gồm tràn số dư, sai số tiền, sai UUID, ghi trực tiếp thiếu hiệu ứng và rollback do lỗi nhật ký cuối giao dịch. Cả ba ca hai phiên đều quan sát được chờ khóa. Khởi tạo trùng bị từ chối, gọi hoàn tất trùng trả kết quả đã hoàn tất, còn tranh chấp điểm khác chi nhánh giữ bằng chứng chờ đối soát và tiếp tục được bằng UUID cũ khi đủ điểm. Hồi quy P01–P03 đạt 12/12, nhận chuyển 10/10, đối soát bán 7/7, bán hàng 8/8, tiếp nhận trả 8/8, View/Function 16/16, Q01–Q20 32/32 và smoke đạt.
+
+## 20C-05C · Hoàn tiền bù trừ giao dịch bán thất bại
+
+[Migration 011](../migrations/011_add_sale_compensation.psql) cài [ba procedure](008_sale_compensation.sql) cho quản lý đang hoạt động tại chi nhánh hóa đơn (`VT03`).
+
+| Procedure | Tham số theo thứ tự |
+|---|---|
+| `sp_khoi_tao_hoan_tien_bu_tru` | Mã hóa đơn, mã quản lý, UUID nhận gốc, UUID hoàn, số thực nhận được xác minh, lý do bán thất bại, JSON bằng chứng xác minh, sau đó hai đối số `NULL` cho kết quả và trạng thái tiền. |
+| `sp_ghi_nhan_hoan_tien_bu_tru` | Mã hóa đơn, UUID hoàn, mã quản lý, trạng thái tiền, số thực hoàn, giờ giao nhận và JSON bằng chứng. |
+| `sp_hoan_tat_hoan_tien_bu_tru` | Mã hóa đơn, UUID hoàn và mã quản lý. |
+
+Quản lý xác minh hóa đơn chưa hoàn tất và lý do bán không thể hoàn tất. Số được duyệt phải khớp sự kiện thực nhận đã lưu. Với hồ sơ 008 có số thực nhận lệch, procedure lấy số thực nhận dương từ sự kiện `CHUA_XAC_DINH` có bằng chứng và giờ nhận. Hồ sơ gốc giữ nguyên số dự kiến, trạng thái tiền và bằng chứng. Nghĩa vụ `<mã hóa đơn>:HOAN_KHAC_PHUC` lưu số thực nhận cần hoàn, phương thức gốc và liên kết `MaDoiSoatGoc`.
+
+1. Khởi tạo và commit trước khi giao nhận tiền ngoài PostgreSQL. Chỉ tiếp tục giao nhận khi chính lượt trả `KHOI_TAO_MOI` đã được xác nhận commit. Cùng UUID và nội dung trả `DA_TON_TAI` để tra cứu.
+2. Sau giao nhận, ghi bằng chứng trong giao dịch khác. `DA_THUC_HIEN` cần số thực hoàn đúng nghĩa vụ. Khi chưa xác định được kết quả, ghi `CHUA_XAC_DINH` với số tiền và giờ `NULL`. Có thể ghi kèm số dương và giờ nếu đã có chứng từ thực hoàn lệch. Lượt mới chỉ mở sau khi quản lý xác minh `THAT_BAI` với bằng chứng chưa hoàn tiền. Nếu đã ghi thực hoàn dương thì tiếp tục đối soát lượt cũ.
+3. Commit bằng chứng trước khi mở giao dịch chốt đối soát. Procedure chuyển hồ sơ gốc và hồ sơ hoàn sang `DA_GIAI_QUYET`, ghi kết quả `DA_HOAN_TIEN_KHAC_PHUC` và nhật ký. Khi rollback, bằng chứng đã commit vẫn ở `CHO_DOI_SOAT`. Khi mất phản hồi, tra UUID và nghĩa vụ trước khi xử lý lại. Nếu PostgreSQL mất kết nối hoàn toàn, giữ chứng từ ngoài CSDL và xác minh theo DEC-52.
+
+[Trigger bảo vệ](../triggers/003_sale_compensation_protection.sql) chặn ghi lượt thu mới, thanh toán bán thành công và chuyển hóa đơn sang hoàn tất khi lượt hoàn còn mở hoặc tiền đã hoàn. Nếu tất cả lượt hoàn đều đã được quản lý xác minh chưa hoàn tiền, điều kiện bán và thu tiền trở lại theo các procedure cũ. Bằng chứng của từng lượt vẫn được giữ. Luồng bù trừ chỉ ghi `DOI_SOAT_GIAO_DICH` và nhật ký. Chứng từ bán, tồn, điểm và doanh thu giữ nguyên.
+
+Thứ tự khóa là hóa đơn → tài khoản → hồ sơ tiền nhận gốc → hồ sơ hoàn. Bán hàng dùng chung khóa hóa đơn trước khi khóa kho. Các procedure dùng `READ COMMITTED`, `SECURITY INVOKER`, cố định `search_path` và thu hồi quyền `PUBLIC`. Phân quyền ghi trực tiếp nhiều bảng thuộc 20E. Thao tác tiền thực tế và lưu chứng từ ngoài PostgreSQL do bên vận hành thực hiện.
+
+### Kiểm thử hoàn bù trừ
+
+Chạy [script kiểm thử](../checks/sale_compensation_validation.sql) trên database thử mới `multi_branch_retail_compensation_test` hoặc có hậu tố, đã migration và nạp seed. Fixture commit riêng để kiểm tra rollback vẫn giữ bằng chứng. Chế độ `-v compensation_setup=1` chuẩn bị ba ca hai phiên. Trong mỗi ca giữ giao dịch A sau khi gọi, quan sát B qua `pg_blocking_pids` rồi commit A.
+
+| Ca | Phiên A | Phiên B |
+|---|---|---|
+| Trùng nghĩa vụ | Mở hoàn cho `CP-BLOCK` với UUID nhận hậu tố `000000000004`, UUID hoàn hậu tố `000000000014`. | Mở cùng hóa đơn với UUID hoàn hậu tố `000000000024`. |
+| Hoàn bù trừ thắng | Mở hoàn `CP-HOLD` với UUID nhận hậu tố `000000000006`, UUID hoàn hậu tố `000000000016`. | Hoàn tất bán `CP-HOLD`. |
+| Bán thắng | Hoàn tất bán `CP-SELL` với UUID nhận hậu tố `000000000005`. | Mở hoàn `CP-SELL` với UUID hoàn hậu tố `000000000015`. |
+
+UUID dùng tiền tố `11000000-0000-0000-0000-`. Nhân viên bán giả lập là `NV018`, quản lý là `NV003`. Chạy `-v compensation_verify=1` để đối chiếu kết quả sau ba ca.
+
+Trên PostgreSQL 17.12 biệt lập, migration 011 cài mới, nâng từ 010 và chạy lại thành công. Bộ hoàn bù trừ đạt 7/7 điều kiện và các ca lỗi dự kiến. Ca thực nhận 12.000 đồng trên nghĩa vụ bán 20.000 đồng hoàn đúng 12.000 đồng. Lỗi nhật ký khi chốt đối soát giữ nguyên bằng chứng đã commit. Cả ba ca hai phiên đều quan sát được chờ khóa. Lượt mở trùng bị từ chối, và bên lấy được khóa hóa đơn trước quyết định kết quả giữa bán và hoàn bù trừ. Hồi quy đối soát bán 7/7, hoàn tất bán 8/8, tiếp nhận trả 8/8 và hoàn tất trả 8/8 đều đạt.

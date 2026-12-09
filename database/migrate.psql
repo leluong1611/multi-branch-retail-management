@@ -90,4 +90,12 @@ INSERT INTO retail_migration.schema_version (version, name) VALUES (10, '010_add
 \echo Migration 10 already applied
 \endif
 
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 11) AS pending \gset
+\if :pending
+\ir migrations/011_add_sale_compensation.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (11, '011_add_sale_compensation.psql');
+\else
+\echo Migration 11 already applied
+\endif
+
 COMMIT;

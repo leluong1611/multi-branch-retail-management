@@ -34,6 +34,7 @@ Sau khi chạy, làm mới kết nối tương ứng trong DBeaver. Schema `publ
 | `migrations/008_add_sales_completion.psql` | Cài [hoàn tất bán hàng, bảo vệ nội dung hóa đơn và trigger tích điểm](procedures/README.md#20c-04b--hoàn-tất-bán-hàng-và-tích-điểm). Cập nhật procedure ghi bằng chứng sai số tiền. |
 | `migrations/009_add_return_intake.psql` | Cài [tiếp nhận và kiểm tra trả toàn bộ hóa đơn](procedures/README.md#20c-05a--tiếp-nhận-trả-hàng), ghi dự kiến tiền, điểm và lượng nhập lại. |
 | `migrations/010_add_return_completion.psql` | Cài [đối soát hoàn tiền và hoàn tất trả hàng](procedures/README.md#20c-05b--hoàn-tiền-và-hoàn-tất-trả-hàng), nhập lại tồn, cập nhật điểm và bảo vệ chứng từ. |
+| `migrations/011_add_sale_compensation.psql` | Cài [hoàn tiền bù trừ giao dịch bán thất bại](procedures/README.md#20c-05c--hoàn-tiền-bù-trừ-giao-dịch-bán-thất-bại), giữ bằng chứng độc lập và chặn thu hoặc bán khi nghĩa vụ đang mở hoặc đã hoàn. |
 | `checks/smoke.sql` | Kiểm tra cơ bản trên database thử riêng, hoàn tác dữ liệu giả lập sau kiểm tra. |
 
 Cách mã hóa kỹ thuật trong migration dùng `HOAN_TAT` cho mốc xác nhận nhập/xuất, hoàn tất bán và trả. Kết quả thanh toán dùng `THANH_CONG`, `THAT_BAI` hoặc `CHO_DOI_SOAT`. Các miền khác đã dùng trong CHECK nằm ngay cạnh cột. MaVach vẫn tùy chọn và chưa áp UNIQUE. PK kỹ thuật bigint đơn dùng identity, mã nghiệp vụ còn lại do bên gọi cung cấp. FK ghép của lần đếm chốt và ba FK ghép giảm tồn dùng MATCH SIMPLE vì cùng sử dụng một cột bắt buộc và một cột tùy chọn.
