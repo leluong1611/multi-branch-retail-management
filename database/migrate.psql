@@ -114,4 +114,12 @@ VALUES
 \echo Migration 12 already applied
 \endif
 
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 13) AS pending \gset
+\if :pending
+\ir migrations/013_add_least_privilege.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (13, '013_add_least_privilege.psql');
+\else
+\echo Migration 13 already applied
+\endif
+
 COMMIT;

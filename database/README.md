@@ -225,3 +225,38 @@ Ba báo cáo ghi thời gian thực thi trên PostgreSQL 17 với bộ dữ li�
 QP01 cải thiện nhiều nhất trong ba phép so sánh đã ghi. Bộ nhớ sắp xếp của QP01 giảm từ 9.323 KB xuống 775 KB. Số lần truy cập trúng bộ đệm dùng chung giữ nguyên giữa hai bản của từng truy vấn. Với QP03, bộ nhớ `HashAggregate` giữ ở 4.497 KB dù thời gian thực thi giảm.
 
 Các kết quả đo thao tác JOIN, GROUP BY và xếp hạng trên hóa đơn giả lập ở trạng thái `DA_LAP`. Phạm vi đo là khối lượng xử lý truy vấn trên bộ dữ liệu thử, còn doanh thu đã ghi nhận nằm ngoài phạm vi. Các báo cáo cung cấp số đo trước và sau nhưng chưa ghi số lượt chạy hoặc độ biến thiên giữa các lượt. QP01 ghi `work_mem = 32MB`. Kết quả chỉ phản ánh phép đo đã lưu trên bộ dữ liệu và cấu hình được mô tả.
+
+## Migration 013 — Phân quyền PostgreSQL
+
+| Vai trò nhóm `NOLOGIN` | Phạm vi |
+| --- | --- |
+| `db_admin` | Quản trị đối tượng nghiệp vụ, sổ migration và ánh xạ tài khoản. Dùng tài khoản quản trị riêng và `SET ROLE db_admin` khi vận hành. |
+| `db_app` | Gọi thủ tục và hàm được cấp trong `retail_api`. Mỗi điểm vào kiểm tra tài khoản và vai trò nghiệp vụ. |
+| `db_readonly` | Gọi các hàm đọc được cấp trong `retail_api`. Áp dụng cùng quy tắc kiểm tra vai trò và phạm vi dữ liệu. |
+
+Các điểm vào `SECURITY DEFINER` thuộc hai role nội bộ `NOLOGIN` với quyền đọc và ghi cấp theo dependency. Giữ các role nội bộ tách khỏi tài khoản đăng nhập. Role ứng dụng và báo cáo truy cập qua API, với quyền thao tác bảng gốc, sequence, thủ tục nội bộ và DDL bị thu hồi. Các trigger audit hiện có tiếp tục chạy trong giao dịch nghiệp vụ. Quy tắc gán người thực hiện trong nhật ký vẫn phụ thuộc vào từng trigger hoặc procedure hiện hành.
+
+### Áp dụng và cấp tài khoản
+
+1. Trên PostgreSQL 17, xác nhận tên database và `system_identifier` của cluster đích bằng kết nối quản trị đã được xác minh. Migration yêu cầu tài khoản bootstrap superuser, các migration 001–012 và các tên role/schema riêng của 013 chưa tồn tại. Role thuộc phạm vi cluster. Thiết kế hiện tại áp dụng một database 013 trên mỗi cluster.
+2. Chạy `psql -X -v ON_ERROR_STOP=1 -v "retail_security_db=$db" -v "retail_security_cluster=$clusterId" -f database/migrate.psql` cùng các tham số kết nối đã được xác minh. Migration kiểm tra đích ngay trong giao dịch. Lần chạy lại dùng sổ phiên bản để bỏ qua 013 đã áp dụng.
+3. DBA cấp LOGIN riêng với xác thực PostgreSQL và đúng một role nhóm ứng dụng hoặc báo cáo. Thực hiện cấp quyền quản trị bằng danh tính riêng. Dùng LOGIN mới với quyền tối thiểu và kiểm tra cả các quyền do role thành viên khác cấp. Từ phiên quản trị, ánh xạ LOGIN đến nhân viên đã tồn tại trong `TAI_KHOAN` sau khi xác minh cả hai danh tính.
+
+   ```sql
+   SET ROLE db_admin;
+   INSERT INTO retail_security.login_binding (login_name, login_oid, ma_nhan_vien)
+   SELECT rolname, oid, 'NV018'
+   FROM pg_catalog.pg_roles
+   WHERE rolname = 'retail_example_seller' AND rolcanlogin;
+   RESET ROLE;
+   ```
+
+   Đây là ví dụ với mã nhân viên giả lập. Câu lệnh lưu tên và OID của LOGIN đã được cấp. Khi thu hồi, gỡ ánh xạ, thu hồi tư cách thành viên hoặc vô hiệu hóa LOGIN, rồi đóng các phiên của LOGIN đó. Sau phục hồi hoặc tạo lại role, xác minh và cấp lại ánh xạ với OID trên cluster đích.
+
+4. Pool kết nối phải giữ danh tính PostgreSQL riêng cho từng LOGIN. Dùng pool tách theo LOGIN và xác thực backend dưới chính LOGIN đó. Kiểu dùng một tài khoản backend chung cho nhiều nhân viên chưa được hỗ trợ. `SET ROLE` và biến phiên không thay đổi danh tính `session_user` dùng để phân quyền API.
+
+Các thao tác CRUD chưa có điểm vào API, ví dụ tạo nháp hóa đơn và sửa danh mục, cần hợp đồng API riêng trước khi tích hợp ứng dụng. Các lệnh truy vấn nghiệp vụ trực tiếp hiện hữu chạy qua tài khoản quản trị phù hợp khi hồi quy. Tài khoản báo cáo sử dụng các hàm đã cấp.
+
+### Kiểm thử quyền trên cluster riêng
+
+`checks/security_permissions_validation.py` gọi `psql` bằng các LOGIN giả lập riêng và kiểm tra cả SQL được phép lẫn SQL bị từ chối. Chạy trên database mới tên `multi_branch_retail_security_test` có migration 013 và seed cơ bản, trong cluster biệt lập chỉ lắng nghe loopback. Thêm PostgreSQL 17 vào `PATH` và chạy `python database/checks/security_permissions_validation.py --port <cổng-thử> --cluster-id <system_identifier>`. Script có ghi fixture và kiểm tra tên database, cổng, định danh cluster trước khi thực thi. Dùng cluster thử mới cho lần chạy tiếp theo để tránh trùng LOGIN và dữ liệu fixture.
