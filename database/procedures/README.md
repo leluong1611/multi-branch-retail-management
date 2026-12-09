@@ -116,3 +116,50 @@ psql -X -d multi_branch_retail_receipt_test -f database/checks/transfer_receipt_
 Ca hai phiên dùng database thử mới với `-v receipt_race_setup=1` để commit fixture. Tra mã lần đếm trên dòng `20606` trong `KIEM_DEM_CHUYEN_KHO`, rồi gọi `XAC_NHAN` phiếu `RC-RACE` bằng `NV010` với mã lần đếm đó trong cả hai phiên. Phiên A mở giao dịch và giữ sau khi gọi. Phiên B gọi cùng lệnh và chờ. Kiểm tra `pg_blocking_pids` rồi commit A. B phải báo phiếu đã nhận. Chạy lại script với `-v receipt_race_verify=1` để đối chiếu lần nhận, biến động và nhật ký xác nhận duy nhất.
 
 Trên PostgreSQL 17.12 biệt lập, migration chạy được từ database mới và khi nâng từ 005. Lượt chạy lại bỏ qua 006 theo sổ phiên bản. Script nhận chuyển đạt 10/10 điều kiện đối chiếu cùng các ca lỗi dự kiến. Quan sát `pg_blocking_pids` xác nhận phiên B chờ phiên A. Sau commit, B bị từ chối và script xác minh đúng một lần nhận 2 đơn vị, một hiệu ứng tăng tồn và một nhật ký xác nhận. Hồi quy P01–P03 đạt 12/12, View/Function đạt 16/16 và Q01–Q20 đạt 32/32.
+
+## 20C-04A · Đối soát tiền bán hàng
+
+Migration 007 cài [hai procedure](003_sales_payment_reconciliation.sql) theo UC-23, BR-26–28, BR-32, BR-34 và DEC-52. Hóa đơn đã commit ở trạng thái `DA_LAP` là đầu vào của lượt thu. Số phải trả là tổng số lượng nhân đơn giá đã lưu trên từng dòng, trừ 100 đồng cho mỗi điểm đã chọn. Lúc khởi tạo, procedure kiểm tra số dư điểm nếu có dùng điểm.
+
+| Procedure | Tham số theo thứ tự |
+|---|---|
+| `sp_khoi_tao_thu_tien_ban` | Mã hóa đơn `text`, mã nhân viên `text`, mã yêu cầu `uuid`, số tiền phải trả `numeric`, phương thức `text` (`TIEN_MAT` hoặc `CHUYEN_KHOAN`). Truyền hai đối số `NULL` cuối cho hai tham số `OUT` là kết quả khởi tạo và trạng thái tiền. |
+| `sp_ghi_nhan_thu_tien_ban` | Mã hóa đơn `text`, mã yêu cầu `uuid`, mã người ghi `text`, trạng thái tiền `text`, số tiền thực nhận `numeric`, thời điểm giao nhận `timestamptz` và bằng chứng `jsonb`. |
+
+`KHOI_TAO_MOI` đánh dấu lượt vừa được tạo. Cùng UUID và nội dung trả `DA_TON_TAI` kèm trạng thái đã lưu để tra cứu. Cùng UUID với nội dung khác bị từ chối. Procedure tự sinh `KhoaNghiaVu = MaHoaDon || ':NHAN'`. Khóa đầu hóa đơn và chỉ mục duy nhất có điều kiện chặn cả hai yêu cầu dùng UUID khác nhau. Hóa đơn 0 đồng gọi với số tiền 0 và phương thức `NULL`, có thể bỏ UUID bằng cách truyền `NULL`. Kết quả `KHONG_THU` đi kèm trạng thái tiền `NULL` và không tạo hồ sơ.
+
+| Trạng thái tiền | Cách ghi và ý nghĩa |
+|---|---|
+| `CHUA_THUC_HIEN` | Nhân viên bán hàng (`VT05`) đúng chi nhánh đã khởi tạo lượt thu. Nghĩa vụ giữ chỗ trong lúc chờ kết quả. |
+| `DA_THUC_HIEN` | Đã xác nhận đủ số tiền khởi tạo, có giờ giao nhận và JSON bằng chứng dạng object có nội dung. Nhân viên lập lượt ghi kết quả trực tiếp. Sau khi đã báo chưa xác định, quản lý chi nhánh xác minh kết quả. Trạng thái nghiệp vụ của **hồ sơ đối soát** là `CHO_DOI_SOAT`. |
+| `CHUA_XAC_DINH` | Số tiền thực nhận và thời điểm truyền `NULL`. Có thể đính kèm bằng chứng hiện có bằng JSON. Nghĩa vụ vẫn khóa đường thu mới. |
+| `THAT_BAI` | Quản lý (`VT03`) đang hoạt động tại chi nhánh hóa đơn xác minh không nhận tiền. Truyền số tiền 0, thời điểm giao nhận `NULL` và JSON bằng chứng có nội dung. Hồ sơ lưu người, giờ xác minh và kết luận `XAC_MINH_KHONG_NHAN_TIEN`. Lượt thu mới dùng UUID mới. |
+
+Các procedure ghi vào `DOI_SOAT_GIAO_DICH`. Chúng đọc `HOA_DON`, `CHI_TIET_HOA_DON`, `TAI_KHOAN`, `KHACH_HANG` khi dùng điểm và `THANH_TOAN` để phát hiện kết quả nghiệp vụ đã có. Bằng chứng mới được nối thành sự kiện có người ghi, thời điểm và nội dung trong `BangChungDoiSoat`. Gửi lại cùng sự kiện cuối giữ nguyên bằng chứng và kết quả. Kết quả cuối có hiệu lực một lần. Hồ sơ cũ có kết quả không rõ hoặc thiếu xác minh hợp lệ giữ chặn, cần rà soát trước khi xử lý tiếp.
+
+### Commit độc lập và phục hồi
+
+1. Commit hóa đơn nháp. Khởi tạo lượt thu và commit riêng với `READ COMMITTED` và `synchronous_commit = on`. Chỉ giao nhận tiền sau khi bên gọi đã nhận kết quả `KHOI_TAO_MOI` và xác nhận chính giao dịch đó đã commit. `DA_TON_TAI` chỉ dùng để tra cứu, kể cả khi trạng thái vẫn là `CHUA_THUC_HIEN`.
+2. Sau khi có kết quả thực tế, ghi bằng chứng và commit trong giao dịch đối soát riêng trước khi bắt đầu giao dịch hoàn tất bán. Procedure dùng giao dịch của bên gọi. Nếu đặt các lệnh trong cùng một giao dịch thì rollback sẽ hoàn tác cả bằng chứng.
+3. Khi mất phản hồi, tra lại theo UUID và nghĩa vụ trước khi xử lý. Khi mất kết nối hoàn toàn, ngừng lượt thu mới và giữ bằng chứng ngoài PostgreSQL gắn với UUID, hóa đơn, chi nhánh, phương thức, giờ và người thực hiện. Sau phục hồi, đối chiếu hồ sơ đã commit và chứng từ thực tế. Giữ trạng thái chưa xác định nếu chưa đủ căn cứ. Chỉ xác minh không nhận tiền sau khi đã đối chiếu cả thao tác đang dở tại quầy để loại trừ việc lượt cũ tiếp tục giao nhận.
+
+Thứ tự khóa là đầu hóa đơn, tài khoản, dòng hóa đơn và khách dùng điểm khi khởi tạo. Khi ghi kết quả, khóa đầu hóa đơn, tài khoản rồi hồ sơ đối soát. Các thao tác sửa nháp và hoàn tất bán về sau phải dùng cùng khóa đầu hóa đơn và đối chiếu lại số tiền, tồn và điểm. Các procedure dùng `SECURITY INVOKER`, cố định `search_path`, thu hồi quyền `PUBLIC`. Lớp ứng dụng chịu trách nhiệm xác thực danh tính bên gọi và quản lý quyền ghi trực tiếp. Bước 20C-04A dừng ở bằng chứng thu tiền. `THANH_TOAN` nghiệp vụ, tồn, điểm và xử lý hoàn tiền thuộc các bước sau. Cơ chế lưu chứng từ ngoài CSDL khi ngừng dịch vụ cần được triển khai ở lớp vận hành.
+
+### Kiểm thử đối soát
+
+Dùng PostgreSQL 17 trên database thử riêng `multi_branch_retail_payment_test` hoặc tên có hậu tố như `_race`, đã migration và nạp seed. [Script kiểm thử](../checks/sales_payment_reconciliation_validation.sql) dùng fixture giả lập và rollback ở chế độ mặc định.
+
+```powershell
+psql -X -d multi_branch_retail_payment_test -f database/checks/sales_payment_reconciliation_validation.sql
+```
+
+Trên database thử mới, chạy cùng script với `-v payment_setup=1` để commit fixture và bằng chứng của `PAY-PERSIST`, rồi mô phỏng rollback giao dịch nghiệp vụ. Với hóa đơn `PAY-RACE`, phiên A mở `BEGIN` và gọi lệnh dưới đây rồi giữ giao dịch. Phiên B gọi cùng lệnh với UUID cuối `011` thay cho `010`. Quan sát B chờ bằng `pg_blocking_pids`, rồi commit A. B phải bị từ chối với SQLSTATE `55000`. Chạy script với `-v payment_verify=1` để xác nhận chỉ một lượt thu cho `PAY-RACE` và bằng chứng của `PAY-PERSIST` vẫn còn.
+
+```sql
+CALL public.sp_khoi_tao_thu_tien_ban(
+    'PAY-RACE', 'NV018', '04000000-0000-0000-0000-000000000010',
+    15000, 'TIEN_MAT', NULL, NULL
+);
+```
+
+Trên PostgreSQL 17.12 biệt lập, migration 007 áp dụng được từ phiên bản 006 và được bỏ qua khi chạy lại. Script đối soát đạt 7/7 điều kiện và các ca lỗi dự kiến. Phiên B chờ khóa, sau đó bị từ chối với SQLSTATE `55000`. Giao dịch mô phỏng hoàn tất bán rollback cả cập nhật hóa đơn và bản ghi `THANH_TOAN`, còn hồ sơ tiền đã nhận và tham chiếu bằng chứng vẫn đọc được. Hồi quy P01–P03 đạt 12/12, nhận chuyển đạt 10/10, View/Function đạt 16/16 và Q01–Q20 đạt 32/32.
