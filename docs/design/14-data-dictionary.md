@@ -493,7 +493,7 @@ ACT-03–05 bắt buộc có chi nhánh; ACT-01/02 còn cần thống nhất. T�
 | `ThoiGianThaoTac` | `timestamptz` | Thời điểm thao tác | — | NOT NULL | — | — | `2026-12-01 09:00+07` |
 | `LoaiHanhDong` | `text` | Hành động được ghi nhận | — | NOT NULL | — | — | `xác nhận nhập` |
 | `LoaiDoiTuong` | `text` | Loại đối tượng bị tác động | — | NULL | — | — | `PHIEU_NHAP` |
-| `MaDoiTuong` | `varchar(64)` | Mã của đối tượng theo loại | — | NULL | — | — | `PN01` |
+| `MaDoiTuong` | `varchar(256)` | Mã của đối tượng theo loại | — | NULL | — | — | `PN01` |
 | `DuLieuTruoc` | `jsonb` | Ảnh chụp trường cho phép trước thao tác | — | NULL | — | — | `{"trang_thai":"nhap"}` |
 | `DuLieuSau` | `jsonb` | Ảnh chụp trường cho phép sau thao tác | — | NULL | — | — | `{"trang_thai":"xac_nhan"}` |
 

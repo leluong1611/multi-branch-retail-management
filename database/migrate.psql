@@ -98,4 +98,20 @@ INSERT INTO retail_migration.schema_version (version, name) VALUES (11, '011_add
 \echo Migration 11 already applied
 \endif
 
+SELECT NOT EXISTS (
+    SELECT 1
+    FROM retail_migration.schema_version
+    WHERE version = 12
+) AS pending \gset
+
+\if :pending
+\ir migrations/012_add_audit_triggers.psql
+INSERT INTO retail_migration.schema_version
+    (version, name)
+VALUES
+    (12, '012_add_audit_triggers.psql');
+\else
+\echo Migration 12 already applied
+\endif
+
 COMMIT;

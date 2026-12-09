@@ -143,3 +143,36 @@ if ($LASTEXITCODE -ne 0) { throw 'Kiểm thử View và Function thất bại.' 
 - Vai trò thử bị từ chối khi đọc V01 nếu thiếu quyền đọc bảng nền và khi gọi F02 nếu thiếu `EXECUTE`. Hai thao tác thành công sau khi cấp đúng quyền trên cụm thử. Vai trò và các quyền cấp trong ca này được hoàn tác.
 
 Chưa đo hiệu năng với dữ liệu giao dịch lớn hoặc kiểm tra chính sách truy cập theo từng chi nhánh trên môi trường ứng dụng.
+
+## Migration 012 - Audit triggers
+
+- Six audit triggers cover CHI_NHANH, HANG_HOA, TAI_KHOAN,
+  VAI_TRO, QUYEN_HAN and VAI_TRO_QUYEN.
+- INSERT, UPDATE and DELETE changes are recorded automatically.
+- No-op updates are ignored.
+- MatKhauHash is excluded from audit snapshots.
+- Composite keys are encoded as JSON arrays.
+- MaDoiTuong is extended from varchar(64) to varchar(256).
+- Audit records participate in the same transaction as business changes.
+
+### Validation results
+
+Test database: multi_branch_retail_audit_final_test.
+
+- Fresh migration 001-012: PASS.
+- Master data seed: PASS.
+- Automatic audit records: 140.
+- Audit snapshots containing MatKhauHash: 0.
+- Operation tests: 6/6 PASS.
+- Composite key tests: 4/4 PASS.
+- Maximum key tests: 4/4 PASS.
+- Tested composite key length: 72 characters.
+- Total assertion checks: 14/14 PASS.
+
+### Remaining limitations
+
+- Generic audit triggers do not identify authenticated application users.
+- Audit protection against unauthorized modification is pending security setup.
+- Inventory threshold changes are not covered by these six triggers.
+- Extreme JSON escaping cases have not been tested.
+- Full database regression testing is pending final acceptance.
