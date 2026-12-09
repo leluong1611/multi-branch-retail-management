@@ -50,4 +50,12 @@ INSERT INTO retail_migration.schema_version (version, name) VALUES (5, '005_add_
 \echo Migration 5 already applied
 \endif
 
+SELECT NOT EXISTS (SELECT 1 FROM retail_migration.schema_version WHERE version = 6) AS pending \gset
+\if :pending
+\ir migrations/006_add_transfer_receipt.psql
+INSERT INTO retail_migration.schema_version (version, name) VALUES (6, '006_add_transfer_receipt.psql');
+\else
+\echo Migration 6 already applied
+\endif
+
 COMMIT;

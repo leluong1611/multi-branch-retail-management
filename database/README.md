@@ -28,6 +28,8 @@ Sau khi chạy, làm mới kết nối tương ứng trong DBeaver. Schema `publ
 | `migrations/002_add_foreign_keys.sql` | Thêm FK sau khi các khóa đích tồn tại, bao gồm cặp dòng chuyển–lần đếm. Chính sách xóa và cập nhật là RESTRICT. |
 | `migrations/003_add_conditional_uniqueness.sql` | Chặn trùng lần thanh toán thành công, phiếu trả hoàn tất, nghĩa vụ đối soát, hiệu ứng tồn và điểm bằng chỉ mục UNIQUE có điều kiện. |
 | `migrations/004_add_reporting_objects.psql` | Cài ba View báo cáo và hai Function chỉ đọc trong cùng giao dịch, ghi phiên bản 4 vào sổ migration. |
+| `migrations/005_add_inventory_procedures.psql` | Cài P01–P03 để xác nhận nhập, xuất và xuất chuyển kho. |
+| `migrations/006_add_transfer_receipt.psql` | Cài procedure kiểm đếm, xác nhận nhận chuyển và xử lý chênh lệch. Xem cách gọi và kiểm thử trong [README procedure](procedures/README.md#20c-03b--nhận-chuyển-kho). |
 | `checks/smoke.sql` | Kiểm tra cơ bản trên database thử riêng, hoàn tác dữ liệu giả lập sau kiểm tra. |
 
 Cách mã hóa kỹ thuật trong migration dùng `HOAN_TAT` cho mốc xác nhận nhập/xuất, hoàn tất bán và trả. Kết quả thanh toán dùng `THANH_CONG`, `THAT_BAI` hoặc `CHO_DOI_SOAT`. Các miền khác đã dùng trong CHECK nằm ngay cạnh cột. MaVach vẫn tùy chọn và chưa áp UNIQUE. PK kỹ thuật bigint đơn dùng identity, mã nghiệp vụ còn lại do bên gọi cung cấp. FK ghép của lần đếm chốt và ba FK ghép giảm tồn dùng MATCH SIMPLE vì cùng sử dụng một cột bắt buộc và một cột tùy chọn.

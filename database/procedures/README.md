@@ -77,6 +77,42 @@ Trên PostgreSQL 17.12 thử riêng, migration 005 áp dụng trên database đ�
 | Hai phiên · P02 và P03 | Quan sát B chờ A bằng `pg_blocking_pids`. A xuất 4 trong 5. Sau commit, B yêu cầu 3 và bị từ chối. Tồn nguồn còn 1, kho đích chưa tăng và phiếu của B không có phân bổ. |
 | Hai phiên · P01 và P03 | Quan sát B chờ A. Khi lần nhập lô hạn gần của A commit, B đọc lại và từ chối lô hạn xa. Gọi lại với lô gần xuất đúng 2, ghi đúng một lần đổi lô. Nguồn còn 3 ở lô gần và 4 ở lô xa, khớp sổ biến động. |
 
-Chưa đo tải lớn hoặc thời gian chờ theo mức tranh chấp nhiều kho. Nhận chuyển, xử lý chênh lệch, bán, trả và phân quyền từ ứng dụng thuộc các bước tiếp theo.
+Chưa đo tải lớn hoặc thời gian chờ theo mức tranh chấp nhiều kho. Bán, trả và phân quyền từ ứng dụng thuộc các bước tiếp theo.
 
 Căn cứ nghiệp vụ. [SRS](../../docs/requirements/SRS-v1.0.md) · [Business Rules](../../docs/requirements/10-business-rules.md) · [DEC-49 và DEC-50](../../docs/requirements/00-decisions.md) · [Từ điển dữ liệu](../../docs/design/14-data-dictionary.md) · [Thiết kế đồng thời](../../docs/design/10-transaction-concurrency-design-review.md) · [Truy vết tồn kho](../../docs/design/11-inventory-traceability-design-review.md)
+
+## 20C-03B · Nhận chuyển kho
+
+Migration 006 cài [`public.sp_nhan_chuyen_kho`](002_transfer_receipt.sql) theo UC-20–21, BR-18–23 và DEC-49–50.
+
+| Tham số | Giá trị |
+|---|---|
+| `p_ma_phieu text`, `p_ma_nhan_vien text` | Mã phiếu đã xuất và mã tài khoản đã xác thực tại chi nhánh đích. |
+| `p_thao_tac text` | `KIEM_DEM` do nhân viên kho đích (`VT04`) thực hiện. `XAC_NHAN` do nhân viên kho đích thực hiện nếu phiếu chưa có chênh lệch, hoặc quản lý chi nhánh đích (`VT03`) nếu phiếu đang chờ xử lý. |
+| `p_theo_dong jsonb` | Object bao phủ mọi dòng. Khi kiểm đếm, giá trị là số lượng quan sát. Khi xác nhận, giá trị là mã lần kiểm đếm mới nhất của dòng. |
+| `p_hao_hut jsonb` | Mặc định `{}`. Khi quản lý xác nhận, cung cấp `{"<mã dòng>":{"that_thoat":2,"ly_do":"Thiếu sau đối chiếu"}}` cho từng dòng thiếu. |
+
+```sql
+CALL public.sp_nhan_chuyen_kho('PC01', 'NV010', 'KIEM_DEM', '{"301":5,"302":0}');
+-- Sau khi đọc mã lần đếm mới nhất của từng dòng, quản lý xác nhận.
+CALL public.sp_nhan_chuyen_kho(
+    'PC01', 'NV004', 'XAC_NHAN', '{"301":801,"302":802}',
+    '{"302":{"that_thoat":2,"ly_do":"Thiếu toàn bộ dòng sau đối chiếu"}}'
+);
+```
+
+Ví dụ giả lập có dòng 301 gửi 5 và dòng 302 gửi 2. Mỗi lượt kiểm đếm lưu một bản ghi mới cho từng dòng. Bên gọi có thể đọc kết quả theo `ThoiGianKiemDem DESC, MaLanKiemDem DESC`. Phiếu từng phát sinh chênh lệch giữ trạng thái chờ cho đến khi quản lý xác nhận. Dòng từng đếm thừa phải có lần đếm mới nhất khớp thực gửi. Khi chốt, lần đếm được tham chiếu từ dòng chuyển, còn hồ sơ chênh lệch lưu người xử lý, thời điểm, số thất thoát và lý do khi có hao hụt. Dòng thực nhận 0 được chốt trên chứng từ. Mỗi dòng thực nhận dương tạo một lần nhận và biến động `NHAN_CHUYEN` cùng mốc FIFO của phiếu. Có thể lần theo dòng chuyển về toàn bộ các lần nhận nguồn đã phân bổ.
+
+Procedure dùng `READ COMMITTED`, `SECURITY INVOKER` và thu hồi quyền `PUBLIC`. Khóa đầu phiếu, hai kho theo mã, tài khoản, dòng, hàng và lô theo thứ tự P03. Khóa kho tuần tự hóa việc tạo tồn đích với P01–P03. Mã lần kiểm đếm giúp từ chối xác nhận theo dữ liệu cũ. Gọi xác nhận sau khi phiếu đã hoàn tất bị từ chối. Kiểm đếm lặp khi phiếu còn mở là một lượt kiểm đếm mới. Khi mất phản hồi, bên gọi có thể tra phiếu và lịch sử trước khi gửi lại. Quyền PostgreSQL và việc gắn danh tính phiên người dùng do lớp ứng dụng quản lý.
+
+### Kiểm thử nhận chuyển
+
+Chạy [script kiểm thử nhận chuyển](../checks/transfer_receipt_validation.sql) từ gốc repo trên database thử riêng `multi_branch_retail_receipt_test` hoặc tên có hậu tố như `_race`, đã chạy migration và nạp seed. Chế độ mặc định hoàn tác fixture.
+
+```powershell
+psql -X -d multi_branch_retail_receipt_test -f database/checks/transfer_receipt_validation.sql
+```
+
+Ca hai phiên dùng database thử mới với `-v receipt_race_setup=1` để commit fixture. Tra mã lần đếm trên dòng `20606` trong `KIEM_DEM_CHUYEN_KHO`, rồi gọi `XAC_NHAN` phiếu `RC-RACE` bằng `NV010` với mã lần đếm đó trong cả hai phiên. Phiên A mở giao dịch và giữ sau khi gọi. Phiên B gọi cùng lệnh và chờ. Kiểm tra `pg_blocking_pids` rồi commit A. B phải báo phiếu đã nhận. Chạy lại script với `-v receipt_race_verify=1` để đối chiếu lần nhận, biến động và nhật ký xác nhận duy nhất.
+
+Trên PostgreSQL 17.12 biệt lập, migration chạy được từ database mới và khi nâng từ 005. Lượt chạy lại bỏ qua 006 theo sổ phiên bản. Script nhận chuyển đạt 10/10 điều kiện đối chiếu cùng các ca lỗi dự kiến. Quan sát `pg_blocking_pids` xác nhận phiên B chờ phiên A. Sau commit, B bị từ chối và script xác minh đúng một lần nhận 2 đơn vị, một hiệu ứng tăng tồn và một nhật ký xác nhận. Hồi quy P01–P03 đạt 12/12, View/Function đạt 16/16 và Q01–Q20 đạt 32/32.
