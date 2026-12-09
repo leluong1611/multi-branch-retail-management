@@ -211,3 +211,17 @@ Neu database da co master seed thi khong chay lai master seed. Doi ten database 
 ### Benchmark
 
 `performance/20d_01_sales_queries.sql` chay ba mau truy van co `EXPLAIN (ANALYZE, BUFFERS, VERBOSE)`: tong hop theo chi nhanh/thang, top mat hang va xep hang hoa don bang window function. Luu output truoc va sau khi them index; khong them index tuy tien truoc khi do baseline.
+
+### Tổng kết benchmark QP01–QP03
+
+Ba báo cáo ghi thời gian thực thi trên PostgreSQL 17 với bộ dữ liệu PERF20D gồm 10.000 hóa đơn và 100.000 dòng chi tiết. Mức cải thiện và speedup dưới đây giữ nguyên cách làm tròn trong từng báo cáo.
+
+| Truy vấn | Trước tối ưu | Sau tối ưu | Cải thiện | Speedup | Kết quả tương đương | Phương pháp tối ưu |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| [QP01 · Tổng hợp theo chi nhánh và tháng](performance/20d_01_qp01_results.md) | 373.019 ms | 52.262 ms | 85.99% | 7.14× | PASS, 65 dòng ở cả hai bản | Tổng hợp trước theo hóa đơn để giảm số dòng đưa vào bước gom nhóm cuối. |
+| [QP02 · Top mặt hàng](performance/20d_02_qp02_results.md) | 86.975 ms | 60.254 ms | 30.72% | 1.44× | PASS, cùng kết quả Top 20 | Tổng hợp trước theo mặt hàng rồi mới JOIN bảng `HANG_HOA`. Báo cáo ghi nhận không cần thêm chỉ mục. |
+| [QP03 · Xếp hạng hóa đơn](performance/20d_03_qp03_results.md) | 99.431 ms | 80.122 ms | 19.42% | 1.24× | PASS, cùng kết quả xếp hạng với 10.000 dòng | Tổng hợp chi tiết theo hóa đơn trước khi JOIN thông tin hóa đơn và tính xếp hạng. |
+
+QP01 cải thiện nhiều nhất trong ba phép so sánh đã ghi. Bộ nhớ sắp xếp của QP01 giảm từ 9.323 KB xuống 775 KB. Số lần truy cập trúng bộ đệm dùng chung giữ nguyên giữa hai bản của từng truy vấn. Với QP03, bộ nhớ `HashAggregate` giữ ở 4.497 KB dù thời gian thực thi giảm.
+
+Các kết quả đo thao tác JOIN, GROUP BY và xếp hạng trên hóa đơn giả lập ở trạng thái `DA_LAP`. Phạm vi đo là khối lượng xử lý truy vấn trên bộ dữ liệu thử, còn doanh thu đã ghi nhận nằm ngoài phạm vi. Các báo cáo cung cấp số đo trước và sau nhưng chưa ghi số lượt chạy hoặc độ biến thiên giữa các lượt. QP01 ghi `work_mem = 32MB`. Kết quả chỉ phản ánh phép đo đã lưu trên bộ dữ liệu và cấu hình được mô tả.
