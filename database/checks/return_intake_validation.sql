@@ -2,7 +2,7 @@
 \set ON_ERROR_STOP on
 DO $$
 BEGIN
-    IF current_database() !~ '^multi_branch_retail_return_test(_[a-z0-9]+)?$' THEN
+    IF current_database() !~ '^multi_branch_retail_return_test(_[a-z0-9]+)*$' THEN
         RAISE EXCEPTION 'Dùng database thử multi_branch_retail_return_test.';
     END IF;
 END $$;
@@ -128,8 +128,16 @@ CALL public.sp_tiep_nhan_tra_hang('RT-ZERO-RET','RT-ZERO','NV018','Hàng còn ng
 CALL public.sp_tiep_nhan_tra_hang('RT-LOW-RET','RT-LOW','NV018','Hàng còn nguyên vẹn',pg_temp.return_input('RT-LOW'));
 SELECT pg_temp.expect_error($q$CALL public.sp_tiep_nhan_tra_hang('RT-LOW-RET','RT-LOW','NV018','Gửi lại',pg_temp.return_input('RT-LOW'))$q$,'55000','đã có phiếu');
 SELECT pg_temp.expect_error($q$CALL public.sp_tiep_nhan_tra_hang('RT-LOW-OTHER','RT-LOW','NV018','Gửi lại',pg_temp.return_input('RT-LOW'))$q$,'55000','đã có phiếu');
+-- Nạp ảnh chụp phiếu lịch sử để kiểm tra chặn trả lần hai.
+SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public."PHIEU_TRA_HANG"'::regclass AND tgname = 'trg_bao_ve_phieu_tra') AS return_guards \gset
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" DISABLE TRIGGER trg_bao_ve_phieu_tra;
+\endif
 INSERT INTO public."PHIEU_TRA_HANG" ("MaPhieuTra","MaHoaDonGoc","MaNVTiepNhan","ThoiGianTiepNhan","ThoiGianHoanTat","LyDoTraHang","SoTienHoanLai","TrangThai")
 VALUES ('RT-PAST-RETURN','RT-ENDED','NV018',clock_timestamp(),clock_timestamp(),'Fixture hoàn tất cũ',0,'HOAN_TAT');
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" ENABLE TRIGGER trg_bao_ve_phieu_tra;
+\endif
 SELECT pg_temp.expect_error($q$CALL public.sp_tiep_nhan_tra_hang('RT-ENDED-NEW','RT-ENDED','NV018','Trả lần hai',pg_temp.return_input('RT-ENDED'))$q$,'55000','đã có phiếu');
 
 SAVEPOINT before_intake;

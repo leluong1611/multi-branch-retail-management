@@ -150,6 +150,13 @@ INSERT INTO public."BIEN_DONG_KHO" ("MaBienDong","MaLanNhan","LoaiBienDong","SoL
 SELECT 19704 + v.detail - 9700,9701,'XUAT_BAN',-1,month_start - interval '1 hour',v.detail
 FROM fixture_clock CROSS JOIN (VALUES (9701),(9702)) AS v(detail);
 
+-- Ảnh chụp lịch sử theo mốc tháng, chỉ nạp trong giao dịch thử.
+SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public."PHIEU_TRA_HANG"'::regclass AND tgname = 'trg_bao_ve_phieu_tra') AS return_guards \gset
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" DISABLE TRIGGER trg_bao_ve_phieu_tra;
+ALTER TABLE public."CHI_TIET_TRA_HANG" DISABLE TRIGGER trg_bao_ve_chi_tiet_tra;
+ALTER TABLE public."PHAN_BO_TRA_HANG" DISABLE TRIGGER trg_bao_ve_phan_bo_tra;
+\endif
 INSERT INTO public."PHIEU_TRA_HANG" ("MaPhieuTra","MaHoaDonGoc","MaNVTiepNhan","MaQuanLyDuyet","ThoiGianTiepNhan",
                                      "ThoiGianHoanTat","LyDoTraHang","SoTienHoanLai","TrangThai")
 SELECT 'VF-RETURN','VF-SALE','NV018','NV003',month_start + interval '30 minutes',
@@ -158,6 +165,11 @@ INSERT INTO public."CHI_TIET_TRA_HANG" ("MaChiTietTra","MaPhieuTra","MaChiTietHo
 VALUES (9701,'VF-RETURN',9701,1,'Fixture damaged'), (9702,'VF-RETURN',9702,1,'Fixture damaged');
 INSERT INTO public."PHAN_BO_TRA_HANG" ("MaChiTietTra","MaLanNhanGoc","SoLuongTra","SoLuongNhapLai")
 VALUES (9701,9701,1,0), (9702,9701,1,0);
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" ENABLE TRIGGER trg_bao_ve_phieu_tra;
+ALTER TABLE public."CHI_TIET_TRA_HANG" ENABLE TRIGGER trg_bao_ve_chi_tiet_tra;
+ALTER TABLE public."PHAN_BO_TRA_HANG" ENABLE TRIGGER trg_bao_ve_phan_bo_tra;
+\endif
 
 INSERT INTO public."DOI_SOAT_GIAO_DICH" (
     "MaDoiSoat","MaYeuCau","KhoaNghiaVu","MaHoaDon","MaPhieuTra","MaChiNhanh","MaNhanVien","LoaiGiaoDich",

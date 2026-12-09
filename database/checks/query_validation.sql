@@ -179,12 +179,24 @@ VALUES (19500,9500,'NHAP_KHO',6,'2026-12-30 12:00+07',NULL),
        (19502,9500,'XUAT_BAN',-1,'2026-12-31 23:00+07',9502),
        (19503,9500,'XUAT_BAN',-2,'2026-12-31 23:00+07',9503),
        (19504,9500,'XUAT_BAN',-1,'2026-12-31 23:30+07',9504);
+-- Ảnh chụp lịch sử dùng cho hồi quy báo cáo, trong giao dịch hoàn tác.
+SELECT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid = 'public."PHIEU_TRA_HANG"'::regclass AND tgname = 'trg_bao_ve_phieu_tra') AS return_guards \gset
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" DISABLE TRIGGER trg_bao_ve_phieu_tra;
+ALTER TABLE public."CHI_TIET_TRA_HANG" DISABLE TRIGGER trg_bao_ve_chi_tiet_tra;
+ALTER TABLE public."PHAN_BO_TRA_HANG" DISABLE TRIGGER trg_bao_ve_phan_bo_tra;
+\endif
 INSERT INTO public."PHIEU_TRA_HANG" ("MaPhieuTra","MaHoaDonGoc","MaNVTiepNhan","MaQuanLyDuyet","ThoiGianTiepNhan","ThoiGianHoanTat","LyDoTraHang","SoTienHoanLai","SoDiemHoanLai","SoDiemThuHoi","TrangThai")
 VALUES ('TEST-RETURN','TEST-SALE-B','NV018','NV003','2027-01-03 23:00+07','2027-01-04 10:00+07','Damaged',13400,1,1,'HOAN_TAT'),
        ('TEST-LATE','TEST-SALE-A','NV018',NULL,'2027-01-03 22:00:01+07',NULL,'Out of window',0,0,0,'MOI_LAP');
 INSERT INTO public."CHI_TIET_TRA_HANG" ("MaChiTietTra","MaPhieuTra","MaChiTietHoaDonGoc","SoLuongTra","TinhTrangHangHoa")
 VALUES (9503,'TEST-RETURN',9502,1,'Damaged'),(9504,'TEST-RETURN',9503,2,'Damaged');
 INSERT INTO public."PHAN_BO_TRA_HANG" VALUES (9503,9500,1,0),(9504,9500,2,0);
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" ENABLE TRIGGER trg_bao_ve_phieu_tra;
+ALTER TABLE public."CHI_TIET_TRA_HANG" ENABLE TRIGGER trg_bao_ve_chi_tiet_tra;
+ALTER TABLE public."PHAN_BO_TRA_HANG" ENABLE TRIGGER trg_bao_ve_phan_bo_tra;
+\endif
 INSERT INTO public."DOI_SOAT_GIAO_DICH" ("MaDoiSoat","MaYeuCau","KhoaNghiaVu","MaHoaDon","MaPhieuTra","MaChiNhanh","MaNhanVien","LoaiGiaoDich","SoTienGiaoDich","PhuongThucThanhToan","ThoiGianThucHien","TrangThaiTien","TrangThaiNghiepVu","BangChungDoiSoat","ThoiGianKhoiTao","ThoiGianCapNhat","MaDoiSoatGoc")
 SELECT id, gen_random_uuid(), 'TEST-MONEY-' || id, bill, refund, 'CN01', 'NV018', kind, amount, 'TIEN_MAT',
        CASE WHEN money = 'DA_THUC_HIEN' THEN stamp END, money, operation,
@@ -222,12 +234,22 @@ ALTER TABLE public."HOA_DON" ENABLE TRIGGER trg_bao_ve_hoa_don;
 \endif
 INSERT INTO public."CHI_TIET_HOA_DON" ("MaChiTietHoaDon","MaHoaDon","MaHangHoa","SoLuongBan","DonGiaBan")
 VALUES (9509,'TEST-NO-PAYMENT','HH001',99,4500);
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" DISABLE TRIGGER trg_bao_ve_phieu_tra;
+\endif
 INSERT INTO public."PHIEU_TRA_HANG" ("MaPhieuTra","MaHoaDonGoc","MaNVTiepNhan","ThoiGianTiepNhan",
                                      "ThoiGianHoanTat","LyDoTraHang","SoTienHoanLai","TrangThai")
 VALUES ('TEST-NO-PAYMENT-RETURN','TEST-NO-PAYMENT','NV018','2027-01-01 09:00+07',
         '2027-01-01 09:00+07','Invalid fixture',999,'HOAN_TAT');
+\if :return_guards
+ALTER TABLE public."PHIEU_TRA_HANG" ENABLE TRIGGER trg_bao_ve_phieu_tra;
+ALTER TABLE public."CHI_TIET_TRA_HANG" DISABLE TRIGGER trg_bao_ve_chi_tiet_tra;
+\endif
 INSERT INTO public."CHI_TIET_TRA_HANG" ("MaChiTietTra","MaPhieuTra","MaChiTietHoaDonGoc","SoLuongTra","TinhTrangHangHoa")
 VALUES (9509,'TEST-RETURN',9501,2,'Wrong invoice fixture');
+\if :return_guards
+ALTER TABLE public."CHI_TIET_TRA_HANG" ENABLE TRIGGER trg_bao_ve_chi_tiet_tra;
+\endif
 
 SELECT command FROM query_commands WHERE code IN ('Q11','Q12','Q13','Q14','Q18','Q19') ORDER BY code \gexec
 

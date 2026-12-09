@@ -216,3 +216,39 @@ Khóa theo thứ tự hóa đơn gốc → kho → tài khoản → dòng và ph
 Chạy [script kiểm thử](../checks/return_intake_validation.sql) trên database thử riêng `multi_branch_retail_return_test` hoặc tên có hậu tố như `_race`, đã migration và nạp seed. Chế độ mặc định hoàn tác fixture. Chạy `-v return_setup=1` trên database thử mới để commit fixture hai phiên. Cả hai phiên tiếp nhận hóa đơn `RT-RACE` bằng `NV018` và phân bổ gốc của dòng 20908, dùng mã phiếu `RT-RACE-A` và `RT-RACE-B`. Phiên A giữ giao dịch sau khi gọi. Quan sát B chờ qua `pg_blocking_pids`, commit A rồi kiểm tra B báo đã có phiếu. Chạy `-v return_verify=1` để xác nhận một phiếu và một nhật ký tiếp nhận.
 
 Trên PostgreSQL 17.12 biệt lập, migration 009 cài được trên database mới, nâng từ 008 và bỏ qua đúng phiên bản khi chạy lại. Kiểm thử đạt 8/8 điều kiện và các ca từ chối dự kiến. Hóa đơn ở giờ 71 thiếu điểm được lưu chờ quản lý, còn yêu cầu mới ở giờ 73 bị từ chối. Phiên B chờ rồi bị từ chối sau commit của A, để lại một phiếu và một nhật ký. Hồi quy P01–P03 đạt 12/12, nhận chuyển 10/10, đối soát 7/7, bán hàng 8/8, View/Function 16/16, Q01–Q20 32/32 và smoke đạt.
+
+## 20C-05B · Hoàn tiền và hoàn tất trả hàng
+
+[Migration 010](../migrations/010_add_return_completion.psql) cài [ba procedure](007_return_completion.sql) cho phiếu đã tiếp nhận ở 20C-05A.
+
+| Procedure | Tham số theo thứ tự |
+|---|---|
+| `sp_khoi_tao_hoan_tien_tra_hang` | Mã phiếu trả, mã nhân viên, UUID lượt hoàn và hai đối số `NULL` cho kết quả và trạng thái tiền. Số tiền và phương thức lấy từ thanh toán thành công của hóa đơn gốc. Với 0 đồng, truyền UUID `NULL`; procedure trả `KHONG_HOAN`. |
+| `sp_ghi_nhan_hoan_tien_tra_hang` | Mã phiếu trả, UUID lượt hoàn, mã người ghi, trạng thái tiền, số tiền thực hoàn, giờ giao nhận và JSON bằng chứng. Khi chưa rõ kết quả, truyền `CHUA_XAC_DINH`, số tiền và giờ `NULL`. Nếu có chứng từ thực hoàn sai số tiền, có thể lưu số dương và giờ dưới trạng thái này để đối soát. |
+| `sp_hoan_tat_tra_hang` | Mã phiếu trả, mã nhân viên, UUID đã xác nhận hoàn đủ tiền. Bỏ UUID hoặc truyền `NULL` khi số tiền hoàn bằng 0. |
+
+Nhân viên bán hàng đang hoạt động tại chi nhánh bán xử lý `DA_TIEP_NHAN`. Quản lý cùng chi nhánh xử lý `CHO_QUAN_LY` khi đã đủ điểm và được ghi trên phiếu lúc hoàn tất. Procedure kiểm lại tổng trả, từng phân bổ bán gốc, thanh toán và lịch sử điểm. Giới hạn 72 giờ áp dụng cho mốc **đã tiếp nhận**, theo DEC-51.
+
+### Giao dịch và phục hồi
+
+1. Khởi tạo, rồi commit trước khi thực hiện hoàn tiền ngoài PostgreSQL. Chỉ `KHOI_TAO_MOI` đã được xác nhận commit mới mở một lượt giao nhận. Cùng UUID trả `DA_TON_TAI` để tra cứu. Khóa `<mã phiếu>:HOAN_TRA` chặn cả UUID khác khi lượt trước đang mở, chưa xác định hoặc đã hoàn. Lượt mới chỉ được mở sau khi quản lý đã xác minh không hoàn tiền (`THAT_BAI`) có bằng chứng.
+2. Ghi bằng chứng trong giao dịch riêng và commit trước khi mở giao dịch hoàn tất. `DA_THUC_HIEN` kèm số thực hoàn, giờ và bằng chứng xác nhận tiền đã ra. Hồ sơ vẫn `CHO_DOI_SOAT` cho tới khi hoàn tất nghiệp vụ. Khi mất phản hồi, tra UUID và nghĩa vụ trước khi xử lý tiếp. Nếu PostgreSQL mất kết nối, giữ chứng từ ngoài theo DEC-52 và xác minh lại trước khi tiếp tục.
+3. Hoàn tất cập nhật toàn bộ hiệu ứng trong một giao dịch. Hàng lỗi, hết hạn hoặc ngừng kinh doanh có lượng nhập lại 0. Mỗi phân bổ còn lượng dương tạo lần nhận theo cặp mã chi tiết trả–lần nhận gốc và biến động `NHAP_LAI_TRA_HANG`, cùng giờ hoàn tất dùng cho FIFO. Điểm được ghi theo hai loại `HOAN_DIEM` và `THU_HOI_DIEM`. Gọi lại với đúng thông tin của phiếu đã hoàn tất chỉ trả thông báo.
+
+Schema hiện tại lưu số dư điểm và lịch sử, chưa có cấu trúc giữ chỗ điểm qua lúc giao nhận tiền. Khoá khách hàng giải phóng sau commit khởi tạo. Nếu giao dịch khác sử dụng điểm, lần hoàn tất sẽ khóa và kiểm tra lại số dư. Khi thiếu điểm, hồ sơ tiền đã commit vẫn chờ đối soát và khóa nghĩa vụ, kể cả khi nghiệp vụ trả rollback. Khi đủ điểm có thể tiếp tục bằng **chính UUID đã xác nhận hoàn**.
+
+Thứ tự khóa là hóa đơn → phiếu trả → kho → tài khoản → dòng và phân bổ bán/trả → hàng → lô → lần nhận → khách hàng → thanh toán và lịch sử điểm → đối soát. Các procedure dùng `READ COMMITTED`, `SECURITY INVOKER`, cố định `search_path` và thu hồi quyền `PUBLIC`. [Trigger bảo vệ](../triggers/002_return_protection.sql) cố định nội dung đã tiếp nhận, chỉ cho giảm lượng nhập lại khi hàng mất điều kiện bán, kiểm tra hiệu ứng trước khi đổi trạng thái hoàn tất và giữ bằng chứng theo thứ tự nối thêm. Trigger kiểm tính nhất quán của dữ liệu. Quyền ghi trực tiếp nhiều bảng và quyền xác thực danh tính thuộc 20E. Hoàn tiền bù trừ cho bán chưa hoàn tất thuộc 20C-05C.
+
+### Kiểm thử hoàn tất
+
+Chạy [script kiểm thử](../checks/return_completion_validation.sql) trên database thử **mới** `multi_branch_retail_return_test_completion` hoặc có hậu tố, đã migration và nạp seed. Fixture được commit để kiểm tra bằng chứng độc lập. Trên database thử khác, chế độ `-v completion_setup=1` chuẩn bị ba ca hai phiên. Mỗi ca giữ giao dịch A sau khi gọi và quan sát B chờ bằng `pg_blocking_pids` trước khi commit A.
+
+| Ca | Phiên A | Phiên B sau khi A commit |
+|---|---|---|
+| Khởi tạo cùng nghĩa vụ | `CB-GUEST`, `NV018`, UUID hậu tố `000000000001` | Cùng phiếu với hậu tố `000000000011` bị từ chối. |
+| Hoàn tất cùng phiếu | Sau khi ghi và commit bằng chứng hoàn 20.000 đồng cho UUID A, gọi hoàn tất `CB-GUEST` | Gọi cùng UUID, nhận thông báo đã hoàn tất. |
+| Tranh chấp điểm khác chi nhánh | Gọi `sp_hoan_tat_ban_hang('CB-POINT-SPEND','NV019')` | Hoàn tất `CB-LOW` bằng `NV003`, UUID hậu tố `000000000003`, bị từ chối vì thiếu điểm. |
+
+UUID dùng tiền tố `10000000-0000-0000-0000-`. Chạy `-v completion_verify=1` để xác minh chỉ một lần hoàn tất và bằng chứng của phiếu thiếu điểm vẫn chờ đối soát.
+
+Trên PostgreSQL 17.12 biệt lập, migration 010 cài mới, nâng từ 009 và chạy lại thành công. Bộ hoàn tất đạt 8/8 điều kiện và các ca lỗi dự kiến, gồm tràn số dư, sai số tiền, sai UUID, ghi trực tiếp thiếu hiệu ứng và rollback do lỗi nhật ký cuối giao dịch. Cả ba ca hai phiên đều quan sát được chờ khóa. Khởi tạo trùng bị từ chối, gọi hoàn tất trùng trả kết quả đã hoàn tất, còn tranh chấp điểm khác chi nhánh giữ bằng chứng chờ đối soát và tiếp tục được bằng UUID cũ khi đủ điểm. Hồi quy P01–P03 đạt 12/12, nhận chuyển 10/10, đối soát bán 7/7, bán hàng 8/8, tiếp nhận trả 8/8, View/Function 16/16, Q01–Q20 32/32 và smoke đạt.
