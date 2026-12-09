@@ -176,3 +176,38 @@ Test database: multi_branch_retail_audit_final_test.
 - Inventory threshold changes are not covered by these six triggers.
 - Extreme JSON escaping cases have not been tested.
 - Full database regression testing is pending final acceptance.
+
+## 20D-01 - Du lieu giao dich lon va benchmark
+
+Dataset benchmark duoc tao boi `seeds/002_large_sales_dataset.sql` tren database thu rieng da chay migration va seed master 20B.
+
+- 10.000 hoa don co tien to `PERF20D-HD-`.
+- 100.000 dong `CHI_TIET_HOA_DON`, moi hoa don co dung 10 dong.
+- Du lieu dung 5 chi nhanh, nhan vien ban hang VT05, khach hang va 100 mat hang tu master seed.
+- Hoa don duoc giu o trang thai `DA_LAP`; khong gia lap thanh toan, phan bo ton, doanh thu da hoan tat hoac tich diem. Dataset phuc vu benchmark JOIN, GROUP BY va window function, khong duoc xem la 10.000 giao dich ban da hoan tat.
+- Script chay lai an toan, chi bo sung dong con cho hoa don chua co chi tiet.
+
+### Chay tren database thu rieng
+
+Tu thu muc goc repo, sau khi chay migration va master seed:
+
+```powershell
+$pg = 'C:/Program Files/PostgreSQL/17/bin'
+$db = 'multi_branch_retail_perf_test'
+& "$pg/psql.exe" -X -h localhost -p 5432 -U postgres -W -d $db -v ON_ERROR_STOP=1 -f database/seeds/002_large_sales_dataset.sql
+if ($LASTEXITCODE -ne 0) { throw 'Large dataset seed failed.' }
+& "$pg/psql.exe" -X -h localhost -p 5432 -U postgres -W -d $db -v ON_ERROR_STOP=1 -f database/checks/large_sales_dataset_validation.sql
+if ($LASTEXITCODE -ne 0) { throw 'Dataset validation failed.' }
+& "$pg/psql.exe" -X -h localhost -p 5432 -U postgres -W -d $db -v ON_ERROR_STOP=1 -f database/performance/20d_01_sales_queries.sql
+if ($LASTEXITCODE -ne 0) { throw 'Performance queries failed.' }
+```
+
+Neu database da co master seed thi khong chay lai master seed. Doi ten database trong lenh neu dang dung database thu khac. Khong commit mat khau demo vao repo.
+
+### Gioi han nghiep vu
+
+`HOA_DON` la bang giao dich chinh (10.000 ban ghi), `CHI_TIET_HOA_DON` la bang chi tiet giao dich (100.000 ban ghi). Hoa don o `DA_LAP` de bao toan quy tac: procedure hoan tat ban yeu cau ton kho da nhan hop le va bang chung doi soat tien da commit. Khong duoc sua truc tiep trang thai thanh `HOAN_TAT` de lam dep so lieu. Muon benchmark doanh thu da ghi nhan, can fixture rieng tao ton kho hop le va hoan tat ban qua procedure nghiep vu.
+
+### Benchmark
+
+`performance/20d_01_sales_queries.sql` chay ba mau truy van co `EXPLAIN (ANALYZE, BUFFERS, VERBOSE)`: tong hop theo chi nhanh/thang, top mat hang va xep hang hoa don bang window function. Luu output truoc va sau khi them index; khong them index tuy tien truoc khi do baseline.
