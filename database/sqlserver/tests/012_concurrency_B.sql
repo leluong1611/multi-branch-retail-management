@@ -1,0 +1,13 @@
+SET NOCOUNT ON; SET LOCK_TIMEOUT 60000;
+IF DB_NAME()<>'MultiBranchRetailCore_Test' THROW 52000,'Test database only.',1;
+DECLARE @nv varchar(32),@t decimal(18,0);
+SELECT @nv=MaNhanVien FROM dbo.HOA_DON WHERE MaHoaDon='CONC_HD_B';
+SELECT @t=SUM(SoLuongBan*DonGiaBan) FROM dbo.CHI_TIET_HOA_DON WHERE MaHoaDon='CONC_HD_B';
+SELECT 'B_START' AS Result,SYSDATETIMEOFFSET() AS Started;
+BEGIN TRY
+EXEC dbo.sp_ThanhToanHoaDon 'CONC_HD_B',@nv,'TIEN_MAT',@t;
+THROW 52003,'Unexpected second sale success.',1;
+END TRY BEGIN CATCH
+IF ERROR_NUMBER()<>51205 THROW;
+SELECT 'B_REJECTED' AS Result,ERROR_NUMBER() AS ErrorNumber,ERROR_MESSAGE() AS Reason,SYSDATETIMEOFFSET() AS Finished;
+END CATCH;
