@@ -1,0 +1,112 @@
+﻿@using System.Security.Claims
+@{
+    var role = User.FindFirstValue(ClaimTypes.Role);
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var section = Context.Request.Query["section"].ToString();
+    var title = ViewData["Title"]?.ToString() ?? "Retail Core";
+    var links = new RetailNav[] {
+        new("Không gian làm việc","⌂","Tổng quan","Account","Index","VT01,VT02,VT03,VT04,VT05"),
+        new("Quản trị","◎","Tài khoản","MasterData","Index","VT01","accounts"),
+        new("Danh mục","▣","Chi nhánh","MasterData","Index","VT02,VT03","branches"),
+        new("Danh mục","▤","Danh mục hàng","MasterData","Index","VT02,VT03,VT04,VT05","categories"),
+        new("Danh mục","◇","Hàng hóa","MasterData","Index","VT02,VT03,VT04,VT05","products"),
+        new("Danh mục","▱","Nhà cung cấp","MasterData","Index","VT02,VT03,VT04","suppliers"),
+        new("Danh mục","◎","Khách hàng","MasterData","Index","VT02,VT03,VT05","customers"),
+        new("Kho vận","▥","Tồn kho","Reports","Stock","VT02,VT03,VT04,VT05"),
+        new("Kho vận","↓","Nhập kho","Warehouse","Receive","VT04"),
+        new("Kho vận","↑","Xuất kho","Warehouse","Dispatch","VT04"),
+        new("Kho vận","▤","Phiếu nhập xuất","Inventory","Documents","VT02,VT03,VT04"),
+        new("Kho vận","◷","Lịch sử kho","Inventory","Movements","VT02,VT03,VT04"),
+        new("Kho vận","⇄","Chuyển kho","Transfers","Index","VT02,VT03,VT04"),
+        new("Bán hàng","＋","Quầy bán hàng","Sales","Create","VT05"),
+        new("Bán hàng","▤","Hóa đơn","Sales","Index","VT02,VT03,VT05"),
+        new("Báo cáo","↗","Doanh thu","Reports","Revenue","VT02,VT03"),
+        new("Báo cáo","▥","Hàng bán chạy","Inventory","TopSellers","VT02,VT03"),
+        new("Báo cáo","☆","Điểm thành viên","Inventory","Loyalty","VT02,VT03"),
+        new("Báo cáo","▥","Nhập xuất tồn","Inventory","Balance","VT02,VT03"),
+        new("Báo cáo","⇄","Hàng đang chuyển","Inventory","InTransit","VT02,VT03"),
+        new("Báo cáo","◷","Lịch sử giá","Reports","PriceHistory","VT02")
+    };
+    var linksForRole = links.Where(link => link.Roles.Split(',').Contains(role)).ToArray();
+    var authenticated = User.Identity?.IsAuthenticated == true;
+    var person = User.FindFirstValue("FullName") ?? User.Identity?.Name ?? "";
+    var branch = User.FindFirstValue("MaChiNhanh");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title · Retail Core</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/retail.css" asp-append-version="true" />
+</head>
+<body class="retail-app">
+<a class="retail-skip" href="#main-content">Đến nội dung</a>
+<div class="retail-shell" data-shell>
+    @if (authenticated)
+    {
+        <aside id="retail-sidebar" class="retail-sidebar" aria-label="Điều hướng">
+            <a class="retail-brand" asp-controller="Account" asp-action="Index">
+                <span class="retail-mark" aria-hidden="true">R</span><span class="retail-brand-text">Retail <strong>Core</strong></span>
+            </a>
+            <nav class="retail-nav">
+                @foreach (var group in linksForRole.GroupBy(link => link.Group))
+                {
+                    <div class="retail-nav-group">
+                        <p>@group.Key</p>
+                        @foreach (var link in group)
+                        {
+                            var selected = controller == link.Controller && (link.Section is not null
+                                ? link.Section == section : action == link.Action || (link.Action == "Index" && controller != "Account" && action != "Create"));
+                            <a asp-controller="@link.Controller" asp-action="@link.Action" asp-route-section="@link.Section"
+                               class="retail-nav-link @(selected ? "is-active" : "")" aria-current="@(selected ? "page" : null)" aria-label="@link.Name" title="@link.Name">
+                                <span class="retail-nav-icon" aria-hidden="true">@link.Icon</span><span class="retail-nav-label">@link.Name</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </nav>
+            <div class="retail-sidebar-footer"><span class="retail-status-dot"></span><span class="retail-nav-label">Quản lý bán lẻ</span></div>
+        </aside>
+        <button type="button" class="retail-backdrop" data-sidebar-close aria-label="Đóng menu"></button>
+    }
+    <div class="retail-workspace">
+        <header class="retail-header">
+            @if (authenticated)
+            {
+                <button type="button" class="retail-toggle" data-sidebar-toggle aria-controls="retail-sidebar" aria-expanded="true" aria-label="Thu gọn hoặc mở menu">☰</button>
+                <div class="retail-header-person">
+                    <a class="retail-profile" asp-controller="Account" asp-action="Profile">
+                        <span class="retail-avatar" aria-hidden="true">@((person.Length > 0 ? person[..1] : "R").ToUpperInvariant())</span>
+                        <span class="retail-profile-text"><strong>@person</strong><small>@RetailUi.Role(role)@(branch is null ? "" : $" · {branch}")</small></span>
+                    </a>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="btn btn-outline-secondary btn-sm" type="submit">Đăng xuất</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <a class="retail-brand retail-brand-light" asp-controller="Account" asp-action="Login"><span class="retail-mark">R</span> Retail Core</a>
+            }
+        </header>
+        <main class="retail-main" id="main-content">
+            @if (authenticated)
+            {
+                <nav class="retail-crumb" aria-label="Đường dẫn trang">
+                    <a asp-controller="Account" asp-action="Index">Retail Core</a><span aria-hidden="true">/</span><span aria-current="page">@title</span>
+                </nav>
+            }
+            @RenderBody()
+        </main>
+    </div>
+</div>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/retail-shell.js" asp-append-version="true"></script>
+<script src="~/js/retail-lookup.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

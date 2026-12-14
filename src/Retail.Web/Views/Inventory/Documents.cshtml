@@ -1,0 +1,23 @@
+@model IReadOnlyList<WarehouseRecord>
+@{
+    ViewData["Title"] = "Phiếu nhập xuất";
+}
+<h1 class="h3">Phiếu nhập xuất</h1>
+<form method="get" class="d-flex gap-2 mb-3">
+    <input name="search" aria-label="Mã phiếu hoặc kho" placeholder="Mã phiếu hoặc kho" value="@Context.Request.Query["search"]" class="form-control w-auto" />
+    <button class="btn btn-outline-primary">Tìm</button>
+</form>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Phiếu</th><th>Loại</th><th>Kho</th><th>Thời gian</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+        @foreach (var row in Model.Take(25))
+        {
+            <tr><td><a asp-action="Document" asp-route-kind="@row.Loai" asp-route-id="@row.MaPhieu">@row.MaPhieu</a></td>
+                <td>@(row.Loai == "nhap" ? "Nhập kho" : "Xuất kho")</td><td>@row.MaKho</td>
+                <td>@row.ThoiGianLap.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</td><td><span class="retail-badge @RetailUi.Tone(row.TrangThai)">@RetailUi.Status(row.TrangThai)</span></td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<partial name="_DocumentPaging" model="Model.Count" />

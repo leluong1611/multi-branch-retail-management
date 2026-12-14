@@ -1,0 +1,45 @@
+@model WarehouseRecordDetail
+@{
+    var inbound = Model.Document.Loai == "nhap";
+    ViewData["Title"] = inbound ? "Chi tiết phiếu nhập" : "Chi tiết phiếu xuất";
+}
+<h1 class="h3">@ViewData["Title"]</h1>
+<p><span class="text-break">@Model.Document.MaPhieu</span> · @Model.Document.MaKho ·
+    <span class="retail-badge @RetailUi.Tone(Model.Document.TrangThai)">@RetailUi.Status(Model.Document.TrangThai)</span></p>
+@if (TempData["WarehouseError"] is string error)
+{
+    <p class="alert alert-danger" role="alert">@error</p>
+}
+<p>@(inbound ? "Mã nhà cung cấp" : "Lý do xuất") <strong>@Model.Document.GhiChu</strong></p>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Hàng hóa</th><th>Số lượng</th>@if (inbound) { <th>Giá nhập (₫)</th><th>Thành tiền (₫)</th> }</tr></thead>
+    <tbody>
+    @foreach (var line in Model.Lines)
+    {
+        <tr><td>@line.MaHangHoa</td><td>@line.SoLuong</td>@if (inbound) { <td>@line.GiaNhap?.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</td><td>@((line.GiaNhap * line.SoLuong)?.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")))</td> }</tr>
+    }
+    </tbody>
+</table></div>
+@if (inbound)
+{
+    <div class="retail-panel retail-pos-total"><span>Giá trị phiếu nhập</span><strong>@Model.Lines.Sum(line => (line.GiaNhap ?? 0) * line.SoLuong).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</strong></div>
+}
+@if (User.IsInRole("VT04") && Model.Document.TrangThai == "NHAP")
+{
+    @foreach (var line in Model.Lines)
+    {
+        <form asp-controller="Warehouse" asp-action="EditLine" asp-route-kind="@Model.Document.Loai" asp-route-id="@Model.Document.MaPhieu" method="post" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <input type="hidden" name="product" value="@line.MaHangHoa" />
+            <span>@line.MaHangHoa</span>
+            <input class="form-control w-auto" type="number" aria-label="Số lượng @line.MaHangHoa" name="quantity" value="@line.SoLuong" min="1" required />
+            @if (inbound)
+            {
+                <input class="form-control w-auto" type="number" aria-label="Giá nhập @line.MaHangHoa" name="cost" value="@line.GiaNhap?.ToString("0")" min="0" step="1" required />
+            }
+            <button class="btn btn-outline-primary">Lưu dòng hàng</button>
+        </form>
+    }
+    <form asp-controller="Warehouse" asp-action="Confirm" asp-route-kind="@Model.Document.Loai" asp-route-id="@Model.Document.MaPhieu" method="post">
+        <button class="btn btn-primary">Xác nhận phiếu</button>
+    </form>
+}

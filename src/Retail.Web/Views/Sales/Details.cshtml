@@ -1,0 +1,31 @@
+@model InvoiceDetail
+@{
+    var doc = Model.Document;
+    ViewData["Title"] = "Chi tiết hóa đơn";
+}
+<h1 class="h3">Chi tiết hóa đơn</h1>
+<section class="retail-panel mb-3">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="retail-badge @RetailUi.Tone(doc.TrangThai)">@RetailUi.Status(doc.TrangThai)</span>
+        <span class="retail-hint text-break">@doc.MaHoaDon</span>
+    </div>
+    <dl class="row mb-0">
+        <div class="col-sm-6 col-lg-3"><dt>Chi nhánh</dt><dd>@doc.MaChiNhanh</dd></div>
+        <div class="col-sm-6 col-lg-3"><dt>Thành viên</dt><dd>@(doc.MaKhachHang ?? "Khách lẻ")</dd></div>
+        <div class="col-sm-6 col-lg-3"><dt>Phương thức</dt><dd>@RetailUi.Status(doc.PhuongThucThanhToan)</dd></div>
+        <div class="col-sm-6 col-lg-3"><dt>Điểm phát sinh</dt><dd>@(doc.SoDiemThayDoi ?? 0)</dd></div>
+    </dl>
+</section>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Mã hàng</th><th>Số lượng</th><th>Đơn giá (₫)</th><th>Thành tiền (₫)</th></tr></thead>
+    <tbody>
+    @foreach (var line in Model.Lines)
+    {
+        <tr><td>@line.MaHangHoa</td><td>@line.SoLuongBan</td><td class="retail-money">@line.DonGiaBan.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</td><td class="retail-money">@((line.DonGiaBan * line.SoLuongBan).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")))</td></tr>
+    }
+    </tbody>
+</table></div>
+<div class="retail-panel retail-pos-total">
+    <span>Đã thanh toán</span>
+    <strong class="retail-money">@(doc.SoTienThanhToan is decimal amount ? amount.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) + " ₫" : "—")</strong>
+</div>

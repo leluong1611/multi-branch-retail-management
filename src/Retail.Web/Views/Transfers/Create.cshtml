@@ -1,0 +1,19 @@
+﻿@model TransferInput
+@{
+    ViewData["Title"] = "Lập phiếu chuyển";
+}
+<h1 class="h3">Lập phiếu chuyển</h1>
+<form method="post" asp-action="Create" class="retail-panel">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row mb-3">
+        <div class="col-sm"><label asp-for="Source" class="form-label">Kho gửi</label><input asp-for="Source" class="form-control" data-lookup="warehouses" list="transfer-sources" placeholder="Tìm mã hoặc tên kho gửi" autocomplete="off" required /></div>
+        <div class="col-sm"><label asp-for="Destination" class="form-label">Kho nhận</label><input asp-for="Destination" class="form-control" data-lookup="destinations" list="transfer-destinations" placeholder="Tìm mã hoặc tên kho nhận" autocomplete="off" required /></div>
+        <datalist id="transfer-sources"></datalist><datalist id="transfer-destinations"></datalist>
+    </div>
+    <partial name="_TransactionLines" model="Model.Lines" />
+    <button class="btn btn-primary">Lưu phiếu nháp</button>
+</form>
+@section Scripts {
+    <script src="~/js/warehouse-document.js" asp-append-version="true"></script>
+}

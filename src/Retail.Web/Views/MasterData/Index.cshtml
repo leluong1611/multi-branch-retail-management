@@ -1,0 +1,86 @@
+﻿@model MasterList
+@{
+    var definition = Model.Definition;
+    var noun = definition.Title.ToLowerInvariant();
+    var state = Context.Request.Query["state"].ToString();
+    ViewData["Title"] = definition.Title;
+}
+<h1 class="h3">@definition.Title</h1>
+@if (TempData["MasterSaved"] is string message)
+{
+    <p class="alert alert-success" role="status">@message</p>
+}
+@if (Model.CanWrite)
+{
+    <a asp-action="Edit" asp-route-section="@definition.Key" class="btn btn-primary mb-3">Thêm @noun</a>
+}
+<form method="get" class="d-flex flex-wrap gap-2 mb-3" role="search">
+    <input type="hidden" name="section" value="@definition.Key" />
+    <input name="search" aria-label="Từ khóa" placeholder="@(definition.Key == "customers" ? "Mã, tên hoặc số điện thoại" : definition.Key == "accounts" ? "Mã, tên hoặc tên đăng nhập" : "Mã hoặc tên")" value="@Context.Request.Query["search"]" class="form-control w-auto" />
+    @if (definition.Status)
+    {
+        <select name="state" aria-label="Trạng thái" class="form-select w-auto">
+            <option value="">Mọi trạng thái</option>
+            <option value="active" selected="@(state == "active")">Hoạt động</option>
+            <option value="inactive" selected="@(state == "inactive")">@(definition.Key == "accounts" ? "Đã khóa" : "Ngừng hoạt động")</option>
+        </select>
+    }
+    <button class="btn btn-outline-primary">Tìm kiếm</button>
+</form>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã</th><th>Tên</th>
+                @if (definition.First is not null) { <th>@definition.First</th> }
+                @if (definition.Second is not null) { <th>@definition.Second</th> }
+                @if (definition.Third is not null) { <th>@definition.Third</th> }
+                @if (definition.Amount is not null) { <th>@definition.Amount</th> }
+                @if (definition.Status) { <th>Trạng thái</th> }
+                @if (Model.CanWrite || definition.Key == "customers") { <th>Thao tác</th> }
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in Model.Rows)
+        {
+            <tr>
+                <td>@row.Id</td><td>@row.Name</td>
+                @if (definition.First is not null)
+                {
+                    <td>@(row.FirstField is not null && (definition.Key is "products" or "categories") &&
+                        Model.ReferenceNames.TryGetValue(row.FirstField, out var name) ? name : row.FirstField ?? "—")</td>
+                }
+                @if (definition.Second is not null) { <td>@(definition.Key == "accounts" ? RetailUi.Role(row.SecondField) : row.SecondField)</td> }
+                @if (definition.Third is not null)
+                {
+                    <td>@(definition.Key == "accounts" && row.ThirdField is not null &&
+                        Model.ReferenceNames.TryGetValue(row.ThirdField, out var branchName) ? branchName : row.ThirdField ?? "—")</td>
+                }
+                @if (definition.Amount is not null) { <td>@row.Amount?.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</td> }
+                @if (definition.Status)
+                {
+                    <td><span class="retail-badge @(row.Active == true ? "success" : "neutral")">@(row.Active == true ? "Hoạt động" : definition.Key == "accounts" ? "Đã khóa" : "Ngừng hoạt động")</span></td>
+                }
+                @if (Model.CanWrite || definition.Key == "customers")
+                {
+                    <td>
+                        @if (Model.CanWrite) { <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-section="@definition.Key" asp-route-id="@row.Id">Sửa @noun</a> }
+                        @if (definition.Key == "customers") { <a class="ms-2" asp-action="Loyalty" asp-route-id="@row.Id">Lịch sử điểm</a> }
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+@{
+    var page = int.TryParse(Context.Request.Query["page"], out var current) ? Math.Clamp(current, 1, 10000) : 1;
+    var search = Context.Request.Query["search"].ToString();
+}
+@if (Model.Rows.Count == 0) { <p>Không có dữ liệu phù hợp.</p> }
+<nav aria-label="Phân trang" class="d-flex gap-2">
+    @if (page > 1) { <a class="btn btn-outline-secondary" asp-route-section="@definition.Key" asp-route-page="@(page - 1)" asp-route-search="@search" asp-route-state="@state">Trang trước</a> }
+    <span class="align-self-center retail-hint">Trang @(page)</span>
+    @if (Model.HasNext) { <a class="btn btn-outline-secondary" asp-route-section="@definition.Key" asp-route-page="@(page + 1)" asp-route-search="@search" asp-route-state="@state">Trang sau</a> }
+</nav>
+

@@ -1,0 +1,83 @@
+﻿@using System.Security.Claims
+@model DashboardView
+@{
+    ViewData["Title"] = "Tổng quan";
+    var role = User.FindFirstValue(ClaimTypes.Role);
+    var roleTitle = role switch {
+        "VT01" => "Quản trị hệ thống", "VT02" => "Tổng quan toàn chuỗi",
+        "VT03" => "Tổng quan chi nhánh", "VT04" => "Điều hành kho",
+        "VT05" => "Tổng quan quầy bán hàng", _ => "Tổng quan"
+    };
+}
+<section class="retail-dashboard-banner">
+    <p class="retail-overline">@RetailUi.Role(role) @((Model.BranchName is null) ? "" : $"· {Model.BranchName}")</p>
+    <h1>@roleTitle</h1>
+    <p>Xin chào, @User.FindFirstValue("FullName")</p>
+</section>
+<div class="retail-metrics">
+    @if (Model.ManagedAccounts is int accounts)
+    {
+        <section class="retail-metric"><h2>Tài khoản đang hoạt động</h2><strong>@accounts.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong></section>
+    }
+    @if (Model.ActiveProducts is int products)
+    {
+        <section class="retail-metric"><h2>Mặt hàng đang kinh doanh toàn chuỗi</h2><strong>@products.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong></section>
+    }
+    @if (Model.CompletedSales is int sales)
+    {
+        <section class="retail-metric"><h2>Hóa đơn lập hôm nay đã hoàn tất</h2><strong>@sales.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong></section>
+    }
+    @if (Model.RevenueToday is decimal revenue)
+    {
+        <section class="retail-metric"><h2>@(role == "VT05" ? "Giá trị hóa đơn lập hôm nay đã hoàn tất" : "Doanh thu hoàn tất hôm nay")</h2><strong>@revenue.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</strong></section>
+    }
+    @if (Model.PendingTransfers is int transfers)
+    {
+        <section class="retail-metric"><h2>Phiếu đang chuyển hoặc chờ xử lý</h2><strong>@transfers.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong></section>
+    }
+    @if (Model.StockUnits is long stock)
+    {
+        <section class="retail-metric"><h2>Số lượng tồn theo đơn vị mặt hàng</h2><strong>@stock.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong></section>
+    }
+</div>
+<div class="row g-3">
+    <div class="col-xl-8">
+        <figure class="retail-panel retail-chart h-100">
+            <figcaption>@Model.ChartTitle</figcaption>
+            <partial name="_RetailBars" model="Model.Points" />
+        </figure>
+    </div>
+    <div class="col-xl-4">
+        <section class="retail-panel h-100">
+            <h2 class="h6">Thao tác nhanh</h2>
+            <div class="d-grid gap-2 mt-3">
+                @if (role == "VT01")
+                {
+                    <a class="btn btn-primary" asp-controller="MasterData" asp-action="Edit" asp-route-section="accounts">Thêm tài khoản</a>
+                    <a class="btn btn-outline-primary" asp-controller="MasterData" asp-action="Index" asp-route-section="accounts">Quản lý tài khoản</a>
+                }
+                else if (role == "VT02")
+                {
+                    <a class="btn btn-primary" asp-controller="Reports" asp-action="Revenue">Xem doanh thu</a>
+                    <a class="btn btn-outline-primary" asp-controller="MasterData" asp-action="Index" asp-route-section="products">Quản lý hàng hóa</a>
+                }
+                else if (role == "VT03")
+                {
+                    <a class="btn btn-primary" asp-controller="Transfers" asp-action="Index">Theo dõi chuyển kho</a>
+                    <a class="btn btn-outline-primary" asp-controller="Inventory" asp-action="Balance">Xem nhập xuất tồn</a>
+                }
+                else if (role == "VT04")
+                {
+                    <a class="btn btn-primary" asp-controller="Warehouse" asp-action="Receive">Lập phiếu nhập</a>
+                    <a class="btn btn-outline-primary" asp-controller="Warehouse" asp-action="Dispatch">Lập phiếu xuất</a>
+                    <a class="btn btn-outline-primary" asp-controller="Transfers" asp-action="Create">Lập phiếu chuyển</a>
+                }
+                else if (role == "VT05")
+                {
+                    <a class="btn btn-primary" asp-controller="Sales" asp-action="Create">Mở quầy bán hàng</a>
+                    <a class="btn btn-outline-primary" asp-controller="MasterData" asp-action="Index" asp-route-section="customers">Tìm khách hàng</a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

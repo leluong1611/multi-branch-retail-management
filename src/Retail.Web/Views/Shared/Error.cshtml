@@ -1,0 +1,10 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Lỗi xử lý";
+}
+<h1 class="h3 text-danger">Không thể xử lý yêu cầu</h1>
+<p>Vui lòng thử lại sau.</p>
+@if (Model.ShowRequestId)
+{
+    <p>Mã tra cứu <code>@Model.RequestId</code></p>
+}
