@@ -1,4 +1,4 @@
-﻿# Hướng dẫn làm việc cho trợ lý AI
+# Hướng dẫn làm việc cho trợ lý AI
 
 Áp dụng cho toàn bộ đồ án Cơ sở dữ liệu **Chuỗi bán lẻ đa chi nhánh**. Một sinh viên phụ trách cả năm nhóm công việc.
 
@@ -13,7 +13,9 @@
 
 - Làm theo từng giai đoạn, không bỏ bước. Rà soát yêu cầu và Use Case trước khi thiết kế dữ liệu. Rà soát ERD, mô hình quan hệ, chuẩn hóa và từ điển dữ liệu trước khi triển khai cơ sở dữ liệu. Khi tích hợp ứng dụng, kiểm thử theo tiêu chí nghiệm thu và dùng kết quả thực tế để hoàn thiện báo cáo.
 - Sinh viên tự vẽ ERD, xây dựng mô hình quan hệ và chứng minh chuẩn hóa. AI chỉ hướng dẫn phương pháp, đặt câu hỏi gợi ý và kiểm tra phần sinh viên đã làm.
-- Dùng PostgreSQL 17 cho môi trường phát triển hiện tại. Chờ sinh viên thống nhất trước khi lựa chọn công nghệ Backend hoặc Frontend.
+- Retail Core 020 hiện dùng SQL Server 2022 Developer, ASP.NET Core MVC và EF Core 10, Razor, Bootstrap, JavaScript và Docker Compose. Xem README.md, database/sqlserver và src/Retail.Web/Data/Sql. Giữ nguyên lịch sử PostgreSQL 17 và các mô hình giai đoạn trước.
+- Đối chiếu [danh sách SRS](docs/requirements/08-use-case-list.md) với [đề xuất Core](docs/requirements/16-core-scope-proposal.md) và các tài liệu 17–20. Phiên bản Core có 18 ca sử dụng. Không đồng nhất mã CORE với mã UC của SRS.
+- UC-05/06 (FR-35/36) được xử lý ở mức kỹ thuật qua audit và sao lưu, phục hồi. Các chức năng của UC-13/14 (FR-08/09, ngưỡng tồn và cảnh báo), UC-25 (FR-24, trả hàng và hoàn tiền), UC-27 (FR-28, đổi điểm) nằm ngoài phạm vi trình diễn Core. Vẫn có tích điểm. Core chưa phân bổ theo lô, hạn dùng hay FEFO/FIFO và chỉ ghi nhận thanh toán giả lập. Đây là mô tả bản triển khai. Các đề xuất sửa phạm vi SRS vẫn cần xác nhận.
 
 ## Dữ liệu, kiểm thử và Git
 
