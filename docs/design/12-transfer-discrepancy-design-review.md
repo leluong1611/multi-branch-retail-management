@@ -1,29 +1,31 @@
 # Rà soát chuyển kho, phân bổ và xử lý chênh lệch
 
+> Tài liệu Core hiện hành · [ERD Retail Core](Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf). Các tham chiếu tới commit 12348b8 lưu căn cứ của phiên bản trước.
+
 **Đề xuất ưu tiên phương án B:** xác nhận lượng nhận và hao hụt theo dòng chuyển và lô, đồng thời giữ đường dẫn đến tất cả lần nhận nguồn đã cấp hàng. Tách số kiểm đếm quan sát khỏi số thực nhận được duyệt. Chỉ tăng tồn kho đích khi hoàn tất nhận trong cùng transaction với cập nhật phiếu và biến động.
 
 ## Căn cứ và phạm vi
 
-Đối chiếu quy trình lập, xuất, nhận và xử lý sai lệch với dữ liệu từng dòng và từng lô. Tồn nguồn giảm ở pha xuất. Hàng đang chuyển chưa tính vào tồn có thể bán ở kho đích. Hạn dùng và FIFO được kiểm theo quy tắc đã chốt, với giờ xác nhận nhận tại kho hiện tại. [SRS v1.0](../requirements/SRS-v1.0.md) · [UC-18 đến UC-21](../requirements/09-use-case-specifications.md#L307) · [DR-14 đến DR-16](../requirements/11-data-requirements.md#L20) · [BR-17 đến BR-23](../requirements/10-business-rules.md#L35) · [DEC-49](../requirements/00-decisions.md#L62) · [DEC-50](../requirements/00-decisions.md#L63) · [DEC-53](../requirements/00-decisions.md#L66) · [PER-06 và PER-09 đến PER-11](../requirements/12-permission-matrix.md#L47) · [Kế hoạch DBT](04-database-validation-plan.md).
+Đối chiếu quy trình lập, xuất, nhận và xử lý sai lệch với dữ liệu từng dòng và từng lô. Tồn nguồn giảm ở pha xuất. Hàng đang chuyển chưa tính vào tồn có thể bán ở kho đích. Hạn dùng và FIFO được kiểm theo quy tắc đã chốt, với giờ xác nhận nhận tại kho hiện tại. [SRS v1.0](../requirements/SRS-v1.0.md) · [UC-18 đến UC-21](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/requirements/09-use-case-specifications.md#L307) · [DR-14 đến DR-16](../requirements/11-data-requirements.md#L20) · [BR-17 đến BR-23](../requirements/10-business-rules.md#L35) · [DEC-49](../requirements/00-decisions.md#L62) · [DEC-50](../requirements/00-decisions.md#L63) · [DEC-53](../requirements/00-decisions.md#L66) · [PER-06 và PER-09 đến PER-11](../requirements/12-permission-matrix.md#L47) · [Kế hoạch DBT](04-database-validation-plan.md).
 
-Đọc chỉ dẫn AGENTS và đối chiếu thực thể trong XML sáu trang. Các báo cáo trước xác định lỗ hổng về nguồn lần nhận, lịch sử chênh lệch và chống xử lý trùng. DEC-52 được tham khảo để phân biệt xác minh giao dịch đã commit với thao tác bên ngoài. [ERD](erd.drawio) · [Kiểm kê 05](05-erd-inventory.md) · [Rà soát 06](06-erd-review.md) · [Truy vết 07](07-erd-traceability-matrix.md) · [Đối soát 08](08-reconciliation-design-review.md) · [Phương án 09](09-reconciliation-resolution-proposal.md) · [Transaction 10](10-transaction-concurrency-design-review.md) · [Nguồn gốc tồn 11](11-inventory-traceability-design-review.md).
+Đọc chỉ dẫn AGENTS và đối chiếu thực thể trong XML sáu trang. Các báo cáo trước xác định lỗ hổng về nguồn lần nhận, lịch sử chênh lệch và chống xử lý trùng. DEC-52 được tham khảo để phân biệt xác minh giao dịch đã commit với thao tác bên ngoài. [ERD](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/erd.drawio) · [Kiểm kê 05](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/05-erd-inventory.md) · [Rà soát 06](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md) · [Truy vết 07](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/07-erd-traceability-matrix.md) · [Đối soát 08](08-reconciliation-design-review.md) · [Phương án 09](09-reconciliation-resolution-proposal.md) · [Transaction 10](10-transaction-concurrency-design-review.md) · [Nguồn gốc tồn 11](11-inventory-traceability-design-review.md).
 
 ### Mã RV đã đối chiếu
 
 | Mã gốc | Nội dung và phạm vi |
 | --- | --- |
-| [RV-09](06-erd-review.md#L119) | Nguồn lần nhận từ phiếu nhập. Căn cứ để truy tiếp về nhà cung cấp khi hàng đã chuyển. |
-| [RV-10](06-erd-review.md#L129) | Nguồn lần nhận tại kho đích. Cần nối khi ghi nhận chuyển đến. |
-| [RV-11](06-erd-review.md#L139) | Nguồn lần nhận sau trả hàng. Liên quan gián tiếp nếu chuyển lượng tồn từ lần nhận do trả hàng. |
-| [RV-12](06-erd-review.md#L149) | Đích chứng từ biến động kho. Cần phân biệt lần xuất ở nguồn với lần nhận ở đích. |
-| [RV-13](06-erd-review.md#L159) | Lịch sử điều chỉnh lô chuyển. |
-| [RV-14](06-erd-review.md#L169) | Nhận thừa và số cuối đối soát. |
-| [RV-15](06-erd-review.md#L179) | Mốc kiểm tra và hoàn tất chuyển. |
-| [RV-16](06-erd-review.md#L189) | Lực lượng và lịch sử chênh lệch. |
-| [RV-17](06-erd-review.md#L199) | Tối thiểu phụ thuộc trạng thái chứng từ. |
-| [RV-18](06-erd-review.md#L209) | Tính tương thích giữa phân bổ và chứng từ. |
-| [RV-19](06-erd-review.md#L219) | Danh tính dòng bán gốc khi trả. Liên quan gián tiếp qua các lần nhận phát sinh từ trả hàng. |
-| [RV-04](06-erd-review.md#L69), [RV-07](06-erd-review.md#L99), [RV-25](06-erd-review.md#L279), [RV-28](06-erd-review.md#L309), [RV-37](06-erd-review.md#L399), [RV-38](06-erd-review.md#L409) | Cạnh tranh cùng lần nhận, giảm/tăng tồn đúng một lần, phạm vi chi nhánh, nguồn và đích audit, số tồn và phân bổ, số chênh lệch có thể dẫn xuất. |
+| [RV-09](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L119) | Nguồn lần nhận từ phiếu nhập. Căn cứ để truy tiếp về nhà cung cấp khi hàng đã chuyển. |
+| [RV-10](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L129) | Nguồn lần nhận tại kho đích. Cần nối khi ghi nhận chuyển đến. |
+| [RV-11](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L139) | Nguồn lần nhận sau trả hàng. Liên quan gián tiếp nếu chuyển lượng tồn từ lần nhận do trả hàng. |
+| [RV-12](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L149) | Đích chứng từ biến động kho. Cần phân biệt lần xuất ở nguồn với lần nhận ở đích. |
+| [RV-13](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L159) | Lịch sử điều chỉnh lô chuyển. |
+| [RV-14](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L169) | Nhận thừa và số cuối đối soát. |
+| [RV-15](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L179) | Mốc kiểm tra và hoàn tất chuyển. |
+| [RV-16](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L189) | Lực lượng và lịch sử chênh lệch. |
+| [RV-17](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L199) | Tối thiểu phụ thuộc trạng thái chứng từ. |
+| [RV-18](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L209) | Tính tương thích giữa phân bổ và chứng từ. |
+| [RV-19](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L219) | Danh tính dòng bán gốc khi trả. Liên quan gián tiếp qua các lần nhận phát sinh từ trả hàng. |
+| [RV-04](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L69), [RV-07](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L99), [RV-25](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L279), [RV-28](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L309), [RV-37](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L399), [RV-38](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L409) | Cạnh tranh cùng lần nhận, giảm/tăng tồn đúng một lần, phạm vi chi nhánh, nguồn và đích audit, số tồn và phân bổ, số chênh lệch có thể dẫn xuất. |
 
 ## Rà soát chín thực thể
 
@@ -60,7 +62,7 @@
 
 Theo `DEC-50` và `BR-19`, phiếu chuyển kho chưa xác nhận xuất cho phép điều chỉnh lô (kể cả khi hệ thống gợi ý lô khác theo FEFO/FIFO lúc kiểm tra tồn trước xuất), **không tự động thay lô mà không ghi nhận**, phải kiểm tra lại tồn và FEFO/FIFO trước khi xác nhận xuất, và giữ nguyên thông tin thực gửi sau khi đã xác nhận.
 
-Hiện tại `CHI_TIET_CHUYEN_KHO` chỉ lưu một cặp `(MaHangHoa, MaLo)` hiện hành (vấn đề [RV-13](06-erd-review.md#L159)). Nếu chỉ ghi đè `(MaHangHoa, MaLo)` trên dòng chi tiết thì mất dấu vết lô ban đầu. Dưới đây là so sánh hai phương án lưu lịch sử điều chỉnh lô:
+Hiện tại `CHI_TIET_CHUYEN_KHO` chỉ lưu một cặp `(MaHangHoa, MaLo)` hiện hành (vấn đề [RV-13](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L159)). Nếu chỉ ghi đè `(MaHangHoa, MaLo)` trên dòng chi tiết thì mất dấu vết lô ban đầu. Dưới đây là so sánh hai phương án lưu lịch sử điều chỉnh lô:
 
 | Tiêu chí | Phương án dùng nhật ký audit (`NHAT_KY_HE_THONG`) | Phương án bảng lịch sử nghiệp vụ riêng (đề xuất xem xét: `LICH_SU_DIEU_CHINH_LO_CHUYEN`) |
 | --- | --- | --- |
@@ -74,7 +76,7 @@ Hiện tại `CHI_TIET_CHUYEN_KHO` chỉ lưu một cặp `(MaHangHoa, MaLo)` hi
 
 ## Ma trận kiểm soát số lượng chuyển kho
 
-Để giải quyết [RV-14](06-erd-review.md#L169) và [RV-38](06-erd-review.md#L409), cần phân biệt rạch ròi sáu khái niệm số lượng trên từng dòng `CHI_TIET_CHUYEN_KHO`:
+Để giải quyết [RV-14](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L169) và [RV-38](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L409), cần phân biệt rạch ròi sáu khái niệm số lượng trên từng dòng `CHI_TIET_CHUYEN_KHO`:
 
 | Đại lượng | Thuộc tính hiện tại | Pha xác định | Kiểu & miền giá trị | Quan hệ ràng buộc bắt buộc | Đánh giá thiết kế |
 | --- | --- | --- | --- | --- | --- |
@@ -181,7 +183,7 @@ Tất cả dữ liệu dưới đây là giả lập dùng để rà soát thi�
 
 ## Đề xuất thuộc tính, khóa và quan hệ cần xem xét
 
-Các nội dung dưới đây là **đề xuất kỹ thuật** để sinh viên rà soát trước khi tự chỉnh sửa ERD và thực hiện chuẩn hóa (không tự ý sửa `erd.drawio` hay đặc tả ở nhiệm vụ này):
+Các nội dung dưới đây là **đề xuất kỹ thuật** để sinh viên rà soát trước khi tự chỉnh sửa ERD và thực hiện chuẩn hóa (không tự ý sửa [bản thiết kế cũ](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/erd.drawio) hay đặc tả ở nhiệm vụ này):
 
 1. **Tách hai mốc thời gian và người xử lý trên `PHIEU_CHUYEN_KHO`:**
    - Cân nhắc bổ sung `ThoiGianKiemDem` (lúc nhân viên kho nhận đếm hàng tại Pha 5) tách biệt với `ThoiGianHoanTat` (lúc phiếu chính thức sang `HOAN_TAT` ở Pha 5 hoặc Pha 7). Dùng `ThoiGianHoanTat` để gán cho `TON_KHO.ThoiGianNhan` ở kho đích theo `DEC-49` (RV-15).
@@ -210,7 +212,7 @@ Các nội dung dưới đây là **đề xuất kỹ thuật** để sinh viên
 
 ## Nội dung cần chuyển tiếp sang nhiệm vụ sau (16E)
 
-- Các nhóm vấn đề chưa được rà soát sâu riêng biệt trong 16A–16D còn lại trong [06-erd-review.md](06-erd-review.md), trọng tâm là:
+- Các nhóm vấn đề chưa được rà soát sâu riêng biệt trong 16A–16D còn lại trong [rà soát ERD cũ](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md), trọng tâm là:
   - Quy trình bán hàng hóa đơn 0 đồng, trả hàng toàn hóa đơn, tình trạng hàng trả hỗn hợp và thu hồi/tích điểm thưởng (**RV-19, RV-20, RV-21, RV-22, RV-23, RV-30, RV-33, RV-34, RV-35, RV-36, RV-39, RV-40**).
   - Phân quyền chi tiết theo vai trò/chi nhánh, bảo vệ nhật ký hệ thống, ràng buộc toàn vẹn chi nhánh–kho–danh mục và dữ liệu dẫn xuất/chuẩn hóa (**RV-24..RV-29, RV-31, RV-32, RV-41..RV-45**).
-- Sau khi hoàn tất rà soát các nhóm RV còn lại, tổng hợp toàn bộ quyết định sửa `erd.drawio` (Trang 1–6) làm đầu vào cho bước thiết kế mô hình quan hệ, chứng minh chuẩn hóa và lập từ điển dữ liệu.
+- Sau khi hoàn tất rà soát các nhóm RV còn lại, tổng hợp toàn bộ quyết định sửa [bản thiết kế cũ](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/erd.drawio) (Trang 1–6) làm đầu vào cho bước thiết kế mô hình quan hệ, chứng minh chuẩn hóa và lập từ điển dữ liệu.

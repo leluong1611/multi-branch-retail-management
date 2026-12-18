@@ -1,5 +1,7 @@
 # Ma trận quyền tinh gọn — dự thảo
-Nguồn: 09-use-case-specifications.md, 12-permission-matrix.md và 16-core-scope-proposal.md. Mã CORE tạm, chưa thay SRS. 1 thực hiện, 2 xem, 0 không quyền; quyền chi tiết bên dưới ưu tiên hơn ô tổng hợp.
+
+> Tài liệu Core hiện hành · [ERD Retail Core](../design/Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](../design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf). Các tham chiếu tới commit 12348b8 lưu căn cứ của phiên bản trước.
+Nguồn: [Use Case SRS v1.0](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/requirements/09-use-case-specifications.md), 12-permission-matrix.md và 16-core-scope-proposal.md. Mã CORE tạm, chưa thay SRS. 1 thực hiện, 2 xem, 0 không quyền; quyền chi tiết bên dưới ưu tiên hơn ô tổng hợp.
 
 | CORE | Nghiệp vụ | ACT-01 | ACT-02 | ACT-03 | ACT-04 | ACT-05 |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,8 @@
 # Từ điển dữ liệu PostgreSQL 17 — bản dự thảo
 
-Kiểm kê **35 bảng và 218 cột hiện có** từ [ERD](erd.drawio). Dấu **†** đánh dấu dữ liệu giữ có chủ đích hoặc còn cần kiểm chứng phụ thuộc và điều kiện triển khai. Tên và cấu trúc phản ánh sơ đồ hiện tại. Kiểu, miền giá trị, giá trị mặc định và tính bắt buộc chưa được SRS ấn định là đề xuất. Ví dụ đều giả lập, minh họa từng cột.
+> Tài liệu Core hiện hành · [ERD Retail Core](Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf). Các tham chiếu tới commit 12348b8 lưu căn cứ của phiên bản trước.
+
+Kiểm kê **35 bảng và 218 cột hiện có** từ [ERD](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/erd.drawio). Dấu **†** đánh dấu dữ liệu giữ có chủ đích hoặc còn cần kiểm chứng phụ thuộc và điều kiện triển khai. Tên và cấu trúc phản ánh sơ đồ hiện tại. Kiểu, miền giá trị, giá trị mặc định và tính bắt buộc chưa được SRS ấn định là đề xuất. Ví dụ đều giả lập, minh họa từng cột.
 
 Căn cứ [SRS v1.0](../requirements/SRS-v1.0.md), [DR](../requirements/11-data-requirements.md), [BR](../requirements/10-business-rules.md), [DEC](../requirements/00-decisions.md), [PER](../requirements/12-permission-matrix.md) và các báo cáo [đối soát](09-reconciliation-resolution-proposal.md), [giao dịch](10-transaction-concurrency-design-review.md), [truy vết tồn](11-inventory-traceability-design-review.md), [chuyển kho](12-transfer-discrepancy-design-review.md), [bán và trả](13-sales-return-security-design-review.md).
 

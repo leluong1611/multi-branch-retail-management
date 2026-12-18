@@ -1,6 +1,8 @@
 # Khởi tạo CSDL PostgreSQL 17
 
-Migration tạo 35 bảng nghiệp vụ theo [ERD](../docs/design/erd.drawio) và [từ điển dữ liệu](../docs/design/14-data-dictionary.md). Tên bảng và cột giữ nguyên như thiết kế, nên các truy vấn sử dụng dấu ngoặc kép cho các định danh này.
+> Tài liệu Core hiện hành · [ERD Retail Core](../docs/design/Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](../docs/design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf). Các tham chiếu tới commit 12348b8 lưu căn cứ của phiên bản trước.
+
+Migration tạo 35 bảng nghiệp vụ theo [ERD](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/erd.drawio) và [từ điển dữ liệu](../docs/design/14-data-dictionary.md). Tên bảng và cột giữ nguyên như thiết kế, nên các truy vấn sử dụng dấu ngoặc kép cho các định danh này.
 
 ## Chạy từ thư mục gốc
 

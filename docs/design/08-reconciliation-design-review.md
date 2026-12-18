@@ -1,26 +1,28 @@
 # Rà soát phương án đối soát giao dịch DEC-52
 
+> Tài liệu Core hiện hành · [ERD Retail Core](Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf). Các tham chiếu tới commit 12348b8 lưu căn cứ của phiên bản trước.
+
 **Kết luận: phương án đáp ứng một phần ở mức thiết kế.** Việc tạo mã trước khi giao nhận tiền, lưu bằng chứng trong giao dịch riêng, tạm dừng khi chưa rõ kết quả và kiểm tra trạng thái đã commit trước khi xử lý lại phù hợp với DEC-52. Còn mở cách lưu khi chứng từ chưa commit, cách bảo vệ bằng chứng trong khoảng giữa giao nhận tiền và ghi nhận, và cách chống xử lý trùng khi thử lại hoặc xử lý đồng thời.
 
 ## Căn cứ và phạm vi
 
 - DEC-52 yêu cầu ghi mã giao dịch, số tiền, thời gian, nhân viên, phương thức, trạng thái và nội dung xử lý. Bằng chứng phải tồn tại độc lập với giao dịch nghiệp vụ bị rollback. Khi PostgreSQL mất kết nối hoàn toàn, cần bằng chứng bên ngoài trước khi xử lý lại. Phạm vi đồ án dùng tiền mặt hoặc chuyển khoản mô phỏng. [SRS v1.0](../requirements/SRS-v1.0.md) · [DEC-52](../requirements/00-decisions.md#L65) · [DR-19](../requirements/11-data-requirements.md#L25) · [DR-22](../requirements/11-data-requirements.md#L28).
-- Bán hàng hoàn tất cùng tồn và điểm. Nếu đã nhận tiền và hết khả năng hoàn tất, phải hoàn tiền. Trả hàng hoàn tiền thực trả và thực hiện các cập nhật liên quan theo điều kiện trả hàng. Hóa đơn 0 đồng có xác nhận nghiệp vụ, không có giao nhận tiền, phương thức hay tích điểm mới. [BR-26 đến BR-28](../requirements/10-business-rules.md#L54) · [BR-35 đến BR-40](../requirements/10-business-rules.md#L68) · [UC-23](../requirements/09-use-case-specifications.md#L401) · [UC-25](../requirements/09-use-case-specifications.md#L436).
-- ERD hiện có HOA_DON và THANH_TOAN ở trang 4, PHIEU_TRA_HANG ở trang 5 và NHAT_KY_HE_THONG ở trang 6. DOI_SOAT_GIAO_DICH là phương án dự kiến. [ERD](erd.drawio) · [Kiểm kê](05-erd-inventory.md) · [Ma trận truy vết](07-erd-traceability-matrix.md) · [DBT-32 đến DBT-34](04-database-validation-plan.md#L38).
+- Bán hàng hoàn tất cùng tồn và điểm. Nếu đã nhận tiền và hết khả năng hoàn tất, phải hoàn tiền. Trả hàng hoàn tiền thực trả và thực hiện các cập nhật liên quan theo điều kiện trả hàng. Hóa đơn 0 đồng có xác nhận nghiệp vụ, không có giao nhận tiền, phương thức hay tích điểm mới. [BR-26 đến BR-28](../requirements/10-business-rules.md#L54) · [BR-35 đến BR-40](../requirements/10-business-rules.md#L68) · [UC-23](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/requirements/09-use-case-specifications.md#L401) · [UC-25](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/requirements/09-use-case-specifications.md#L436).
+- ERD hiện có HOA_DON và THANH_TOAN ở trang 4, PHIEU_TRA_HANG ở trang 5 và NHAT_KY_HE_THONG ở trang 6. DOI_SOAT_GIAO_DICH là phương án dự kiến. [ERD](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/erd.drawio) · [Kiểm kê](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/05-erd-inventory.md) · [Ma trận truy vết](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/07-erd-traceability-matrix.md) · [DBT-32 đến DBT-34](04-database-validation-plan.md#L38).
 
 ### Mã rà soát từ nhiệm vụ 15
 
 | Mã | Nội dung liên quan |
 | --- | --- |
-| [RV-01](06-erd-review.md#L39) | Bằng chứng nhận tiền sau hoàn tác. |
-| [RV-02](06-erd-review.md#L49) | Bằng chứng hoàn tiền sau hoàn tác, kể cả khi phiếu trả chưa hoàn tất. |
-| [RV-03](06-erd-review.md#L59) | Đối soát khi CSDL ngừng hoàn toàn. |
-| [RV-04](06-erd-review.md#L69) | Cạnh tranh khi tiêu thụ cùng lần nhận, liên quan lúc kiểm tra và hoàn tất bán lại. |
-| [RV-05](06-erd-review.md#L79) | Hoàn tất bán và thu tiền đúng một lần. |
-| [RV-06](06-erd-review.md#L89) | Hoàn tất trả đúng một lần. |
-| [RV-08](06-erd-review.md#L109) | Biến động điểm đúng một lần. |
-| [RV-22](06-erd-review.md#L249) · [RV-24](06-erd-review.md#L269) · [RV-25](06-erd-review.md#L279) | Điều kiện phương thức và lần thử thanh toán, FK nhân viên, phạm vi chi nhánh. |
-| [RV-28](06-erd-review.md#L309) · [RV-29](06-erd-review.md#L319) | Nguồn sự kiện audit, lọc thông tin nhạy cảm và bảo vệ lịch sử. |
+| [RV-01](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L39) | Bằng chứng nhận tiền sau hoàn tác. |
+| [RV-02](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L49) | Bằng chứng hoàn tiền sau hoàn tác, kể cả khi phiếu trả chưa hoàn tất. |
+| [RV-03](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L59) | Đối soát khi CSDL ngừng hoàn toàn. |
+| [RV-04](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L69) | Cạnh tranh khi tiêu thụ cùng lần nhận, liên quan lúc kiểm tra và hoàn tất bán lại. |
+| [RV-05](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L79) | Hoàn tất bán và thu tiền đúng một lần. |
+| [RV-06](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L89) | Hoàn tất trả đúng một lần. |
+| [RV-08](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L109) | Biến động điểm đúng một lần. |
+| [RV-22](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L249) · [RV-24](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L269) · [RV-25](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L279) | Điều kiện phương thức và lần thử thanh toán, FK nhân viên, phạm vi chi nhánh. |
+| [RV-28](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L309) · [RV-29](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/design/06-erd-review.md#L319) | Nguồn sự kiện audit, lọc thông tin nhạy cảm và bảo vệ lịch sử. |
 
 RV-01 đến RV-03 là các phát hiện trực tiếp về bằng chứng DEC-52. Các mã còn lại liên quan đến cách xử lý, kiểm soát quyền và lưu dấu vết. Trạng thái của các mục rà soát vẫn mở.
 

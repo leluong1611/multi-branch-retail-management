@@ -1,5 +1,7 @@
 # 4. QUY TRÌNH NGHIỆP VỤ
 
+> Tài liệu Core hiện hành · [ERD Retail Core](../design/Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](../design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf). Các tham chiếu tới commit 12348b8 lưu căn cứ của phiên bản trước.
+
 Trạng thái: Đã chốt (DEC-17, DEC-18).
 
 ## 4.1. Các quy trình
@@ -111,7 +113,7 @@ Actor đã chốt theo DEC-19. Quyền cụ thể theo 12-permission-matrix.md; 
 - Hàng không có hạn sử dụng: ưu tiên lô nhập trước (FIFO).
 - Đã nhận tiền nhưng giao dịch CSDL thất bại: thông báo, đối chiếu và hoàn lại tiền nếu không thể hoàn tất.
 
-Chi tiết xem 09-use-case-specifications.md. Các chính sách cũ vẫn giữ nguyên.
+Chi tiết xem [Use Case SRS v1.0](https://github.com/leluong1611/multi-branch-retail-management/blob/12348b8249ba57fa175d4cc8ff955920528b8dd7/docs/requirements/09-use-case-specifications.md). Các chính sách cũ vẫn giữ nguyên.
 
 ## 4.6. Bổ sung theo DEC-30 đến DEC-36
 

@@ -1,5 +1,11 @@
 # DT02 · Retail Core — Quản lý bán hàng và kho đa chi nhánh
 
+## Sơ đồ và Use Case
+
+[ERD Retail Core](docs/design/Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](docs/design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf)
+
+Ảnh WebP thể hiện các bảng và quan hệ trong DBeaver. Tệp PDF tập hợp các ca sử dụng.
+
 Đồ án cơ sở dữ liệu cho chuỗi cửa hàng tiện lợi. Mục tiêu là theo dõi chứng từ, tồn kho, doanh thu và điểm thành viên trên một cơ sở dữ liệu tập trung, có phân quyền theo vai trò và chi nhánh.
 
 ## Phạm vi và kiến trúc
