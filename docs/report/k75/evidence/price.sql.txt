@@ -1,0 +1,8 @@
+IF DB_NAME()<>'RetailCore_WebSmoke_Report_5cc934fbb' THROW 55000,'Lab only',1;
+declare @a datetime2=sysutcdatetime(),@b datetime2,@h varchar(32)=(select MaHangHoa from CHI_TIET_HOA_DON where MaHoaDon='CONC_HD_A');
+select @a,h.GiaBan,d.DonGiaBan from HANG_HOA for system_time as of @a h join CHI_TIET_HOA_DON d on h.MaHangHoa=d.MaHangHoa where d.MaHoaDon='CONC_HD_A';
+waitfor delay '00:00:01';
+update HANG_HOA set GiaBan=GiaBan+1000 where MaHangHoa=@h;
+set @b=sysutcdatetime();
+select @a,GiaBan from HANG_HOA for system_time as of @a where MaHangHoa=@h;
+select @b,h.GiaBan,d.DonGiaBan from HANG_HOA for system_time as of @b h join CHI_TIET_HOA_DON d on h.MaHangHoa=d.MaHangHoa where d.MaHoaDon='CONC_HD_A';

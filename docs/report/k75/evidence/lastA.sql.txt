@@ -1,0 +1,14 @@
+IF DB_NAME()<>'RetailCore_WebSmoke_Report_5cc934fbb' THROW 55000,'Lab only',1;
+SET NOCOUNT ON; SET XACT_ABORT ON;
+IF DB_NAME()<>'RetailCore_WebSmoke_Report_5cc934fbb' THROW 52000,'Test database only.',1;
+DECLARE @nv varchar(32),@t decimal(18,0);
+SELECT @nv=MaNhanVien FROM dbo.HOA_DON WHERE MaHoaDon='LAST_HD_A';
+SELECT @t=SUM(SoLuongBan*DonGiaBan) FROM dbo.CHI_TIET_HOA_DON WHERE MaHoaDon='LAST_HD_A';
+select 'START',sysdatetimeoffset(); BEGIN TRY
+BEGIN TRAN;
+EXEC dbo.sp_ThanhToanHoaDon 'LAST_HD_A',@nv,'TIEN_MAT',@t;
+RAISERROR('A: payment executed, holding transaction for 6 seconds. Start B now.',0,1) WITH NOWAIT;
+WAITFOR DELAY '00:00:06';
+COMMIT;
+SELECT 'A_COMMITTED' AS Result,SYSDATETIMEOFFSET() AS Finished;
+END TRY BEGIN CATCH IF XACT_STATE()<>0 ROLLBACK; THROW; END CATCH;

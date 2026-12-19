@@ -1,0 +1,56 @@
+RetailCore_K75_510e7da318
+
+001_foundation.sql
+
+002_seed_master_data.sql
+CHI_NHANH 5
+KHO_HANG 5
+VAI_TRO 5
+DANH_MUC 10
+HANG_HOA 100
+NHA_CUNG_CAP 15
+TAI_KHOAN 30
+KHACH_HANG 500
+TON_KHO 500
+003_inbound.sql
+
+004_outbound.sql
+
+005_transfer.sql
+
+006_sales.sql
+
+007_triggers.sql
+
+008_views_functions.sql
+
+009_indexes.sql
+
+010_security.sql
+
+013_web_authentication.sql
+
+014_web_transactions.sql
+
+015_web_master_data.sql
+
+016_web_reporting.sql
+
+017_web_core_completion.sql
+
+018_web_final_audit.sql
+
+019_web_self_password.sql
+
+020_web_ui_read_models.sql
+
+Initial stock 1
+B start 81 2026-12-19 15:23:08.7455926
+B rejected 51005 2026-12-19 15:23:12.7746161
+A holds 71 2026-12-19 15:23:07.7570530
+A commit 2026-12-19 15:23:12.7696259
+
+PX1 XAC_NHAN
+PX2 NHAP
+0
+PASS DT02 outbound
