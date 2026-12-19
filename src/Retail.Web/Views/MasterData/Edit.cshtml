@@ -1,0 +1,78 @@
+﻿@model MasterEdit
+@{
+    var definition = Model.Definition;
+    ViewData["Title"] = definition.Title;
+}
+<h1 class="h3">@(Model.Create ? "Thêm" : "Sửa") @definition.Title.ToLowerInvariant()</h1>
+<form method="post" asp-action="Edit" asp-route-section="@definition.Key" asp-route-id="@(Model.Create ? null : Model.Input.Id)" class="retail-panel" style="max-width: 42rem">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="mb-3"><label asp-for="Input.Id">Mã</label><input asp-for="Input.Id" class="form-control" readonly="@(!Model.Create)" required /></div>
+    <div class="mb-3"><label asp-for="Input.Name">Tên</label><input asp-for="Input.Name" class="form-control" required /></div>
+    @if (definition.Key is "products" or "categories")
+    {
+        <div class="mb-3">
+            <label class="form-label" asp-for="Input.First">@definition.First</label>
+            <input asp-for="Input.First" class="form-control" data-lookup="categories" list="record-categories" placeholder="Tìm mã hoặc tên danh mục"
+                   autocomplete="off" required="@(definition.Key == "products")" />
+            <datalist id="record-categories"></datalist>
+            @if (definition.Key == "categories") { <div class="form-text">Để trống nếu đây là danh mục cấp gốc.</div> }
+        </div>
+    }
+    else if (definition.First is not null)
+    {
+        <div class="mb-3"><label asp-for="Input.First">@definition.First</label><input asp-for="Input.First" class="form-control"
+            required="@(definition.Key == "accounts")" autocomplete="@(definition.Key == "accounts" ? "username" : null)" /></div>
+    }
+    @if (definition.Key == "accounts")
+    {
+        <div class="mb-3">
+            <label asp-for="Input.Second">Vai trò</label>
+            <select asp-for="Input.Second" class="form-select" required>
+                <option value="">Chọn vai trò</option>
+                <option value="VT01">Quản trị viên</option><option value="VT02">Quản lý toàn chuỗi</option>
+                <option value="VT03">Quản lý chi nhánh</option><option value="VT04">Nhân viên kho</option><option value="VT05">Nhân viên bán hàng</option>
+            </select>
+        </div>
+    }
+    else if (definition.Second is not null)
+    {
+        <div class="mb-3"><label asp-for="Input.Second">@definition.Second</label><input asp-for="Input.Second" class="form-control" /></div>
+    }
+    @if (definition.Key == "accounts")
+    {
+        <div class="mb-3">
+            <label asp-for="Input.Third">Chi nhánh</label>
+            <select asp-for="Input.Third" class="form-select" aria-describedby="branch-help">
+                <option value="">Không gán chi nhánh</option>
+                @foreach (var branch in Model.Branches)
+                {
+                    <option value="@branch.Id">@branch.Id · @branch.Name @(!branch.Active ? "(ngừng hoạt động)" : "")</option>
+                }
+            </select>
+            <div class="form-text" id="branch-help">Chọn chi nhánh cho quản lý chi nhánh, nhân viên kho và nhân viên bán hàng.</div>
+        </div>
+    }
+    else if (definition.Third is not null)
+    {
+        <div class="mb-3"><label asp-for="Input.Third">@definition.Third</label><input asp-for="Input.Third" class="form-control" readonly="@(definition.Key == "branches" && !Model.Create)" /></div>
+    }
+    @if (definition.Key == "products")
+    {
+        <div class="mb-3"><label asp-for="Input.Amount">@definition.Amount</label><input asp-for="Input.Amount" class="form-control" type="number" min="0" step="1" required /></div>
+    }
+    @if (definition.Key == "accounts")
+    {
+        <div class="mb-3">
+            <label asp-for="Input.Password">Mật khẩu @(Model.Create ? "" : "mới (có thể bỏ trống)")</label>
+            <input type="password" id="Input_Password" name="Input.Password" autocomplete="new-password" minlength="12" maxlength="72" required="@Model.Create" class="form-control" />
+            <div class="form-text">@Retail.Web.Services.AuthService.PasswordPolicyMessage</div>
+        </div>
+    }
+    @if (definition.Status)
+    {
+        <div class="form-check my-3"><input asp-for="Input.Active" class="form-check-input" /><label asp-for="Input.Active" class="form-check-label">@(definition.Key == "accounts" ? "Cho phép đăng nhập (mở khóa)" : "Hoạt động")</label></div>
+    }
+    <button class="btn btn-primary">Lưu</button>
+    <a class="btn btn-outline-secondary" asp-action="Index" asp-route-section="@definition.Key">Quay lại</a>
+</form>
+

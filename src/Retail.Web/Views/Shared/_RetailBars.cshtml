@@ -1,0 +1,22 @@
+@model IReadOnlyList<DashboardPoint>
+@using System.Globalization
+@{
+    var max = Math.Max(1m, Model.Count == 0 ? 0m : Model.Max(point => Math.Abs(point.Value)));
+}
+@if (Model.Count == 0)
+{
+    <p class="retail-hint mb-0">Chưa có dữ liệu trong phạm vi đang xem.</p>
+}
+else
+{
+    <ul class="retail-bars">
+    @foreach (var point in Model)
+    {
+        <li>
+            <span>@point.Label</span>
+            <progress max="@max.ToString(CultureInfo.InvariantCulture)" value="@Math.Abs(point.Value).ToString(CultureInfo.InvariantCulture)" aria-label="@point.Label"></progress>
+            <strong>@point.Value.ToString("N0", CultureInfo.GetCultureInfo("vi-VN"))</strong>
+        </li>
+    }
+    </ul>
+}

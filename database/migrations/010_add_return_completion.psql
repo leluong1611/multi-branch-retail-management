@@ -1,0 +1,3 @@
+\ir ../functions/002_return_validation.sql
+\ir ../triggers/002_return_protection.sql
+\ir ../procedures/007_return_completion.sql

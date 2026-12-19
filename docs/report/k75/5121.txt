@@ -1,0 +1,22 @@
+12348b8 · Kết quả lưu từ clone · compose-smoke5121.log và testcontainers5121.log
+CORE-01 authentication for all five roles PASS
+Five role menus, server authorization and missing CSRF PASS
+CORE-03 user creation, branch and role, administrator reset, self-change, BCrypt, CSRF, lock and unlock PASS
+CORE-04 branch and warehouse creation PASS
+CORE-05 category creation PASS
+CORE-07 supplier creation by branch manager PASS
+CORE-06 product creation PASS
+CORE-09 draft and confirmation PASS
+CORE-10 draft and confirmation PASS
+CORE-11/12/13 transfer lifecycle, shortage and API PASS
+CORE-14/15/16 quote, checkout, invoice and loyalty browser endpoints PASS
+CORE-17/18 loyalty and transit report PASS
+CORE-08 warehouse ledger branch scope PASS
+GET /Inventory/Movements PASS
+GET /Inventory/Balance PASS
+GET /Inventory/TopSellers PASS
+GET /Reports/Revenue PASS
+GET /Inventory/Documents PASS
+Swagger operations PASS
+CORE-02 logout and cookie removal PASS
+Passed!  - Failed:     0, Passed:    28, Skipped:     0, Total:    28, Duration: 2 s - Retail.SqlTests.dll (net10.0)

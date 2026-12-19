@@ -1,0 +1,6 @@
+IF DB_NAME()<>'RetailCore_WebSmoke_Report_5cc934fbb' THROW 55000,'Lab only',1;
+select sysdatetimeoffset(),stock,sold from Race;
+declare @v int=(select stock from Race);
+waitfor delay '00:00:03';
+if @v>0 update Race set stock=@v-1,sold=sold+1;
+select sysdatetimeoffset(),stock,sold from Race;

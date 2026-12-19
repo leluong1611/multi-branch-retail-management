@@ -1,0 +1,25 @@
+Query,Phase,Round,Rows,Reads,CPU_ms,Elapsed_ms,Operators,Plan
+01-invoices,before,1,1919,177,0,22,Clustered Index Scan,before-1-01-invoices
+02-lines,before,1,1000,648,0,7,Clustered Index Scan,before-1-02-lines
+03-movements,before,1,201,1124,16,10,"Sort, Clustered Index Scan",before-1-03-movements
+01-invoices,before,2,1919,177,0,2,Clustered Index Scan,before-2-01-invoices
+02-lines,before,2,1000,648,0,7,Clustered Index Scan,before-2-02-lines
+03-movements,before,2,201,1124,0,9,"Sort, Clustered Index Scan",before-2-03-movements
+01-invoices,before,3,1919,177,0,2,Clustered Index Scan,before-3-01-invoices
+02-lines,before,3,1000,648,16,7,Clustered Index Scan,before-3-02-lines
+03-movements,before,3,201,1124,0,9,"Sort, Clustered Index Scan",before-3-03-movements
+01-invoices,before,4,1919,177,0,2,Clustered Index Scan,before-4-01-invoices
+02-lines,before,4,1000,648,16,6,Clustered Index Scan,before-4-02-lines
+03-movements,before,4,201,1124,16,8,"Sort, Clustered Index Scan",before-4-03-movements
+01-invoices,after,1,1919,16,0,2,Index Seek,after-1-01-invoices
+02-lines,after,1,1000,10,0,1,Index Seek,after-1-02-lines
+03-movements,after,1,201,5,0,9,Index Seek,after-1-03-movements
+01-invoices,after,2,1919,16,0,2,Index Seek,after-2-01-invoices
+02-lines,after,2,1000,10,0,1,Index Seek,after-2-02-lines
+03-movements,after,2,201,5,0,1,Index Seek,after-2-03-movements
+01-invoices,after,3,1919,16,0,2,Index Seek,after-3-01-invoices
+02-lines,after,3,1000,10,0,1,Index Seek,after-3-02-lines
+03-movements,after,3,201,5,0,0,Index Seek,after-3-03-movements
+01-invoices,after,4,1919,16,0,2,Index Seek,after-4-01-invoices
+02-lines,after,4,1000,10,0,1,Index Seek,after-4-02-lines
+03-movements,after,4,201,5,0,0,Index Seek,after-4-03-movements

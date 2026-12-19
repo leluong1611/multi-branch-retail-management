@@ -1,0 +1,32 @@
+﻿@model ValueTuple<string?, DateTime?>
+@{
+    ViewData["Title"] = "Tra lịch sử giá";
+}
+<h1 class="h3 mb-3">Tra lịch sử giá</h1>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<form method="get" class="retail-panel row g-3 align-items-end mx-0">
+    <div class="col-sm-auto">
+        <label class="form-label" for="product">Mã hàng</label>
+        <input class="form-control" id="product" name="product" value="@Model.Item1" maxlength="32"
+               data-lookup="products" list="price-products" placeholder="Mã, tên hoặc mã vạch" autocomplete="off" required />
+        <datalist id="price-products"></datalist>
+    </div>
+    <div class="col-sm-auto">
+        <label class="form-label" for="localTime">Thời điểm (giờ Việt Nam)</label>
+        <input class="form-control" id="localTime" name="localTime" type="datetime-local" value='@Model.Item2?.ToString("yyyy-MM-ddTHH:mm")' required />
+    </div>
+    <div class="col-sm-auto">
+        <button class="btn btn-primary" type="submit">Tra cứu</button>
+    </div>
+</form>
+@if (Model.Item1 is not null && Model.Item2.HasValue && ViewData.ModelState.IsValid)
+{
+    <p class="retail-panel mt-3 mb-3" role="status">@(ViewData["Price"] is string price ? $"Giá bán tại thời điểm chọn: {price} ₫" : "Không tìm thấy giá tại thời điểm đã chọn.")</p>
+}
+@if (ViewData["PricePoints"] is IReadOnlyList<DashboardPoint> points && points.Count > 0)
+{
+    <figure class="retail-panel retail-chart">
+        <figcaption>Giá bán của các phiên bản gần nhất (₫)</figcaption>
+        <partial name="_RetailBars" model="points" />
+    </figure>
+}

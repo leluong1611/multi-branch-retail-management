@@ -1,0 +1,3 @@
+3 9 1 3 NHAP 0 0
+547 The INSERT statement conflicted with the CHECK constraint "CK_TT_PHUONGTHUC". The conflict occurred in database "RetailCore_WebSmoke_Report_5cc934fbb", table "dbo.THANH_TOAN". 0
+3 9 1 3 NHAP 0 0

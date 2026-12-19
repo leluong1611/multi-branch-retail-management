@@ -1,0 +1,93 @@
+﻿@model TransferDetail
+@{
+    var doc = Model.Document;
+    ViewData["Title"] = "Chi tiết chuyển kho";
+    string[] progression = ["NHAP","DANG_CHUYEN","CHO_XU_LY","HOAN_TAT"];
+    var step = Array.IndexOf(progression, doc.TrangThai);
+}
+<h1 class="h3">Chi tiết chuyển kho</h1>
+<section class="retail-panel mb-3">
+    <p class="retail-hint mb-1">Phiếu @doc.MaPhieuChuyen</p>
+    <p>Kho gửi <strong>@doc.MaKhoNguon</strong> → Kho nhận <strong>@doc.MaKhoDich</strong>
+        <span class="retail-badge @RetailUi.Tone(doc.TrangThai)">@RetailUi.Status(doc.TrangThai)</span></p>
+    <ol class="retail-stepper mb-0" aria-label="Tiến trình phiếu chuyển">
+        @for (var index = 0; index < progression.Length; index++)
+        {
+            <li class="@(index == step ? "current" : index < step ? "done" : "")" aria-current="@(index == step ? "step" : null)">
+                @(progression[index] == "CHO_XU_LY" ? "Kiểm đếm và đối chiếu" : RetailUi.Status(progression[index]))
+            </li>
+        }
+    </ol>
+</section>
+@if (TempData["TransactionError"] is string error)
+{
+    <p class="alert alert-danger" role="alert">@error</p>
+}
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Mã hàng</th><th>Yêu cầu</th><th>Đã gửi</th><th>Kiểm đếm lệch</th><th>Đã nhận</th><th>Hao hụt</th><th>Lý do</th></tr></thead>
+        <tbody>
+        @foreach (var line in Model.Lines)
+        {
+            <tr><td>@line.MaHangHoa</td><td>@line.SoLuongYeuCau</td><td>@line.SoLuongThucGui</td><td>@line.SoLuongKiemDem</td><td>@line.SoLuongThucNhan</td><td>@line.SoLuongThatThoat</td><td>@line.LyDoChenhLech</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+@if (doc.CanSend && doc.TrangThai == "NHAP")
+{
+    @foreach (var line in Model.Lines)
+    {
+        <form asp-action="EditLine" asp-route-id="@doc.MaPhieuChuyen" method="post" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <input type="hidden" name="Product" value="@line.MaHangHoa" />
+            <label for="draft-@line.MaChiTietChuyen">@line.MaHangHoa</label>
+            <input id="draft-@line.MaChiTietChuyen" class="form-control w-auto" name="Quantity" type="number" min="1" value="@line.SoLuongYeuCau" required />
+            <button class="btn btn-outline-primary">Lưu số lượng</button>
+        </form>
+    }
+    <form asp-action="AddLine" asp-route-id="@doc.MaPhieuChuyen" method="post" class="d-flex flex-wrap gap-2 mb-3">
+        <input type="hidden" id="transfer-source" value="@doc.MaKhoNguon" />
+        <input class="form-control w-auto" name="Product" aria-label="Mã hàng" placeholder="Mã, tên hoặc mã vạch"
+               data-lookup="products" list="extra-transfer-products" data-stock-warehouse="transfer-source" autocomplete="off" maxlength="32" required />
+        <datalist id="extra-transfer-products"></datalist>
+        <input class="form-control w-auto" name="Quantity" aria-label="Số lượng" type="number" min="1" value="1" required />
+        <button class="btn btn-outline-primary">Thêm hàng vào phiếu</button>
+    </form>
+    <form asp-action="Send" data-confirm="Xác nhận xuất chuyển khỏi kho gửi?" asp-route-id="@doc.MaPhieuChuyen" method="post"><button class="btn btn-primary">Xác nhận xuất chuyển</button></form>
+}
+@if (doc.CanReceive && doc.TrangThai == "DANG_CHUYEN")
+{
+    <form asp-action="Count" asp-route-id="@doc.MaPhieuChuyen" method="post">
+        @for (var i = 0; i < Model.Lines.Count; i++)
+        {
+            <div class="mb-2">
+                <label for="count-@i">Số lượng kiểm đếm · @Model.Lines[i].MaHangHoa</label>
+                <input type="hidden" name="counts[@i].Id" value="@Model.Lines[i].MaChiTietChuyen" />
+                <input id="count-@i" type="number" min="0" name="counts[@i].Quantity" class="form-control w-auto" required />
+            </div>
+        }
+        <button class="btn btn-primary">Lưu kiểm đếm</button>
+    </form>
+}
+@if (doc.TrangThai == "CHO_XU_LY")
+{
+    @if (doc.CanResolve)
+    {
+        @foreach (var line in Model.Lines.Where(row => row.TrangThaiXuLy == "CHO_XU_LY"))
+        {
+            <form asp-action="Resolve" asp-route-id="@doc.MaPhieuChuyen" method="post" class="border rounded p-3 my-2">
+                <h2 class="h6">Đối chiếu @line.MaHangHoa</h2>
+                <input type="hidden" name="line" value="@line.MaChiTietChuyen" />
+                <label for="actual-@line.MaChiTietChuyen">Số lượng nhận sau đối chiếu</label>
+                <input id="actual-@line.MaChiTietChuyen" name="actual" type="number" min="0" max="@line.SoLuongThucGui" class="form-control" required />
+                <label for="reason-@line.MaChiTietChuyen">Lý do</label>
+                <input id="reason-@line.MaChiTietChuyen" name="reason" maxlength="500" class="form-control mb-2" required />
+                <button class="btn btn-primary">Lưu đối chiếu</button>
+            </form>
+        }
+    }
+    @if (doc.CanReceive && Model.Lines.All(row => row.SoLuongThucNhan.HasValue))
+    {
+        <form asp-action="Receive" data-confirm="Xác nhận nhận hàng vào kho đích?" asp-route-id="@doc.MaPhieuChuyen" method="post"><button class="btn btn-primary">Xác nhận nhận hàng</button></form>
+    }
+}

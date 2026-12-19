@@ -1,0 +1,90 @@
+-- Các role dùng chung toàn cụm. Bắt buộc xác nhận cả database và định danh cụm.
+\if :{?retail_security_db}
+\else
+\set retail_security_db ''
+\endif
+\if :{?retail_security_cluster}
+\else
+\set retail_security_cluster ''
+\endif
+SELECT current_database() = :'retail_security_db'
+   AND nullif(:'retail_security_cluster','') IS NOT NULL
+   AND current_setting('server_version_num')::int BETWEEN 170000 AND 179999
+   AND coalesce((SELECT rolsuper FROM pg_roles WHERE rolname = current_user),false) AS security_preflight \gset
+\if :security_preflight
+SELECT system_identifier::text = :'retail_security_cluster' AS security_preflight
+FROM pg_control_system() \gset
+\endif
+\if :security_preflight
+\else
+DO $$ BEGIN RAISE EXCEPTION '013: xác nhận tên database, system_identifier, PostgreSQL 17 và tài khoản bootstrap superuser.'; END $$;
+\endif
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM retail_migration.schema_version WHERE version BETWEEN 1 AND 12) <> 12
+       OR (SELECT count(*) FROM pg_tables WHERE schemaname = 'public') <> 35
+       OR (SELECT count(*) FROM pg_views WHERE schemaname = 'public') <> 3 THEN
+        RAISE EXCEPTION '013: baseline 001–012 không khớp.';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname IN ('db_admin','db_app','db_readonly','retail_write_exec','retail_read_exec'))
+       OR EXISTS (SELECT 1 FROM pg_namespace WHERE nspname IN ('retail_api','retail_security')) THEN
+        RAISE EXCEPTION '013: tên role hoặc schema đã tồn tại, cần DBA đối chiếu trước khi triển khai.';
+    END IF;
+END $$;
+
+CREATE ROLE db_admin NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE db_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE db_readonly NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE retail_write_exec NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE retail_read_exec NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+
+SELECT format('REVOKE CONNECT, TEMPORARY ON DATABASE %I FROM PUBLIC', current_database()) \gexec
+SELECT format('GRANT CONNECT ON DATABASE %I TO db_app, db_readonly', current_database()) \gexec
+SELECT format('GRANT CONNECT, CREATE, TEMPORARY ON DATABASE %I TO db_admin', current_database()) \gexec
+REVOKE ALL ON SCHEMA public, retail_migration FROM PUBLIC;
+GRANT USAGE, CREATE ON SCHEMA public TO db_admin;
+GRANT USAGE ON SCHEMA public TO retail_write_exec, retail_read_exec;
+ALTER SCHEMA retail_migration OWNER TO db_admin;
+ALTER TABLE retail_migration.schema_version OWNER TO db_admin;
+
+CREATE SCHEMA retail_security AUTHORIZATION db_admin;
+CREATE SCHEMA retail_api AUTHORIZATION db_admin;
+REVOKE ALL ON SCHEMA retail_security, retail_api FROM PUBLIC;
+GRANT USAGE ON SCHEMA retail_api TO db_app, db_readonly;
+GRANT USAGE ON SCHEMA retail_security TO retail_write_exec, retail_read_exec;
+
+CREATE TABLE retail_security.login_binding (
+    login_name name PRIMARY KEY,
+    login_oid oid NOT NULL UNIQUE,
+    ma_nhan_vien varchar(32) NOT NULL REFERENCES public."TAI_KHOAN" ("MaNhanVien")
+);
+ALTER TABLE retail_security.login_binding OWNER TO db_admin;
+GRANT SELECT ON retail_security.login_binding TO retail_write_exec, retail_read_exec;
+
+CREATE TYPE retail_security.actor_context AS (ma_nhan_vien text, ma_vai_tro text, ma_chi_nhanh text);
+ALTER TYPE retail_security.actor_context OWNER TO db_admin;
+REVOKE ALL ON TYPE retail_security.actor_context FROM PUBLIC;
+GRANT USAGE ON TYPE retail_security.actor_context TO retail_write_exec, retail_read_exec;
+
+-- Chuyển ownership của đối tượng nghiệp vụ, giữ nguyên ownership các đối tượng extension.
+SELECT format('ALTER %s %I.%I OWNER TO db_admin',
+              CASE c.relkind WHEN 'r' THEN 'TABLE' ELSE 'VIEW' END, n.nspname, c.relname)
+FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'public' AND c.relkind IN ('r','v')
+  AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_class'::regclass
+                  AND d.objid = c.oid AND d.deptype = 'e')
+ORDER BY c.relkind,c.relname \gexec
+SELECT format('ALTER ROUTINE public.%I(%s) OWNER TO db_admin', p.proname, pg_get_function_identity_arguments(p.oid))
+FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public' AND p.prokind IN ('f','p')
+  AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_proc'::regclass
+                  AND d.objid = p.oid AND d.deptype = 'e') \gexec
+
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM PUBLIC;
+REVOKE EXECUTE ON ALL ROUTINES IN SCHEMA public FROM PUBLIC;
+ALTER DEFAULT PRIVILEGES FOR ROLE db_admin REVOKE EXECUTE ON ROUTINES FROM PUBLIC;
+-- Khi bootstrap tạo API ở phiên này, thu hồi PUBLIC trong cùng transaction.
+\ir ../security/013_dependencies.sql
+\ir ../security/013_api.sql

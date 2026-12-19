@@ -1,0 +1,5 @@
+﻿CN02 Retail Thanh Xuân 396500000
+CN05 Retail Nam Từ Liêm 396500000
+CN04 Retail Đống Đa 396500000
+CN01 Retail Cầu Giấy 396500000
+CN03 Retail Hà Đông 396500000

@@ -1,0 +1,65 @@
+x-web-image: &web-image
+  image: ${COMPOSE_PROJECT_NAME:-retailcore}-web:local
+  build: .
+
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-CU14-ubuntu-22.04
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${RETAIL_SQL_ADMIN_PASSWORD:?Run Start-RetailCore.ps1}
+    volumes:
+      - core-data:/var/opt/mssql
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -l 3 -Q 'SET NOCOUNT ON; SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 30
+
+  provision:
+    <<: *web-image
+    command: ["--provision-compose"]
+    depends_on:
+      sql:
+        condition: service_healthy
+    environment:
+      RETAIL_COMPOSE_PROVISION: "1"
+      RETAIL_SQL_ADMIN_PASSWORD: ${RETAIL_SQL_ADMIN_PASSWORD:?Run Start-RetailCore.ps1}
+      RETAIL_SQL_RUNTIME_PASSWORD: ${RETAIL_SQL_RUNTIME_PASSWORD:?Run Start-RetailCore.ps1}
+    env_file: "${RETAIL_ACCOUNTS_FILE:-./.retail-local/accounts.env}"
+    volumes:
+      - ../../database/sqlserver/migrations:/migrations/core:ro
+      - ./Data/Sql:/migrations/web:ro
+    networks: [database]
+
+  web:
+    <<: *web-image
+    depends_on:
+      provision:
+        condition: service_completed_successfully
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__RetailCore: "Server=tcp:sql,1433;Database=MultiBranchRetailCore_Test;User ID=retail_app;Password=${RETAIL_SQL_RUNTIME_PASSWORD:?Run Start-RetailCore.ps1};Encrypt=True;TrustServerCertificate=True"
+      BrowserCookieScope: "${COMPOSE_PROJECT_NAME:-retailcore}"
+      DataProtectionKeyDirectory: /app/browser-keys
+    volumes:
+      - browser-keys:/app/browser-keys
+    ports:
+      - "127.0.0.1:${RETAIL_WEB_PORT:-5114}:8080"
+    networks: [default, database]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3 && read -r reply <&3 && [[ $$reply == 'HTTP/1.1 200 '* || $$reply == 'HTTP/1.0 200 '* ]]"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  core-data:
+  browser-keys:

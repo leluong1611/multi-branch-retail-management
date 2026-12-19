@@ -1,0 +1,5 @@
+# Chương 01
+
+## Phạm vi và thước đo
+
+<p>Một chuỗi có thể còn hàng ở kho khác trong khi chi nhánh đang bán đã hết. Vì vậy câu hỏi trước khi chốt hóa đơn là số lượng của đúng cặp kho và hàng tại thời điểm ghi. Số tổng toàn chuỗi chỉ phục vụ báo cáo.</p><p>Ba tình huống quyết định cách đánh giá sản phẩm</p><ul><li>Hai quầy bán đơn vị cuối cùng. Chỉ một hóa đơn được hoàn tất và sổ kho chỉ được ghi một lần.</li><li>Giá hàng thay đổi sau bán. Người dùng cần đọc được giá lịch sử và số tiền khách đã trả.</li><li>Nhân viên chi nhánh truy cập báo cáo. Quyền gọi nghiệp vụ và phạm vi dữ liệu cần được kiểm tra riêng.</li></ul><p>SQL Server 2022 hỗ trợ giao dịch, bảng có phiên bản hệ thống và kế hoạch thực thi. EF Core 10 cung cấp kết nối và ánh xạ kết quả cho ASP.NET Core MVC. Razor và Bootstrap phục vụ các màn hình thao tác. Docker Compose tách cấu hình triển khai khỏi dữ liệu mã nguồn.</p><p>Dữ liệu là giả lập. Chưa có khảo sát thực địa. Các số đo chỉ áp dụng cho bộ dữ liệu và cấu hình đã ghi [1], [2].</p>

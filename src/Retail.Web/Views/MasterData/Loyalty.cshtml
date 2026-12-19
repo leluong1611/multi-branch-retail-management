@@ -1,0 +1,22 @@
+@model LoyaltyDetail
+@{
+    ViewData["Title"] = "Điểm thành viên";
+}
+<h1 class="h3">Điểm thành viên</h1>
+<p>@Model.Customer.Name · @Model.Customer.Id · @Model.Customer.FirstField</p>
+<p>Số dư hiện tại <strong>@Model.Customer.Amount?.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong></p>
+<table class="table">
+    <thead><tr><th>Thời gian</th><th>Điểm thay đổi</th><th>Hóa đơn trong phạm vi</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model.Points)
+    {
+        <tr><td>@row.ThoiGian.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</td><td>@row.SoDiemThayDoi</td><td>
+            @if (row.MaHoaDon is not null)
+            {
+                <a asp-controller="Sales" asp-action="Details" asp-route-id="@row.MaHoaDon">@row.MaHoaDon</a>
+            }
+        </td></tr>
+    }
+    </tbody>
+</table>
+<a asp-controller="Sales" asp-action="Index" asp-route-search="@Model.Customer.Id">Xem hóa đơn của thành viên</a>

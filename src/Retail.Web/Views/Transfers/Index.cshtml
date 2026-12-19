@@ -1,0 +1,25 @@
+﻿@model IReadOnlyList<TransferRow>
+@{
+    ViewData["Title"] = "Chuyển kho";
+}
+<h1 class="h3">Chuyển kho</h1>
+@if (User.IsInRole("VT04"))
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">Lập phiếu</a>
+}
+<form method="get" class="d-flex gap-2 mb-3">
+    <input name="search" aria-label="Mã phiếu" placeholder="Mã phiếu" value="@Context.Request.Query["search"]" class="form-control w-auto" />
+    <button class="btn btn-outline-primary">Tìm</button>
+</form>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Mã phiếu</th><th>Kho gửi</th><th>Kho nhận</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+        @foreach (var row in Model.Take(25))
+        {
+            <tr><td><a asp-action="Details" asp-route-id="@row.MaPhieuChuyen">@row.MaPhieuChuyen</a></td><td>@row.MaKhoNguon</td><td>@row.MaKhoDich</td><td><span class="retail-badge @RetailUi.Tone(row.TrangThai)">@RetailUi.Status(row.TrangThai)</span></td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<partial name="_DocumentPaging" model="Model.Count" />

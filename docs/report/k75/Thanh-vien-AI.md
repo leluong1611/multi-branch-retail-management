@@ -1,0 +1,21 @@
+# Hồ sơ xác nhận trước khi nộp
+
+|Trường|Sinh viên điền|
+|---|---|
+|Họ tên|……………………………|
+|Mã sinh viên|……………………………|
+|Lớp và nhóm|……………………………|
+|Giảng viên hướng dẫn|……………………………|
+|Người review, ngày và liên kết PR|……………………………|
+
+Một sinh viên phụ trách phân tích, thiết kế, lập trình CSDL, tích hợp và kiểm thử. Xác nhận phạm vi thực làm với lịch sử Git và phụ lục B. Không tự tính hệ số đóng góp. Thông tin cá nhân chỉ điền trong bản nộp phù hợp.
+
+## Dự thảo khai báo sử dụng AI
+
+Tôi sử dụng Codex để đối chiếu SRS và tài liệu Core, đọc metadata, rà soát bản ERD, hỗ trợ tái dựng tệp DBeaver từ catalog và gợi ý câu hỏi chuẩn hóa. Công cụ hỗ trợ phát hiện và sửa cách nhóm chi nhánh ở Q04, chuẩn bị thử nghiệm hai phiên, tổng hợp kết quả, biên soạn báo cáo, slide, video từ ảnh có sẵn, phụ đề và tài liệu ôn tập.
+
+Ảnh ERD được chuyển từ PNG sang WebP ở lần bàn giao trước. Chưa xác nhận nguồn thiết kế gốc chỉnh sửa được. Các tệp .erd tái dựng có AI hỗ trợ phải được phân biệt với bài tự thiết kế. Hướng dẫn K75 trang 20 dành ERD và chuẩn hóa cho nhóm tự thực hiện. Sinh viên tự nộp và giải thích phần này, xác nhận mức sử dụng AI và bổ sung các công cụ hoặc nguồn khác đã dùng trước đây.
+
+- Phần đã tự đối chiếu và điều chỉnh ……………………………
+- Nguồn tài liệu, mã ngoài và công cụ khác ……………………………
+- Ngày xác nhận và chữ ký ……………………………

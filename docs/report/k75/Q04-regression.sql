@@ -1,0 +1,12 @@
+SET NOCOUNT ON;
+CREATE TABLE #CHI_NHANH(MaChiNhanh int PRIMARY KEY,TenChiNhanh nvarchar(50));
+CREATE TABLE #HOA_DON(MaHoaDon int,MaChiNhanh int,TrangThai varchar(20));
+CREATE TABLE #THANH_TOAN(MaHoaDon int,SoTienThanhToan int);
+INSERT #CHI_NHANH VALUES(1,'Same'),(2,'Same');
+INSERT #HOA_DON VALUES(1,1,'HOAN_TAT'),(2,2,'HOAN_TAT'),(3,1,'NHAP'),(4,1,'HOAN_TAT');
+INSERT #THANH_TOAN VALUES(1,10),(2,30),(3,800),(4,5);
+SELECT c.TenChiNhanh,SUM(t.SoTienThanhToan) AS DoanhThu FROM #CHI_NHANH c JOIN #HOA_DON h ON h.MaChiNhanh=c.MaChiNhanh JOIN #THANH_TOAN t ON t.MaHoaDon=h.MaHoaDon WHERE h.TrangThai='HOAN_TAT' GROUP BY c.TenChiNhanh;
+SELECT c.MaChiNhanh,c.TenChiNhanh,SUM(t.SoTienThanhToan) AS DoanhThu INTO #Result FROM #CHI_NHANH c JOIN #HOA_DON h ON h.MaChiNhanh=c.MaChiNhanh JOIN #THANH_TOAN t ON t.MaHoaDon=h.MaHoaDon WHERE h.TrangThai='HOAN_TAT' GROUP BY c.MaChiNhanh,c.TenChiNhanh;
+SELECT * FROM #Result ORDER BY MaChiNhanh;
+IF (SELECT COUNT(*) FROM #Result)<>2 OR NOT EXISTS(SELECT 1 FROM #Result WHERE MaChiNhanh=1 AND DoanhThu=15) OR NOT EXISTS(SELECT 1 FROM #Result WHERE MaChiNhanh=2 AND DoanhThu=30) THROW 51000,'Q04 failed',1;
+PRINT 'PASS Q04';

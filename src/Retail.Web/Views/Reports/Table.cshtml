@@ -1,0 +1,93 @@
+﻿@model Retail.Web.Models.ReportPage
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Title;
+    var filterBranches = Model.FilterLabel == "Mã chi nhánh";
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+    var rows = Model.Rows.ToList();
+    var chartColumn = Model.Title switch {
+        "Doanh thu theo ngày" => 3, "Hàng bán chạy" => 2, "Tồn kho" => 4,
+        "Nhập xuất tồn" => 7, "Hàng đang chuyển" => 4, "Báo cáo điểm thành viên" => 3,
+        "Lịch sử kho" => 3, _ => -1
+    };
+    DashboardPoint[] points = chartColumn < 0 ? [] : rows.Select(row => new DashboardPoint(Model.Title switch
+        {
+            "Doanh thu theo ngày" => $"{row[0]} · {row[1]}",
+            "Tồn kho" or "Nhập xuất tồn" => $"{row[1]} · {row[2]}",
+            "Hàng đang chuyển" => $"{row[2]} · {row[0]} → {row[1]}",
+            "Lịch sử kho" => $"{row[0]} · {row[1]}",
+            _ => row[0]
+        },
+        decimal.TryParse(row[chartColumn], NumberStyles.Number, culture, out var amount) ? amount : 0m)).ToArray();
+}
+<h1 class="h3 mb-3">@Model.Title</h1>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<form method="get" class="d-flex flex-wrap gap-2 mb-3" role="search">
+    <label class="visually-hidden" for="search">@Model.FilterLabel</label>
+    <input class="form-control w-auto" id="search" name="search" value="@Model.Search" placeholder="@Model.FilterLabel" maxlength="100"
+           data-lookup="@(filterBranches ? "branches" : null)" list="@(filterBranches ? "report-branches" : null)" />
+    @if (filterBranches)
+    {
+        <datalist id="report-branches"></datalist>
+    }
+    @if (Model.From.HasValue)
+    {
+        <label class="align-self-center" for="from">Từ</label>
+        <input type="date" class="form-control w-auto" id="from" name="from" value="@Model.From.Value.ToString("yyyy-MM-dd")" />
+        <label class="align-self-center" for="to">Đến</label>
+        <input type="date" class="form-control w-auto" id="to" name="to" value="@Model.To?.ToString("yyyy-MM-dd")" />
+    }
+    <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+</form>
+@if (chartColumn >= 0 && rows.Count > 0)
+{
+    <div class="retail-metrics">
+        <section class="retail-metric"><h2>Số dòng trên trang</h2><strong>@rows.Count</strong></section>
+        @if (Model.Title is "Doanh thu theo ngày" or "Báo cáo điểm thành viên")
+        {
+            <section class="retail-metric"><h2>@Model.Columns[chartColumn] trên trang</h2><strong>@points.Sum(point => point.Value).ToString("N0", culture)</strong></section>
+        }
+    </div>
+    <figure class="retail-panel retail-chart">
+        <figcaption>@Model.Columns[chartColumn] · tối đa 8 dòng đầu trang</figcaption>
+        <partial name="_RetailBars" model="points.Take(8).ToArray()" />
+    </figure>
+}
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                @foreach (var column in Model.Columns)
+                {
+                    <th scope="col">@column</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in rows)
+            {
+                <tr>
+                    @foreach (var cell in row)
+                    {
+                        <td>@cell</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (rows.Count == 0)
+{
+    <p class="text-secondary">Không có dữ liệu phù hợp.</p>
+}
+<nav class="d-flex align-items-center gap-3" aria-label="Phân trang">
+    @if (Model.Page > 1)
+    {
+        <a class="btn btn-outline-secondary" asp-route-page="@(Model.Page - 1)" asp-route-search="@Model.Search" asp-route-from="@Model.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.To?.ToString("yyyy-MM-dd")">Trang trước</a>
+    }
+    <span>Trang @Model.Page</span>
+    @if (Model.HasNext)
+    {
+        <a class="btn btn-outline-secondary" asp-route-page="@(Model.Page + 1)" asp-route-search="@Model.Search" asp-route-from="@Model.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.To?.ToString("yyyy-MM-dd")">Trang sau</a>
+    }
+</nav>

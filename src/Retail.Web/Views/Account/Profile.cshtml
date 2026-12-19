@@ -1,0 +1,32 @@
+﻿@using System.Security.Claims
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Hồ sơ";
+    var roleCode = User.FindFirst(ClaimTypes.Role)?.Value;
+    var roleName = roleCode switch {
+        "VT01" => "Quản trị viên",
+        "VT02" => "Quản lý toàn chuỗi",
+        "VT03" => "Quản lý chi nhánh",
+        "VT04" => "Nhân viên kho",
+        "VT05" => "Nhân viên bán hàng",
+        _ => "Không xác định"
+    };
+}
+<h1 class="h3 mb-3">Hồ sơ</h1>
+        <section class="card p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Tài khoản</dt><dd class="col-sm-8">@(User.Identity?.Name)</dd>
+                <dt class="col-sm-4">Mã nhân viên</dt><dd class="col-sm-8">@(User.FindFirst(ClaimTypes.NameIdentifier)?.Value)</dd>
+                <dt class="col-sm-4">Vai trò</dt><dd class="col-sm-8">@roleName (@roleCode)</dd>
+                <dt class="col-sm-4">Mã chi nhánh</dt><dd class="col-sm-8">@(User.FindFirst("MaChiNhanh")?.Value ?? "Không gán chi nhánh")</dd>
+            </dl>
+        </section>
+<div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-primary" asp-action="ChangePassword">Đổi mật khẩu</a>
+    @if (User.IsInRole("VT01"))
+    {
+        <a class="btn btn-outline-primary" asp-controller="MasterData" asp-action="Edit" asp-route-section="accounts"
+           asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value">Đổi tên đăng nhập quản trị</a>
+    }
+</div>
+

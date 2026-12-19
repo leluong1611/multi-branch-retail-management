@@ -1,0 +1,2 @@
+Synthetic row deleted from the newly created fixture: PASS
+RetailCore_RecoveryFixture_6952CBF5D953 RetailCore_RecoveryRestored_6952CBF5D953 BACKUP, VERIFY, DELETE FIXTURE, RESTORE, CHECKDB: PASS

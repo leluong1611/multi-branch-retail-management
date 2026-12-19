@@ -1,0 +1,46 @@
+﻿@model SaleInput
+@{
+    ViewData["Title"] = "Quầy bán hàng";
+    ViewData["Pos"] = true;
+}
+<h1>Quầy bán hàng</h1>
+<div class="retail-pos">
+    <section class="retail-panel" aria-labelledby="product-browser-title">
+        <h2 class="h5" id="product-browser-title">Tìm hàng hóa</h2>
+        <label class="visually-hidden" for="pos-search">Tìm theo mã, tên hoặc mã vạch</label>
+        <input type="search" id="pos-search" class="form-control" placeholder="Mã hàng, tên hoặc mã vạch" maxlength="100" autocomplete="off" />
+        <p id="pos-search-status" class="retail-request-state retail-hint mt-1 mb-0" role="status"></p>
+        <div id="pos-products" class="retail-pos-list"></div>
+    </section>
+    <form method="post" asp-action="Create" class="retail-panel" id="sale-form">
+        <h2 class="h5 mb-3">Giỏ hàng</h2>
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Customer">Thành viên</label>
+            <input asp-for="Customer" class="form-control" placeholder="Mã, tên hoặc số điện thoại" data-lookup="customers" list="sale-customers" autocomplete="off" />
+            <datalist id="sale-customers"></datalist>
+            <small class="retail-hint" id="pos-customer">Để trống nếu là khách lẻ.</small>
+        </div>
+        <partial name="_TransactionLines" model="Model.Lines" />
+        <datalist id="sale-products"></datalist>
+        <div class="retail-pos-total">
+            <span>Tổng tiền xác nhận</span>
+            <strong id="quote-total">—</strong>
+            <input asp-for="Total" type="hidden" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Payment">Phương thức thanh toán</label>
+            <select asp-for="Payment" class="form-select"><option value="TIEN_MAT">Tiền mặt</option><option value="CHUYEN_KHOAN">Chuyển khoản giả lập</option></select>
+        </div>
+        <div class="retail-pos-actions">
+            <button type="button" id="quote-sale" class="btn btn-outline-primary" data-url="@Url.Action("Quote", "Sales")">Tính lại tổng tiền</button>
+            <button type="submit" class="btn btn-primary" id="confirm-sale" data-confirm="Xác nhận thanh toán hóa đơn này?" disabled>Xác nhận thanh toán</button>
+        </div>
+        <p id="quote-status" class="retail-request-state retail-hint mt-2 mb-0" role="status"></p>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/js/warehouse-document.js" asp-append-version="true"></script>
+    <script src="~/js/sale-quote.js" asp-append-version="true"></script>
+}

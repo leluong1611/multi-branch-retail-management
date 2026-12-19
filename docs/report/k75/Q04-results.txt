@@ -1,0 +1,8 @@
+TenChiNhanh DoanhThu
+----------- --------
+Same 45
+MaChiNhanh TenChiNhanh DoanhThu
+---------- ----------- --------
+1 Same 15
+2 Same 30
+PASS Q04
