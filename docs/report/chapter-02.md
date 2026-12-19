@@ -1,3 +1,5 @@
+> Bản khảo sát theo SRS v1.0. Phạm vi trình diễn và báo cáo tám chương nằm trong [hồ sơ DT02](k75/README.md).
+
 # Chương 2. Khảo sát và phân tích yêu cầu
 
 ## 2.1. Khảo sát mô hình nghiệp vụ

@@ -2,6 +2,8 @@
 
 ## Sơ đồ và Use Case
 
+[Báo cáo K75, minh chứng DT02 và các mục sinh viên tự hoàn thiện](docs/report/k75/README.md)
+
 [ERD Retail Core](docs/design/Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](docs/design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf)
 
 Ảnh WebP thể hiện các bảng và quan hệ trong DBeaver. Tệp PDF tập hợp các ca sử dụng.

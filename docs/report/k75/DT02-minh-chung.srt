@@ -1,0 +1,127 @@
+1
+00:00:00,000 --> 00:00:05,000
+Retail Core quản lý bán hàng và kho đa chi nhánh. Video tổng
+
+2
+00:00:05,000 --> 00:00:10,000
+hợp ảnh nghiệm thu và kết quả SQL từ các môi trường thử riêng.
+
+3
+00:00:10,000 --> 00:00:15,000
+Báo cáo cho thấy lượng nhập, xuất và tồn. Một mặt
+
+4
+00:00:15,000 --> 00:00:20,000
+hàng có thể hết tại kho này nhưng vẫn còn ở kho khác.
+
+5
+00:00:20,000 --> 00:00:25,000
+Đây là danh sách chứng từ. Tạo bản nháp giúp lưu thông
+
+6
+00:00:25,000 --> 00:00:30,000
+tin, còn bước xác nhận mới làm thay đổi tồn kho.
+
+7
+00:00:30,000 --> 00:00:35,000
+Phiếu chuyển xác định kho nguồn và kho đích. Hai kho phải
+
+8
+00:00:35,000 --> 00:00:40,000
+khác nhau để tránh ghi một giao dịch chuyển nội bộ vô nghĩa.
+
+9
+00:00:40,000 --> 00:00:45,000
+Sau khi xuất chuyển, hàng đang trên đường. Kho
+
+10
+00:00:45,000 --> 00:00:50,000
+nhận chưa được tính lượng này vào tồn có thể bán.
+
+11
+00:00:50,000 --> 00:00:55,000
+Đây là màn hình nhập kho. Nhân viên chọn nhà cung cấp,
+
+12
+00:00:55,000 --> 00:01:00,000
+đối chiếu số lượng và kiểm tra lại trước khi xác nhận.
+
+13
+00:01:00,000 --> 00:01:05,000
+Khi nhân viên lập giỏ, quầy khác vẫn có thể bán cùng mặt
+
+14
+00:01:05,000 --> 00:01:10,000
+hàng. Vì thế tồn cần được kiểm tra lúc ghi giao dịch.
+
+15
+00:01:10,000 --> 00:01:15,000
+Trong mô phỏng, hai phiên cùng đọc tồn một và cùng ghi
+
+16
+00:01:15,000 --> 00:01:20,000
+về không. Kho không âm nhưng tổng đã bán lại là hai.
+
+17
+00:01:20,000 --> 00:01:25,000
+Ở thử nghiệm xuất kho, phiên thứ hai chờ phiên đầu hoàn
+
+18
+00:01:25,000 --> 00:01:30,000
+tất rồi nhận lỗi thiếu hàng. Chỉ một phiếu được xác nhận.
+
+19
+00:01:30,000 --> 00:01:35,000
+Khi hai hóa đơn tranh món cuối, một hóa đơn hoàn tất
+
+20
+00:01:35,000 --> 00:01:40,000
+và một còn nháp. Sổ ghi duy nhất một lần xuất bán.
+
+21
+00:01:40,000 --> 00:01:45,000
+Có thể lần theo mã chứng từ để kiểm tra nguồn biến động.
+
+22
+00:01:45,000 --> 00:01:50,000
+Tổng biến động được dùng để đối chiếu với tồn hiện tại.
+
+23
+00:01:50,000 --> 00:01:55,000
+Màn hình này cho phép tra cứu giá theo thời gian. Ta cần phân
+
+24
+00:01:55,000 --> 00:02:00,000
+biệt giá danh mục từng thời điểm với đơn giá trên hóa đơn.
+
+25
+00:02:00,000 --> 00:02:05,000
+Tại hai mốc giờ quốc tế, giá tăng từ bốn nghìn năm trăm
+
+26
+00:02:05,000 --> 00:02:10,000
+lên năm nghìn năm trăm đồng. Dòng bán vẫn giữ giá cũ.
+
+27
+00:02:10,000 --> 00:02:15,000
+Truy vấn cũ gộp hai chi nhánh trùng tên thành bốn mươi
+
+28
+00:02:15,000 --> 00:02:20,000
+lăm. Thêm mã chi nhánh giúp tách đúng mười lăm và ba mươi.
+
+29
+00:02:20,000 --> 00:02:25,000
+Sau khi thêm chỉ mục, cả ba truy vấn đều đọc ít trang hơn.
+
+30
+00:02:25,000 --> 00:02:30,000
+Riêng thời gian truy vấn hóa đơn vẫn là hai mili giây.
+
+31
+00:02:30,000 --> 00:02:35,000
+Bản clone đã đạt hai mươi mục kiểm tra nhanh và hai mươi tám
+
+32
+00:02:35,000 --> 00:02:40,000
+ca Testcontainers. Kết quả bổ sung về xuất kho được lưu riêng.

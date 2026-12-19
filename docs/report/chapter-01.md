@@ -1,3 +1,5 @@
+> Bản khảo sát theo SRS v1.0. Phạm vi trình diễn và báo cáo tám chương nằm trong [hồ sơ DT02](k75/README.md).
+
 # Chương 1. Giới thiệu đề tài
 
 ## 1.1. Lý do chọn đề tài
