@@ -1,3 +1,5 @@
+> Mốc trước 021. Xem [nâng cấp](Migration-021.md) và [lược đồ hiện hành](Luoc-do-quan-he-021.md).
+
 # Đối chiếu phiên bản Core 020
 
 [SRS v1.0](../../requirements/SRS-v1.0.md) là nguồn yêu cầu. [Dự thảo 16](../../requirements/16-core-scope-proposal.md) và [17](../../requirements/17-core-business-rules-proposal.md) mô tả cách thu gọn. [PDF mới](../../design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf) là bản tham chiếu Core. [Bảng đối chiếu](08-srs-core-gap-analysis.md) lưu vết 30 UC, 18 CORE và DR. Các mã CBR dưới đây giữ trạng thái dự thảo.

@@ -11,8 +11,6 @@ public partial class LICH_SU_DIEM
 
     public string MaHoaDon { get; set; } = null!;
 
-    public string LoaiBienDong { get; set; } = null!;
-
     public int SoDiemThayDoi { get; set; }
 
     public DateTimeOffset ThoiGianBienDong { get; set; }

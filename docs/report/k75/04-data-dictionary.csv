@@ -85,7 +85,6 @@ KHO_HANG,TrangThai,bit,Không,((1)),,,,Trạng thái vòng đời theo bảng,1,
 LICH_SU_DIEM,MaLichSuDiem,bigint,Không,,PK PK_LICH_SU_DIEM,,,Mã lịch sử điểm,1,IDENTITY
 LICH_SU_DIEM,MaKhachHang,varchar(32),Không,,,FK_LSD_KHACHHANG → KHACH_HANG.MaKhachHang,,Mã khách hàng,KH01,NOT_APPLICABLE
 LICH_SU_DIEM,MaHoaDon,varchar(32),Không,,UQ UQ_LICH_SU_DIEM_MaHoaDon,FK_LSD_HOADON → HOA_DON.MaHoaDon,,Mã hóa đơn,HD01,NOT_APPLICABLE
-LICH_SU_DIEM,LoaiBienDong,varchar(20),Không,('TICH_DIEM'),,,CK_LSD_LOAI,Loại tích điểm,TICH_DIEM,NOT_APPLICABLE
 LICH_SU_DIEM,SoDiemThayDoi,int,Không,,,,CK_LSD_DIEM,Số điểm cộng vào tài khoản,2,NOT_APPLICABLE
 LICH_SU_DIEM,ThoiGianBienDong,datetimeoffset(7),Không,(sysdatetimeoffset()),,,,Thời điểm biến động,2026-12-01 09:00+07,NOT_APPLICABLE
 NHA_CUNG_CAP,MaNhaCungCap,varchar(32),Không,,PK PK_NHA_CUNG_CAP,,,Mã nhà cung cấp,NCC01,NOT_APPLICABLE

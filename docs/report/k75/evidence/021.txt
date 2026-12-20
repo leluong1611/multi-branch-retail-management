@@ -1,0 +1,32 @@
+RetailCore_WebSmoke_K75_4cb68acf49
+020 ready
+fixture 1
+CHECK 547 and byte guard 53122 PASS
+outer rollback, upgrade, replay and preservation PASS
+payment-loyalty PASS
+runtime-payment PASS
+duplicate-payment PASS
+loyalty-rollup PASS
+invoice-scope PASS
+Q19 0
+24 146 23 39
+
+2 HANG_HOA_HISTORY
+
+19
+
+MaLichSuDiem 1
+
+MaKhachHang 2
+
+MaHoaDon 3
+
+SoDiemThayDoi 5
+
+ThoiGianBienDong 6
+PASS 021
+PASS EF 021 materialization
+0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:36.92

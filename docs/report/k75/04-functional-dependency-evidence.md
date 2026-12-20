@@ -1,3 +1,5 @@
+> **Căn cứ lịch sử 020.** Khi áp dụng cho 021, bỏ LoaiBienDong khỏi LICH_SU_DIEM. Xem [chương 3](chapter-03.md) và [ERD 021](ERD-021.md).
+
 > Bản trích đối chiếu trước e21b47f. Với ERD, Use Case, Q04 và rubric, dùng kết luận tại [hồ sơ K75](README.md).
 
 # 04 · Căn cứ xác định khóa và phụ thuộc hàm

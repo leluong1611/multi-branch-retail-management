@@ -425,10 +425,6 @@ public partial class RetailDbContext : DbContext
 
             entity.HasIndex(e => e.MaHoaDon, "UQ_LICH_SU_DIEM_MaHoaDon").IsUnique();
 
-            entity.Property(e => e.LoaiBienDong)
-                .HasMaxLength(20)
-                .IsUnicode(false)
-                .HasDefaultValue("TICH_DIEM");
             entity.Property(e => e.MaHoaDon)
                 .HasMaxLength(32)
                 .IsUnicode(false);

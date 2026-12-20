@@ -1,0 +1,64 @@
+2026-12-21 · Retail Core 021 · Docker Desktop Linux
+Source ZIP SHA256 1ea83f63e9c76570ea636c1f7c12c0dad19e21a92d40577b7ed7397a747c9e53
+retailcore-k75-021 / 127.0.0.1:5122 / retailcore-k75-021_core-data / retailcore-k75-021_browser-keys
+GET /health/ready 200
+Tables Columns PK FK
+24 146 23 39
+Migration count / last
+19 021_loyalty_normalization.sql
+Seed accounts 30
+2 HANG_HOA_HISTORY
+Comparison with isolated 020 -> 021 fixture: 146 column signatures and 39 FK names/endpoints matched.
+
+HTTP smoke / 20
+CORE-01 authentication for all five roles PASS
+Five role menus, server authorization and missing CSRF PASS
+CORE-03 user creation, branch and role, administrator reset, self-change, BCrypt, CSRF, lock and unlock PASS
+CORE-04 branch and warehouse creation PASS
+CORE-05 category creation PASS
+CORE-07 supplier creation by branch manager PASS
+CORE-06 product creation PASS
+CORE-09 draft and confirmation PASS
+CORE-10 draft and confirmation PASS
+CORE-11/12/13 transfer lifecycle, shortage and API PASS
+CORE-14/15/16 quote, checkout, invoice and loyalty browser endpoints PASS
+CORE-17/18 loyalty and transit report PASS
+CORE-08 warehouse ledger branch scope PASS
+GET /Inventory/Movements PASS
+GET /Inventory/Balance PASS
+GET /Inventory/TopSellers PASS
+GET /Reports/Revenue PASS
+GET /Inventory/Documents PASS
+Swagger operations PASS
+CORE-02 logout and cookie removal PASS
+
+Testcontainers / DT021.trx
+Passed 28 / Total 28 / Failed 0 / Skipped 0
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "account-audit")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "active-login")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "branch-scope")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "branch-warehouse")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "category-cycle")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "customer-permission")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "dispatch-rollback")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "draft-transfer")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "duplicate-payment")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "edit-draft-receipt")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "edit-transfer-draft")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "invoice-scope")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "ledger-permission")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "locked-login")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "loyalty-rollup")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "password-stamp")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "payment-loyalty")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "receive-stock")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "revenue-rollup")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "runtime-payment")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "stock-balance")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "supplier-permission")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "temporal-price")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "transfer-foreign-scope")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "transfer-in-transit-report")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "transfer-line-limit")
+Retail.SqlTests.BusinessCases.Sql_server_checks_core_business_rules(name: "transfer-short-receipt")
+Retail.SqlTests.ConcurrentSales.Only_one_sale_can_take_the_last_unit

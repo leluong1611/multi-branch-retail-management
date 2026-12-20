@@ -1,3 +1,5 @@
+> Mốc trước 021. Xem [nâng cấp](Migration-021.md) và [lược đồ hiện hành](Luoc-do-quan-he-021.md).
+
 # Chờ duyệt phát hành
 
 Nền e21b47f, nhánh simplify/core-system. Chưa stage, commit, push, merge hoặc tạo tag. Chỉ đưa tệp được duyệt vào index. Không đưa ZIP, checksum bên ngoài, .retail-local, credentials, file build, backup hay thư mục cục bộ dư thừa.

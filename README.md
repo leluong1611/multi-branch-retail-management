@@ -2,6 +2,10 @@
 
 ## Sơ đồ và Use Case
 
+[Nghiệm thu Docker 021 và hồ sơ K75](docs/report/k75/README.md) · 19 bước, 24 bảng, 146 cột, 23 PK, 39 FK. HTTP 20/20 và Testcontainers 28/28 trên môi trường riêng. ERD gốc, chứng minh 3NF cá nhân và xác nhận giảng viên còn mở.
+
+**Bản làm việc 021** · [Sơ đồ kỹ thuật](docs/report/k75/ERD-021.md) · [Lưu ý nâng cấp sổ điểm](docs/report/k75/Migration-021.md). Compose có thể tự nâng cấp khi khởi động. Chỉ dùng môi trường riêng đã được duyệt. Ảnh DBeaver bên dưới lưu thiết kế 020.
+
 [Báo cáo K75, minh chứng DT02 và các mục sinh viên tự hoàn thiện](docs/report/k75/README.md)
 
 [ERD Retail Core](docs/design/Retail_Core_ERD_DBeaver.webp) · [Tổng hợp Use Case](docs/design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf)
@@ -20,7 +24,7 @@ Trình duyệt → ASP.NET Core MVC trên .NET 10 (Razor, Bootstrap, JavaScript)
 |---|---|
 | [database/sqlserver](database/sqlserver/) | Migration nền, bảo mật, truy vấn, chỉ mục, dữ liệu hiệu năng và kịch bản đồng thời hai phiên |
 | [src/Retail.Web](src/Retail.Web/) | Ứng dụng, Dockerfile, Compose và script khởi động |
-| [Data/Sql](src/Retail.Web/Data/Sql/) | Migration ứng dụng 014–020 |
+| [Data/Sql](src/Retail.Web/Data/Sql/) | Migration ứng dụng 014–021 |
 | [tests](src/Retail.Web/tests/) | Testcontainers, HTTP, trình duyệt, phục hồi và benchmark |
 | [scripts/demo](src/Retail.Web/scripts/demo/) | Quản lý bộ dữ liệu trình diễn riêng |
 | [docs/requirements](docs/requirements/) và [docs/design](docs/design/) | [SRS v1.0](docs/requirements/SRS-v1.0.md), đề xuất Core 16–20 và thiết kế các giai đoạn |
@@ -60,7 +64,7 @@ python -X utf8 scripts/demo/manage.py backup
 python -X utf8 scripts/demo/manage.py start
 ```
 
-init tạo project retailcore-demo, nền 020 và database RetailCore_WebSmoke_DemoDT02. seed ghi giao dịch giả lập sáu tháng theo ngày chạy, validate kiểm tra toàn vẹn, inventory ghi thống kê, backup lưu trạng thái chuẩn, start mở [demo](http://127.0.0.1:5116). Dùng .retail-local/demo/accounts.env. Dữ liệu, mốc thời gian và mã phát sinh trên máy mới có thể khác [bản mẫu ngày 14/12/2026](src/Retail.Web/docs/demo/01-demo-data-inventory.md). Có thể dừng riêng web và SQL bản cơ sở khi không sử dụng trên máy mới. Không xóa volume.
+init tạo project retailcore-demo, nền 021 trên bản cài mới và database RetailCore_WebSmoke_DemoDT02. seed ghi giao dịch giả lập sáu tháng theo ngày chạy, validate kiểm tra toàn vẹn, inventory ghi thống kê, backup lưu trạng thái chuẩn, start mở [demo](http://127.0.0.1:5116). Dùng .retail-local/demo/accounts.env. Dữ liệu, mốc thời gian và mã phát sinh trên máy mới có thể khác [bản mẫu ngày 14/12/2026](src/Retail.Web/docs/demo/01-demo-data-inventory.md). Có thể dừng riêng web và SQL bản cơ sở khi không sử dụng trên máy mới. Không xóa volume.
 
 ## Kiểm thử cô lập
 

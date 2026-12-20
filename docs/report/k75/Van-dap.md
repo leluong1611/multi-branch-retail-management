@@ -77,3 +77,9 @@ Gợi ý trả lời. Kết quả cho bộ Perf và lab độc lập. Phạm vi 
 ## Thực hành tại chỗ
 
 Đổi điều kiện Q04 để chỉ lấy một mã chi nhánh. Dự đoán ảnh hưởng nếu bỏ điều kiện đủ tồn. Đọc cột INCLUDE và giải thích một trường hợp vẫn chọn Scan. Tự tính bao đóng khóa, chỉ ra một phản ví dụ phụ thuộc hàm và giải thích giới hạn của UNIQUE có lọc.
+
+## Bổ sung 021
+
+Giải thích vì sao CHECK chấp nhận cách viết khác hoa thường và migration phải so byte. Trình bày sổ 5 cột, sự khác nhau giữa chiếu nghiệp vụ và PERIOD. Chỉ rõ bằng chứng clone cũ và năm ca chạy riêng trên 021.
+
+**Mốc nghiệm thu 021.** Dùng kết quả 20/20 HTTP trên cổng 5122 và 28/28 Testcontainers mới. Phân biệt với bằng chứng 020 tại 5121. Bảng kỹ thuật WebComposeMigration tạo chênh lệch 2 cột và 1 PK giữa catalog với ERD.

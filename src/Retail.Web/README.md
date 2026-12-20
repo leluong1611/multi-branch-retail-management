@@ -18,7 +18,7 @@ Compose lưu khóa phiên trong volume riêng `browser-keys` và đặt tên coo
 
 ## Tài khoản nghiệm thu
 
-Mở tệp cục bộ [accounts.env](.retail-local/accounts.env) và lấy giá trị theo khóa của tài khoản muốn thử. Thư mục `.retail-local` được giới hạn quyền trên Windows và nằm ngoài Git và Docker build context.
+Mở tệp cục bộ `.retail-local/accounts.env` (ngoài ZIP) và lấy giá trị theo khóa của tài khoản muốn thử. Thư mục `.retail-local` được giới hạn quyền trên Windows và nằm ngoài Git và Docker build context.
 
 | Tên đăng nhập | Vai trò | Khóa trong accounts.env |
 |---|---|---|
@@ -49,9 +49,9 @@ Mật khẩu SQL ở `.retail-local/sql.env`. Website dùng thông tin đó qua 
 dotnet run --launch-profile http
 ```
 
-Profile này dành cho cấu hình phát triển đã có User Secrets cho `retail_app` và `MultiBranchRetailCore_Test`. Bản mã mới yêu cầu migration đến `020`. Dùng tài khoản triển khai để áp dụng migration còn thiếu. Bản seed SQL dùng giá trị đánh dấu cần thiết lập thông tin đăng nhập. Compose tự tạo BCrypt hash cho tài khoản nghiệm thu.
+Profile này dành cho cấu hình phát triển đã có User Secrets cho `retail_app` và `MultiBranchRetailCore_Test`. Bản mã mới yêu cầu migration đến `021`. Dùng tài khoản triển khai để áp dụng migration còn thiếu. Bản seed SQL dùng giá trị đánh dấu cần thiết lập thông tin đăng nhập. Compose tự tạo BCrypt hash cho tài khoản nghiệm thu.
 
-Với database mới, thứ tự Core gồm `001_foundation`, `002_seed_master_data`, `003_inbound`, `004_outbound`, `005_transfer`, `006_sales`, `007_triggers`, `008_views_functions`, `009_indexes`, `010_security`, `013_web_authentication`, rồi `014`–`020` trong [Data/Sql](Data/Sql). Khi chạy SQL bằng `sqlcmd`, dùng `-b -I -f 65001` để báo lỗi, bật `QUOTED_IDENTIFIER` và đọc UTF-8.
+Với database mới, thứ tự Core gồm `001_foundation`, `002_seed_master_data`, `003_inbound`, `004_outbound`, `005_transfer`, `006_sales`, `007_triggers`, `008_views_functions`, `009_indexes`, `010_security`, `013_web_authentication`, rồi `014`–`021` trong [Data/Sql](Data/Sql). Khi chạy SQL bằng `sqlcmd`, dùng `-b -I -f 65001` để báo lỗi, bật `QUOTED_IDENTIFIER` và đọc UTF-8.
 
 ## Giao diện vận hành
 

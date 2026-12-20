@@ -1,10 +1,6 @@
-> Bản trích đối chiếu trước e21b47f. Với ERD, Use Case, Q04 và rubric, dùng kết luận tại [hồ sơ K75](README.md).
+# 01 · Lược đồ vật lý SQL Server 2022 · 021
 
-# 01 · Lược đồ vật lý SQL Server 2022
-
-Bản đọc 2026-12-15T12:17:31.9458696Z từ dbo của RetailCore_WebSmoke_DemoDT02, phiên bản 16.0.4135.4. Thời điểm do máy chủ SQL trả về, hậu tố Z là UTC. Đối tượng người dùng gồm 21 bảng nghiệp vụ (tính cả hai sổ), 2 kỹ thuật và 1 lịch sử. Phân nhóm theo chức năng. SQL chỉ đánh dấu temporal cho HANG_HOA và HANG_HOA_HISTORY.
-
-Nguồn là sys.tables, schemas, columns, types, computed_columns, default_constraints, indexes, index_columns, check_constraints, foreign_keys, foreign_key_columns, objects, database_permissions và WebComposeMigration. Không đọc giá trị mật khẩu. Đây là ảnh chụp catalog, không chứng minh từng byte DDL trùng Git. [Quan hệ và tên FK](02-entity-relationship-inventory.md) · [Khóa và phụ thuộc](04-functional-dependency-evidence.md).
+Bản cập nhật từ catalog 020, đối chiếu tên, kiểu, độ dài, precision, scale, NULL và FK với DB kiểm thử 021. Tên DEFAULT tự sinh và dấu vết phiên bản trước chỉ để tra cứu. Sau khi bỏ cột số 4, column_id của hai cột sau vẫn là 5 và 6.
 
 ## Lược đồ quan hệ trích từ catalog
 
@@ -25,7 +21,7 @@ Giữ thứ tự column_id. PK, UQ là ràng buộc toàn bảng. UX lọc chỉ
 | HOA_DON | Nghiệp vụ | 7 | MaHoaDon | 3 | 2 |
 | KHACH_HANG | Nghiệp vụ | 5 | MaKhachHang | 0 | 1 |
 | KHO_HANG | Nghiệp vụ | 4 | MaKho | 1 | 0 |
-| LICH_SU_DIEM | Nghiệp vụ · sổ điểm | 6 | MaLichSuDiem | 2 | 2 |
+| LICH_SU_DIEM | Nghiệp vụ · sổ điểm | 5 | MaLichSuDiem | 2 | 1 |
 | NHA_CUNG_CAP | Nghiệp vụ | 5 | MaNhaCungCap | 0 | 0 |
 | NHAT_KY_HE_THONG | Kỹ thuật audit | 9 | MaNhatKy | 1 | 2 |
 | PHIEU_CHUYEN_KHO | Nghiệp vụ | 10 | MaPhieuChuyen | 5 | 5 |
@@ -352,14 +348,13 @@ Giữ thứ tự column_id. PK, UQ là ràng buộc toàn bảng. UX lọc chỉ
 
 ## LICH_SU_DIEM
 
-`LICH_SU_DIEM(MaLichSuDiem, MaKhachHang, MaHoaDon, LoaiBienDong, SoDiemThayDoi, ThoiGianBienDong)`
+`LICH_SU_DIEM(MaLichSuDiem, MaKhachHang, MaHoaDon, SoDiemThayDoi, ThoiGianBienDong)`
 
 | # | Thuộc tính | Kiểu | Miền NULL | Vai trò | DEFAULT và tên | Collation |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `MaLichSuDiem` | bigint | NOT NULL | PK, IDENTITY | — | — |
 | 2 | `MaKhachHang` | varchar(32) | NOT NULL | FK | — | SQL_Latin1_General_CP1_CI_AS |
 | 3 | `MaHoaDon` | varchar(32) | NOT NULL | UQ, FK | — | SQL_Latin1_General_CP1_CI_AS |
-| 4 | `LoaiBienDong` | varchar(20) | NOT NULL | — | `('TICH_DIEM')` DF__LICH_SU_D__LoaiB__6C6E1476 | SQL_Latin1_General_CP1_CI_AS |
 | 5 | `SoDiemThayDoi` | int | NOT NULL | — | — | — |
 | 6 | `ThoiGianBienDong` | datetimeoffset(7) | NOT NULL | — | `(sysdatetimeoffset())` DF__LICH_SU_D__ThoiG__6D6238AF | — |
 
@@ -373,7 +368,6 @@ Giữ thứ tự column_id. PK, UQ là ràng buộc toàn bảng. UX lọc chỉ
 | CHECK | Biểu thức catalog |
 | --- | --- |
 | CK_LSD_DIEM | `([SoDiemThayDoi]>(0))` |
-| CK_LSD_LOAI | `([LoaiBienDong]='TICH_DIEM')` |
 
 ## NHA_CUNG_CAP
 
@@ -621,6 +615,7 @@ Giữ thứ tự column_id. PK, UQ là ràng buộc toàn bảng. UX lọc chỉ
 | 16 | src/Retail.Web/Data/Sql/018_web_final_audit.sql |
 | 17 | src/Retail.Web/Data/Sql/019_web_self_password.sql |
 | 18 | src/Retail.Web/Data/Sql/020_web_ui_read_models.sql |
+| 19 | src/Retail.Web/Data/Sql/021_loyalty_normalization.sql |
 
 ## Module theo catalog
 

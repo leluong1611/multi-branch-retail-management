@@ -12,7 +12,7 @@ print(db,flush=True)
 run(['-d','master','-Q','CREATE DATABASE ['+db+']'])
 cmd+=['-d',db]
 files=sorted(f for f in (root/'database/sqlserver/migrations').glob('*.sql') if f.name[:3] not in ('011',) and 'benchmark' not in f.name and 'business_queries' not in f.name)+sorted((root/'src/Retail.Web/Data/Sql').glob('*.sql'))
-assert len(files)==18
+assert len(files)==19
 for f in files:
  print(f.name,flush=True);run(['-i',str(f)])
 nv="SET NOCOUNT ON; DECLARE @nv varchar(32)=(SELECT MIN(MaNhanVien) FROM dbo.TAI_KHOAN WHERE MaChiNhanh='CN01' AND MaVaiTro='VT04' AND TrangThai=1);"
