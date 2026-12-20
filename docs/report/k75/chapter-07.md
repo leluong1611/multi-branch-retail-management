@@ -7,3 +7,7 @@
 ## Triển khai và phạm vi hồi quy
 
 <p>Bản clone 12348b8 đã chạy Compose riêng trên cổng 5121. Sau khi SQL sẵn sàng, quy trình khởi tạo áp dụng migration đến 020 và seed. Có 20 mục smoke thành công, gồm đăng nhập năm vai trò, Swagger và đăng xuất. Testcontainers đạt 28/28, không bỏ qua ca nào [6].</p><p>Kết quả trên thuộc lần chạy đã lưu. Thay đổi tài liệu e21b47f không thay đổi ứng dụng. Sau Q04, bản 021 đã qua build, kiểm tra nâng cấp và năm ca SQL liên quan trên database riêng. Bản 021 trên Compose 5122 đạt 20/20 mục HTTP và 28/28 ca Testcontainers. Catalog mới khớp bản nâng cấp về 146 cột và 39 FK.</p><ul><li>GET /Inventory/TopSellers PASS</li><li>GET /Reports/Revenue PASS</li><li>GET /Inventory/Documents PASS</li><li>Swagger operations PASS</li><li>CORE-02 logout and cookie removal PASS</li></ul><p>Để bảo vệ, lần theo một thao tác từ kiểm tra quyền ở controller, tham số EF, thủ tục và ràng buộc, đến bản ghi sổ. Đối chiếu trạng thái ngay cả khi giao diện thông báo lỗi.</p>
+
+## Kiến trúc và yêu cầu riêng DT02
+
+Controller MVC kiểm phiên và quyền, gọi EF Core với tham số để đọc hoặc thực thi thủ tục. Dữ liệu được ánh xạ về Razor hoặc JSON. Xem [phụ lục](Phu-luc-Use-Case-021.pdf) trang 24–41. Tranh đơn vị cuối và giá AS OF được phân tích ở trang 30–31 báo cáo.

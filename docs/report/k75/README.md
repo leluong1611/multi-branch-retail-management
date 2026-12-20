@@ -1,5 +1,7 @@
 # DT02 · Hồ sơ K75
 
+[Ma trận tám chương](K75-8-chuong.md) · [Phụ lục UC 41 trang](Phu-luc-Use-Case-021.pdf)
+
 [Báo cáo 50 trang](Retail-Core-DT02.pdf) · [Slide 15 phút](Retail-Core-DT02.pptx) · [Video 02:40](DT02-minh-chung.mp4) · [Vấn đáp](Van-dap.md)
 
 Nguồn kiểm tra là Đồ án Cơ sở dữ liệu K75.pptx, SHA-256 baa5f1c7fc7d37a6059bc269604919c4ea2b59faa0c98ff6d014702b38011ff5. Dùng số trang in trên slide. Phiên bản này thay kết luận thiếu rubric và ERD cũ trong hồ sơ học thuật ngày 15/12. Các báo cáo lịch sử giữ nguyên. Các đường dẫn trong bảng tính từ thư mục này.
