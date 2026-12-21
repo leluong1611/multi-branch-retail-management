@@ -54,3 +54,9 @@ Báo cáo độc lập 021 gồm 50 trang. Hai trang đầu dành cho bìa và m
 - Word mở DOCX chỉ đọc, không sửa chữa. 32 bảng, 4 hình. Đóng tài liệu thành công. Lỗi RPC khi thoát ứng dụng không thay đổi SHA-256 của DOCX. Xuất lại và so sánh hình ảnh, nội dung khớp 50/50 trang.
 - Khớp 18 đặc tả với tài liệu UC, 146 tên cột, kiểu và tính cho phép NULL với CSV. Đối chiếu Q03–04, ba cặp số đọc logic, lỗi 51205 và minh chứng HTTP 20/20, Testcontainers 28/28 đã lưu. Không chạy lại test.
 - [Ma trận](docs/report/k75/K75-8-chuong.md) và ghi chú 12 slide dùng số trang mới. Gói Retail-Core-DT02-K75-021-Report.zip có manifest và checksum riêng. PARTIAL cho ERD tự thiết kế, 3NF cá nhân, thông tin sinh viên và xác nhận giảng viên.
+
+## Bàn giao 021 · UML và hồ sơ học thuật
+
+- Báo cáo 50 trang. Hình 2.2–2.19 ở trang 6–14 gồm 11 hình nguồn và 7 hình tách từ ba sơ đồ nhóm. Phụ lục B cập nhật phân công và khai báo AI. Bản Word có 41 bảng tính cả 9 khung ảnh, 22 hình tính cả tổng quan, ERD và hai màn hình.
+- [7 tệp DBeaver](docs/report/k75/Kiem-tra-ERD-021.md) đã đối chiếu XML ngoại tuyến. Chưa mở bằng DBeaver trên kết nối đích. [Rà soát 24 bảng](docs/report/k75/Ra-soat-FD-021.md) và phiếu tự chứng minh dùng metadata đã lưu, không truy cập DB hoặc chạy lại test.
+- Gói Retail-Core-DT02-K75-021-Academic.zip có manifest và checksum ngoài. Các số trang, số bảng và gói cũ ở trên là lịch sử. Chờ tự thiết kế ERD, chứng minh cá nhân, xác nhận thông tin, khai báo AI, review và phê duyệt của giảng viên. Không merge, không tag.

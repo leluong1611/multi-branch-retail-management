@@ -99,3 +99,7 @@ Từ src/Retail.Web, dùng python -X utf8 scripts/demo/manage.py backup để t�
 ## Giới hạn bàn giao
 
 Đây là môi trường trình diễn cục bộ dùng HTTP, Development và Swagger. Không công khai dịch vụ lên Internet. Dashboard phụ thuộc ngày máy chủ. Các hồ sơ ảnh, execution plan, log và ZIP cục bộ lưu riêng. Các liên kết đến log lịch sử trong biên bản cũ chỉ hoạt động khi có bộ minh chứng tương ứng. Repository không chứa bản sao database hay mật khẩu. Kết quả trên workspace sạch không xác nhận một clone GitHub cho đến khi phiên bản được đẩy lên và kiểm tra lại.
+
+### Tài liệu tự kiểm tra DT02
+
+Báo cáo chính có 18 hình UML riêng, mỗi trang hai hình từ trang 6 đến 14. [DBeaver và 39 FK](docs/report/k75/Kiem-tra-ERD-021.md) · [Khóa và FD](docs/report/k75/Ra-soat-FD-021.md) · [Phiếu tự chứng minh](docs/report/k75/Tu-chung-minh-3NF.md) · [Khai báo dự thảo](docs/report/k75/Thanh-vien-AI.md).

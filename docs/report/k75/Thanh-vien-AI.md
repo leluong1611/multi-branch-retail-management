@@ -21,3 +21,15 @@ Tôi sử dụng Codex để đối chiếu SRS và tài liệu Core, đọc met
 - Ngày xác nhận và chữ ký ……………………………
 
 Bổ sung 021. AI hỗ trợ rà FD, đề xuất và viết migration bỏ nhãn tích điểm, sửa ánh xạ EF, kiểm tra trên database riêng, xuất sơ đồ từ metadata và cập nhật bộ tài liệu. Sinh viên tự xác nhận và giải thích từng thay đổi.
+
+## Phụ lục B · trách nhiệm dự kiến của một sinh viên
+
+| Nhóm | Sản phẩm đối chiếu | Trạng thái xác nhận cá nhân |
+|---|---|---|
+| Phân tích | Chương 1–2, SRS và 18 UC | Chờ đối chiếu |
+| Thiết kế | Chương 3, ERD tự vẽ và lập luận 3NF | PARTIAL |
+| SQL | Chương 4–6, giải thích truy vấn và giao dịch | Chờ đối chiếu |
+| Ứng dụng | Chương 7, kiểm tra luồng HTTP → EF → SQL | Chờ đối chiếu |
+| Kiểm thử | Minh chứng, trình diễn và giải thích sai lệch | Chờ đối chiếu |
+
+Bổ sung khai báo dự thảo cho 021. Codex hỗ trợ xử lý migration 021, EF và SQL thử cô lập ở đợt trước, đối chiếu 24 bảng, tạo phiếu tự học, kiểm tra XML và biên tập tài liệu. Trong 18 hình UML có 11 ảnh dùng trực tiếp, 7 ảnh dựng riêng cho CORE-01, 02, 11–15 từ ba sơ đồ nhóm. Sinh viên tự xác nhận mức sử dụng, nguồn khác và phần đã kiểm tra. [PR #9](https://github.com/leluong1611/multi-branch-retail-management/pull/9) là nơi theo dõi, chưa phải bằng chứng review độc lập.

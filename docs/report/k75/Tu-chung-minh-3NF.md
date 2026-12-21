@@ -180,3 +180,46 @@ Nếu phát hiện vi phạm, mô tả bất thường và phương án tự đ�
 | Đã xét đủ tập con của mọi bộ ghép, cả UQ và khóa theo BR chưa? Vì sao chỉ mục lọc không đủ? | … | … |
 
 Sinh viên tự điền kết luận, ngoại lệ còn mở và nguồn sử dụng …
+
+## Bộ dữ liệu tự kiểm tra 021
+
+Các dòng sau là ví dụ giấy, chỉ chiếu các cột cần so sánh. Không phải kết quả chạy SQL. Đọc [rà soát 24 bảng](Ra-soat-FD-021.md) và đối chiếu tập R đầy đủ ở từng phiếu trên.
+
+**HANG_HOA** tại cùng thời điểm, theo thứ tự mã hàng, mã danh mục, giá bán, mã vạch.
+
+| Mã | Danh mục | Giá | Mã vạch |
+|---|---|---:|---|
+| H1 | D1 | 4500 | NULL |
+| H2 | D1 | 5500 | 002 |
+| H3 | D2 | 4500 | 003 |
+
+Thử D1 với hai giá. Mã vạch có UQ và NOT NULL không? Nếu H1 đổi sang 5500 ngày sau, có thể đặt cả hai phiên bản trong cùng quan hệ hiện hành không? Ghi riêng FD nghi vấn với ∅ và PERIOD.
+
+**TON_KHO** theo thứ tự mã kho, mã hàng, số tồn.
+
+| Kho | Hàng | Tồn |
+|---|---|---:|
+| K1 | H1 | 4 |
+| K1 | H2 | 9 |
+| K2 | H1 | 7 |
+
+So sánh dòng 1 với dòng 2 và dòng 1 với dòng 3. Tính ba bao đóng tương ứng từng thành phần và cặp. Nếu thêm tên kho thì FD nào cần xem xét lại?
+
+**CHI_TIET_HOA_DON** theo thứ tự mã dòng, hóa đơn, hàng, số lượng, đơn giá chốt.
+
+| Dòng | Hóa đơn | Hàng | Lượng | Giá |
+|---:|---|---|---:|---:|
+| 101 | HD1 | H1 | 2 | 4500 |
+| 102 | HD1 | H2 | 1 | 5500 |
+| 103 | HD2 | H1 | 3 | 5500 |
+
+Giả sử hai lần bán cách nhau một lần thay đổi giá H1. So sánh theo hàng và theo hóa đơn. Thêm dòng 104 cho HD1 và H1 có hợp lệ không? Kiểm tra khóa thay thế, khóa ghép và từng phần của nó.
+
+### Phiếu tính cho mỗi quan hệ
+
+- X₀ = X. Xᵢ₊₁ = Xᵢ ∪ ⋃{Y | Z → Y thuộc F và Z ⊆ Xᵢ}. Dừng khi Xᵢ₊₁ = Xᵢ. Ghi từng FD đã dùng.
+- K là khóa ứng viên nếu K⁺ = R và với mọi a thuộc K, (K − {a})⁺ ≠ R. Thuộc tính nguyên tố thuộc ít nhất một khóa ứng viên.
+- 1NF — Giải thích miền, tính nguyên tử và nhóm lặp. Kết luận và căn cứ riêng …
+- 2NF — Với từng K, từng X ⊊ K và A không nguyên tố, kiểm tra A ∉ X⁺. Ghi phản ví dụ hoặc căn cứ BR …
+- 3NF — Với từng X → A, A ∉ X, kiểm tra X⁺ = R hoặc A nguyên tố. Xét cả FD bắc cầu. Ghi bất thường thêm, sửa, xóa nếu có …
+- Tự điền tập F, nguồn chứng minh, phần chưa chắc chắn, kết luận mỗi bảng và ngày thực hiện. Mẫu có thể bác bỏ FD khi hợp lệ nhưng không đủ chứng minh FD đúng với mọi trạng thái.

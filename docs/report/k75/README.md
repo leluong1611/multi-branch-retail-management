@@ -67,3 +67,9 @@ Các bản .sql.txt trong evidence là trích dẫn lab lịch sử, có thể g
 ## Trước khi nộp
 
 Sinh viên điền thông tin cá nhân, kiểm tra sơ đồ và tự chứng minh 3NF, rà lại đề xuất SRS, xác nhận khai báo AI và nguồn thư viện. Dùng slide để tập giải thích truy vấn và thay đổi tại chỗ. Đối chiếu quy định nhóm một người, mời reviewer và tự quyết định thời điểm tạo tag sau duyệt. Không dùng tài liệu này làm bằng chứng đã bảo vệ.
+
+## Hình UML và tệp đối chiếu 021
+
+Hình 2.1 là sơ đồ tổng quát. Hình 2.2–2.19 gồm đủ 18 ảnh riêng ở trang 6–14. Mỗi trang có hai CORE liên tiếp từ CORE-01 đến CORE-18. Phụ lục B ghi phân công và dự thảo khai báo AI.
+
+[DBeaver 021 và lực lượng 39 FK](Kiem-tra-ERD-021.md) · [Rà soát FD của 24 bảng](Ra-soat-FD-021.md) · [Phiếu 3NF](Tu-chung-minh-3NF.md) · [Hồ sơ học thuật](Thanh-vien-AI.md)

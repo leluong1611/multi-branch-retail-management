@@ -6,7 +6,7 @@ Nguồn là slide hướng dẫn K75, trang in 10–13, 16–17 và 20. Các s�
 |---|---|---|---|---|
 | 1 | Bài toán, phạm vi, công nghệ | Bán đơn vị cuối, giá quá khứ, phạm vi chi nhánh và lý do chọn SQL Server | 3 | PASS |
 | 2 | Tối thiểu 3 tác nhân, 15 UC | Bảng 2.1 ghi 5 vai trò. Hình 2.1 thể hiện hệ thống. Sơ đồ từng nhóm ở [tài liệu bổ trợ](Phu-luc-Use-Case-021.pdf) trang 4–17 | 4–5 | PASS |
-| 2 | Đặc tả | 18 CORE, mỗi ca có điều kiện, luồng, ngoại lệ, kết quả, điểm đối chiếu và mã UC nguồn | 6–14 | PASS |
+| 2 | Đặc tả | Hình 2.2–2.19 gồm 18 ảnh riêng cho 18 CORE, mỗi ca có điều kiện, luồng, ngoại lệ, kết quả, điểm đối chiếu và mã UC nguồn | 6–14 | PASS |
 | 2 | Tối thiểu 10 quy tắc | Bảng 2.2–2.4 ghi 24 CBR, giữ DRAFT theo [đề xuất](../../requirements/17-core-business-rules-proposal.md) | 15–17 | PASS |
 | 3 | ERD, lực lượng, lược đồ vật lý và phương án loại | Hình 3.1, quan hệ kho–hàng, phiên bản, lý do giữ số dư. 23 bảng ERD và 1 bảng kỹ thuật | 18–19, 24–25, 40–49 | PASS |
 | 3 | ERD tự thiết kế | Có ERD kỹ thuật từ metadata với AI hỗ trợ, chưa xác nhận bản gốc cá nhân | 18, 50 | PARTIAL |
@@ -21,3 +21,5 @@ Nguồn là slide hướng dẫn K75, trang in 10–13, 16–17 và 20. Các s�
 | Chung | Thông tin và xác nhận | Chờ sinh viên điền thông tin, kiểm tra khai báo AI và xin xác nhận giảng viên | 1, 50 | PARTIAL |
 
 Các số liệu kiểm thử lấy từ hồ sơ đã lưu. Smoke gộp một số luồng và chưa xác nhận mọi ngoại lệ. Chưa xác nhận yêu cầu nếu giảng viên đòi sáu nghiệp vụ thuần LINQ và SaveChanges.
+
+[DBeaver 021 và lực lượng 39 FK](Kiem-tra-ERD-021.md) · [Rà soát FD của 24 bảng](Ra-soat-FD-021.md) · [Phiếu 3NF](Tu-chung-minh-3NF.md) · [Hồ sơ học thuật](Thanh-vien-AI.md)
