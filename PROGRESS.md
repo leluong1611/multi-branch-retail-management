@@ -59,4 +59,4 @@ Báo cáo độc lập 021 gồm 50 trang. Hai trang đầu dành cho bìa và m
 
 - Báo cáo 50 trang. Hình 2.2–2.19 ở trang 6–14 gồm 11 hình nguồn và 7 hình tách từ ba sơ đồ nhóm. Phụ lục B cập nhật phân công và khai báo AI. Bản Word có 41 bảng tính cả 9 khung ảnh, 22 hình tính cả tổng quan, ERD và hai màn hình.
 - [7 tệp DBeaver](docs/report/k75/Kiem-tra-ERD-021.md) đã đối chiếu XML ngoại tuyến. Chưa mở bằng DBeaver trên kết nối đích. [Rà soát 24 bảng](docs/report/k75/Ra-soat-FD-021.md) và phiếu tự chứng minh dùng metadata đã lưu, không truy cập DB hoặc chạy lại test.
-- Gói Retail-Core-DT02-K75-021-Academic.zip có manifest và checksum ngoài. Các số trang, số bảng và gói cũ ở trên là lịch sử. Chờ tự thiết kế ERD, chứng minh cá nhân, xác nhận thông tin, khai báo AI, review và phê duyệt của giảng viên. Không merge, không tag.
+- Gói Retail-Core-DT02-K75-021-Academic.zip có manifest và checksum ngoài. Các số trang, số bảng và gói cũ ở trên là lịch sử. Thông tin cá nhân để trống theo yêu cầu sinh viên. Chờ tự thiết kế ERD, chứng minh cá nhân, xác nhận khai báo AI, review và phê duyệt của giảng viên. Không merge, không tag.
