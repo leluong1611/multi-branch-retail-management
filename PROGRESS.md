@@ -60,3 +60,9 @@ Báo cáo độc lập 021 gồm 50 trang. Hai trang đầu dành cho bìa và m
 - Báo cáo 50 trang. Hình 2.2–2.19 ở trang 6–14 gồm 11 hình nguồn và 7 hình tách từ ba sơ đồ nhóm. Phụ lục B cập nhật phân công và khai báo AI. Bản Word có 41 bảng tính cả 9 khung ảnh, 22 hình tính cả tổng quan, ERD và hai màn hình.
 - [7 tệp DBeaver](docs/report/k75/Kiem-tra-ERD-021.md) đã đối chiếu XML ngoại tuyến. Chưa mở bằng DBeaver trên kết nối đích. [Rà soát 24 bảng](docs/report/k75/Ra-soat-FD-021.md) và phiếu tự chứng minh dùng metadata đã lưu, không truy cập DB hoặc chạy lại test.
 - Gói Retail-Core-DT02-K75-021-Academic.zip có manifest và checksum ngoài. Các số trang, số bảng và gói cũ ở trên là lịch sử. Thông tin cá nhân để trống theo yêu cầu sinh viên. Chờ tự thiết kế ERD, chứng minh cá nhân, xác nhận khai báo AI, review và phê duyệt của giảng viên. Không merge, không tag.
+
+## Đồng bộ hiệu đính M2 · 021
+
+- Đã sửa hai dòng diễn giải FD bị đảo giữa `NHAT_KY_HE_THONG` và `NHA_CUNG_CAP` tại [Ra-soat-FD-021.md](docs/report/k75/Ra-soat-FD-021.md) và chuẩn hóa năm nhãn `UX lọc UX_BDK_*` của `BIEN_DONG_KHO` tại [04-data-dictionary.csv](docs/report/k75/04-data-dictionary.csv).
+- Đã xác minh metadata chỉ đọc trên DB thử `RetailCore_WebSmoke_K75_4cb68acf49` (24 bảng, 146 cột, 23 PK, 39 FK, 10 UQ, 4 UX lọc, 37 CHECK, 22 DEFAULT, `LICH_SU_DIEM` 5 cột, `HANG_HOA` temporal_type 2) và kiểm tra bao đóng ba bảng mẫu. Bản sao 7 tệp `.erd` ánh xạ sẵn sang DB thử lưu ngoài Git tại `.retail-local/k75/m2_verify/`.
+- Đã đồng bộ lại gói `Retail-Core-DT02-K75-021-Academic.zip` (463 tệp) và SHA-256, giữ nguyên các gói lịch sử trước đó; báo cáo giữ nguyên 50 trang, 8 chương và 18 ảnh UML riêng. Giữ trạng thái PARTIAL cho ERD tự thiết kế, chứng minh 3NF cá nhân, thông tin sinh viên và xác nhận giảng viên. Không chạy lại test đã PASS, không đụng DB demo, chưa commit/push/tag.

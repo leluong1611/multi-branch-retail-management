@@ -18,8 +18,8 @@
 |KHACH_HANG|PK MaKhachHang · UQ SoDienThoai|Khóa đơn, kiểm tra ∅|Điện thoại có UQ. Số dư cần đối soát lịch sử, không tự suy ra FD giữa tên và điện thoại.|
 |KHO_HANG|PK MaKho · UQ MaChiNhanh|Khóa đơn, kiểm tra ∅|Phân biệt hai định danh thật với tên kho. Không nhân bản địa chỉ chi nhánh.|
 |LICH_SU_DIEM|PK MaLichSuDiem · UQ MaHoaDon|Khóa đơn, kiểm tra ∅|021 bỏ LoaiBienDong hằng. Kiểm tra nhất quán giữa khách trên hóa đơn và dòng tích điểm. UQ hóa đơn giới hạn một dòng.|
-|NHAT_KY_HE_THONG|PK MaNhatKy|Khóa đơn, kiểm tra ∅|Tên, địa chỉ và điện thoại không được mặc định là định danh chỉ vì mẫu hiện tại khác nhau.|
-|NHA_CUNG_CAP|PK MaNhaCungCap|Khóa đơn, kiểm tra ∅|Kiểm tra 1NF của ảnh trước, sau theo miền tài liệu hay tập giá trị phải truy vấn riêng. Mã đối tượng có thể lặp.|
+|NHAT_KY_HE_THONG|PK MaNhatKy|Khóa đơn, kiểm tra ∅|Kiểm tra 1NF của ảnh trước, sau theo miền tài liệu hay tập giá trị phải truy vấn riêng. Mã đối tượng có thể lặp.|
+|NHA_CUNG_CAP|PK MaNhaCungCap|Khóa đơn, kiểm tra ∅|Tên, địa chỉ và điện thoại không được mặc định là định danh chỉ vì mẫu hiện tại khác nhau.|
 |PHIEU_CHUYEN_KHO|PK MaPhieuChuyen|Khóa đơn, kiểm tra ∅|Kho gửi, đích là hai vai trò. Người lập không xác định phiếu. Phân biệt trạng thái hiện thời và các mốc nghiệp vụ.|
 |PHIEU_NHAP|PK MaPhieuNhap|Khóa đơn, kiểm tra ∅|Không suy kho hoặc nhà cung cấp từ người lập. Thử hai phiếu của cùng nhân viên.|
 |PHIEU_XUAT|PK MaPhieuXuat|Khóa đơn, kiểm tra ∅|Kiểm tra kho và người lập theo thời điểm. Tránh lặp lý do xuất trên từng dòng.|
