@@ -1,5 +1,11 @@
 # DT02 · Retail Core — Quản lý bán hàng và kho đa chi nhánh
 
+## Báo cáo độc lập 021
+
+[PDF](docs/report/k75/Retail-Core-DT02.pdf) · [Word](docs/report/k75/Retail-Core-DT02.docx) · [Đối chiếu K75](docs/report/k75/K75-8-chuong.md)
+
+Báo cáo độc lập 021 gồm 50 trang. Hai trang đầu dành cho bìa và mục lục, tám chương ở trang 3–39, từ điển và phân công ở trang 40–50. Đặc tả 18 CORE nằm ngay trong báo cáo. Phóng trang 18 lên 400% để đọc khóa và kiểu dữ liệu trên ERD. ERD tự thiết kế, chứng minh 3NF cá nhân và phê duyệt giảng viên vẫn là PARTIAL.
+
 ## Sơ đồ và Use Case
 
 [Nghiệm thu Docker 021 và hồ sơ K75](docs/report/k75/README.md) · 19 bước, 24 bảng, 146 cột, 23 PK, 39 FK. HTTP 20/20 và Testcontainers 28/28 trên môi trường riêng. ERD gốc, chứng minh 3NF cá nhân và xác nhận giảng viên còn mở.

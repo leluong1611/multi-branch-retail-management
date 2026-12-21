@@ -1,6 +1,8 @@
 # DT02 · Hồ sơ K75
 
-[Ma trận tám chương](K75-8-chuong.md) · [Phụ lục UC 41 trang](Phu-luc-Use-Case-021.pdf)
+Báo cáo độc lập 021 gồm 50 trang. Hai trang đầu dành cho bìa và mục lục, tám chương ở trang 3–39, từ điển và phân công ở trang 40–50. Đặc tả 18 CORE nằm ngay trong báo cáo. Phóng trang 18 lên 400% để đọc khóa và kiểu dữ liệu trên ERD.
+
+[DOCX chỉnh sửa](Retail-Core-DT02.docx) · [Ma trận tám chương](K75-8-chuong.md) · [Tài liệu UC bổ trợ 41 trang](Phu-luc-Use-Case-021.pdf)
 
 [Báo cáo 50 trang](Retail-Core-DT02.pdf) · [Slide 15 phút](Retail-Core-DT02.pptx) · [Video 02:40](DT02-minh-chung.mp4) · [Vấn đáp](Van-dap.md)
 
@@ -34,7 +36,7 @@ Bản nguồn kiểm thử là ZIP làm việc 021 trước cập nhật hồ s�
 
 |Trang|Tiêu chí|Kết luận và bằng chứng|
 |---|---|---|
-|10|≥3 tác nhân, ≥15 UC, ≥10 BR|PASS số lượng. 5 vai trò, 18 CORE trong [PDF](../../design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf), 40 BR nguồn, 24 CBR dự thảo. Chương 2 và 08-srs-core-gap-analysis.md ghi điểm cần duyệt.|
+|10|≥3 tác nhân, ≥15 UC, ≥10 BR|PASS số lượng. 5 vai trò, 18 CORE ở trang 6–14 và trong [PDF nguồn](../../design/Retail_Core_Tong_hop_toan_bo_Use_Case%20%281%29.pdf), 40 BR nguồn, 24 CBR dự thảo. Chương 2 và 08-srs-core-gap-analysis.md ghi điểm cần duyệt.|
 |10|ERD và phân cấp|PARTIAL. [WebP 021](ERD-021.webp) có 23 bảng. Xem 02-entity-relationship-inventory.md. Quan hệ 1–0..1, 1–n, n–n qua TON_KHO và phân cấp DANH_MUC. Cần sinh viên xác nhận mô hình khái niệm, bản gốc và lực lượng.|
 |10|3NF|PARTIAL. 04-functional-dependency-evidence.md và 05-normalization-review.md. Sinh viên tự kiểm mọi bảng, nộp lập luận phụ thuộc hàm tối thiểu ba bảng.|
 |10|DDL, từ điển|PASS kiểm kê 24 bảng, 146 cột, 23 PK, 39 FK NO ACTION, 10 UNIQUE và 4 chỉ mục duy nhất có lọc. Xem 01-current-schema.md và 04-data-dictionary.csv. Giá trị băm được che.|

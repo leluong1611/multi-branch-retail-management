@@ -45,3 +45,12 @@ Nhánh simplify/core-system, nền e21b47f. Xem [ma trận và hồ sơ](docs/re
 - Compose cô lập retailcore-k75-021, cổng 5122. CSDL mới khớp catalog nâng cấp về 146 cột, 39 quan hệ FK, 24 bảng và 23 PK. HTTP smoke 20/20 và Testcontainers 28/28. Đã dừng riêng web và SQL thử nghiệm. Không thao tác trên DB demo.
 - [Bằng chứng](docs/report/k75/evidence/integration-021.txt) và [ma trận](docs/report/k75/README.md). Đã chuẩn hóa cỡ chữ bảng PDF và cập nhật 50 trang, 12 slide, ZIP riêng 021. Không chạy lại benchmark hoặc ca nâng cấp cũ.
 - PARTIAL cho ERD gốc, 3NF cá nhân và xác nhận giảng viên. Chờ review độc lập. Không merge hoặc gắn tag final.
+
+
+## Đối chiếu báo cáo độc lập 021
+
+Báo cáo độc lập 021 gồm 50 trang. Hai trang đầu dành cho bìa và mục lục, tám chương ở trang 3–39, từ điển và phân công ở trang 40–50. Đặc tả 18 CORE nằm ngay trong báo cáo. Phóng trang 18 lên 400% để đọc khóa và kiểu dữ liệu trên ERD.
+
+- Word mở DOCX chỉ đọc, không sửa chữa. 32 bảng, 4 hình. Đóng tài liệu thành công. Lỗi RPC khi thoát ứng dụng không thay đổi SHA-256 của DOCX. Xuất lại và so sánh hình ảnh, nội dung khớp 50/50 trang.
+- Khớp 18 đặc tả với tài liệu UC, 146 tên cột, kiểu và tính cho phép NULL với CSV. Đối chiếu Q03–04, ba cặp số đọc logic, lỗi 51205 và minh chứng HTTP 20/20, Testcontainers 28/28 đã lưu. Không chạy lại test.
+- [Ma trận](docs/report/k75/K75-8-chuong.md) và ghi chú 12 slide dùng số trang mới. Gói Retail-Core-DT02-K75-021-Report.zip có manifest và checksum riêng. PARTIAL cho ERD tự thiết kế, 3NF cá nhân, thông tin sinh viên và xác nhận giảng viên.
