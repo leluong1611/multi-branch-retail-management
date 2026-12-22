@@ -1,0 +1,32 @@
+﻿@model IReadOnlyList<TransactionLine>
+@{
+    var pos = ViewData["Pos"] is true;
+    var scopeInput = pos ? null : "Source";
+}
+<div class="table-responsive"><table class="table">
+    <thead><tr><th>Hàng hóa</th><th>Số lượng</th>@if (pos) { <th>Đơn giá</th><th>Thành tiền</th> }<th><span class="visually-hidden">Thao tác</span></th></tr></thead>
+    <tbody id="document-lines">
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        <tr>
+            <td>
+                <input name="Lines[@i].Product" class="form-control" aria-label="Mã hàng" value="@Model[i].Product" maxlength="32"
+                       data-product-field data-lookup="@(pos ? "pos" : "products")" list="@(pos ? "sale-products" : "transfer-products")"
+                       data-stock-warehouse="@scopeInput" autocomplete="off" required />
+                <small data-line-detail class="retail-hint"></small>
+            </td>
+            <td><input name="Lines[@i].Quantity" class="form-control" aria-label="Số lượng" value="@Model[i].Quantity" type="number" min="1" required /></td>
+            @if (pos)
+            {
+                <td data-unit-price class="retail-money">—</td><td data-line-total class="retail-money">—</td>
+            }
+            <td><button type="button" class="btn btn-outline-secondary btn-sm" data-remove-line>Xóa dòng</button></td>
+        </tr>
+    }
+    </tbody>
+</table></div>
+@if (!pos)
+{
+    <datalist id="transfer-products"></datalist>
+}
+<button class="btn btn-outline-secondary" type="button" id="add-line">Thêm dòng hàng</button>

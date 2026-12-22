@@ -1,0 +1,9 @@
+﻿services:
+  provision:
+    image: retailcore-final-web:local
+  web:
+    image: retailcore-demo-web:review
+    environment:
+      IsolatedDatabase: "${DEMO_DB:-RetailCore_WebSmoke_DemoDT02}"
+      ConnectionStrings__RetailCore: "Server=tcp:sql,1433;Database=${DEMO_DB:-RetailCore_WebSmoke_DemoDT02};User ID=retail_app;Password=${RETAIL_SQL_RUNTIME_PASSWORD:?};Encrypt=True;TrustServerCertificate=True"
+

@@ -1,0 +1,9 @@
+db_admin vw_DanhMucCongKhai OK
+db_admin TON_KHO OK
+db_admin vw_TonKho OK
+db_app vw_DanhMucCongKhai OK
+db_app TON_KHO 229
+db_app vw_TonKho OK
+db_readonly vw_DanhMucCongKhai OK
+db_readonly TON_KHO 229
+db_readonly vw_TonKho 229

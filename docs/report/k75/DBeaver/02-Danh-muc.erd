@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram version="1" name="02-Danh-muc" time="20261216100000">
+  <entities>
+    <data-source id="microsoft-1a2640ec1e9-622ca995cf12793e">
+      <entity id="1" name="DANH_MUC" fq-name="MultiBranchRetailCore.dbo.DANH_MUC" x="40" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="2" name="HANG_HOA" fq-name="MultiBranchRetailCore.dbo.HANG_HOA" x="475" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="3" name="HANG_HOA_HISTORY" fq-name="MultiBranchRetailCore.dbo.HANG_HOA_HISTORY" x="910" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="4" name="TON_KHO" fq-name="MultiBranchRetailCore.dbo.TON_KHO" x="475" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="5" name="KHO_HANG" fq-name="MultiBranchRetailCore.dbo.KHO_HANG" x="910" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+    </data-source>
+  </entities>
+  <notes>
+    <note id="100" x="1340" y="50" w="560" h="180">Hàng hóa và lịch sử giá • dbo
+UQ = UNIQUE • UX* = UNIQUE có lọc
+HANG_HOA_HISTORY • Temporal, không có PK
+TON_KHO • PK (MaKho, MaHangHoa)
+UQ KHO_HANG (MaChiNhanh)</note>
+  </notes>
+  <relations>
+    <relation name="FK_DANHMUC_CHA" fq-name="MultiBranchRetailCore.dbo.DANH_MUC.FK_DANHMUC_CHA" type="fk" pk-ref="1" fk-ref="1" />
+    <relation name="FK_HANGHOA_DANHMUC" fq-name="MultiBranchRetailCore.dbo.HANG_HOA.FK_HANGHOA_DANHMUC" type="fk" pk-ref="1" fk-ref="2" />
+    <relation name="FK_TKHO_HANGHOA" fq-name="MultiBranchRetailCore.dbo.TON_KHO.FK_TKHO_HANGHOA" type="fk" pk-ref="2" fk-ref="4" />
+    <relation name="FK_TKHO_KHO" fq-name="MultiBranchRetailCore.dbo.TON_KHO.FK_TKHO_KHO" type="fk" pk-ref="5" fk-ref="4" />
+  </relations>
+</diagram>

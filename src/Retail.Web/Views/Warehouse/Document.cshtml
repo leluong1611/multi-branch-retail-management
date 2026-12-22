@@ -1,0 +1,78 @@
+﻿@model WarehouseDocumentInput
+@{
+    var inbound = ViewData["Inbound"] is true;
+    ViewData["Title"] = inbound ? "Nhập kho" : "Xuất kho";
+}
+<h1 class="h3">@ViewData["Title"]</h1>
+@if (TempData["WarehouseSuccess"] is string message)
+{
+    <p class="alert alert-success" role="status">@message</p>
+}
+<form asp-action="@(inbound ? "Receive" : "Dispatch")" method="post" class="retail-panel">
+    <input asp-for="DocumentId" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <label asp-for="Warehouse" class="form-label">Kho thực hiện</label>
+            <input asp-for="Warehouse" class="form-control" data-lookup="warehouses" list="warehouse-options" placeholder="Tìm mã hoặc tên kho" autocomplete="off" required maxlength="32" />
+            <datalist id="warehouse-options"></datalist>
+        </div>
+        @if (inbound)
+        {
+            <div class="col-md-4">
+                <label asp-for="Supplier" class="form-label">Nhà cung cấp</label>
+                <input asp-for="Supplier" class="form-control" data-lookup="suppliers" list="supplier-options" placeholder="Tìm mã hoặc tên nhà cung cấp" autocomplete="off" required maxlength="32" />
+                <datalist id="supplier-options"></datalist>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-6">
+                <label asp-for="Reason" class="form-label">Lý do xuất</label>
+                <input asp-for="Reason" class="form-control" required maxlength="255" />
+            </div>
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr><th>Hàng hóa</th><th>Số lượng</th>@if (inbound) { <th>Giá nhập (₫)</th><th>Thành tiền</th> }<th><span class="visually-hidden">Thao tác</span></th></tr>
+            </thead>
+            <tbody id="document-lines">
+                @for (var index = 0; index < Model.Lines.Count; index++)
+                {
+                    <tr>
+                        <td><input asp-for="Lines[index].Product" class="form-control" aria-label="Mã hàng"
+                                   data-lookup="products" list="warehouse-products" data-stock-warehouse="Warehouse"
+                                   placeholder="Mã, tên hoặc mã vạch" autocomplete="off" required maxlength="32" />
+                            <small data-line-detail class="retail-hint"></small>
+                        </td>
+                        <td><input asp-for="Lines[index].Quantity" class="form-control" aria-label="Số lượng" required type="number" min="1" /></td>
+                        @if (inbound)
+                        {
+                            <td><input asp-for="Lines[index].UnitCost" class="form-control" aria-label="Giá nhập" required type="number" min="0" step="1" /></td>
+                            <td data-inbound-line-total class="retail-money">—</td>
+                        }
+                        <td><button type="button" class="btn btn-outline-secondary btn-sm" data-remove-line>Xóa dòng</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <datalist id="warehouse-products"></datalist>
+    @if (inbound)
+    {
+        <div class="retail-pos-total"><span>Giá trị phiếu nhập</span><strong data-inbound-total>—</strong></div>
+    }
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary" type="button" id="add-line">Thêm dòng hàng</button>
+        <button class="btn btn-outline-primary" type="submit" name="saveDraft" value="true">Lưu phiếu nháp</button>
+        <button class="btn btn-primary" type="submit">Xác nhận phiếu</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/warehouse-document.js" asp-append-version="true"></script>
+}
+

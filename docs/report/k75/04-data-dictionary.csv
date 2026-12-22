@@ -1,0 +1,147 @@
+﻿Bảng,Cột,Kiểu,NULL,DEFAULT,PK hoặc UNIQUE,FK → đích,CHECK,Ý nghĩa,Ví dụ,Sinh tự động
+BIEN_DONG_KHO,MaBienDong,bigint,Không,,PK PK_BIEN_DONG_KHO,,,Mã biến động,1,IDENTITY
+BIEN_DONG_KHO,MaKho,varchar(32),Không,,,FK_BDK_TONKHO → TON_KHO.MaKho,,Mã kho,KH01,NOT_APPLICABLE
+BIEN_DONG_KHO,MaHangHoa,varchar(32),Không,,,FK_BDK_TONKHO → TON_KHO.MaHangHoa,,Mã hàng,HH001,NOT_APPLICABLE
+BIEN_DONG_KHO,LoaiBienDong,varchar(30),Không,,UX lọc UX_BDK_CHUYEN,,"CK_BDK_CHIEU, CK_BDK_LOAI",Loại hiệu ứng kho hoặc điểm theo bảng,XUAT_BAN,NOT_APPLICABLE
+BIEN_DONG_KHO,SoLuongBienDong,int,Không,,,,"CK_BDK_CHIEU, CK_BDK_SOLUONG",Số lượng biến động,-2,NOT_APPLICABLE
+BIEN_DONG_KHO,ThoiGianBienDong,datetimeoffset(7),Không,(sysdatetimeoffset()),,,,Thời điểm biến động,2026-12-01 09:00+07,NOT_APPLICABLE
+BIEN_DONG_KHO,MaChiTietNhap,bigint,Có,,UX lọc UX_BDK_NHAP,FK_BDK_NHAP → CHI_TIET_PHIEU_NHAP.MaChiTietNhap,"CK_BDK_CHIEU, CK_BDK_NGUON",Dòng phiếu nhập nguồn,1,NOT_APPLICABLE
+BIEN_DONG_KHO,MaChiTietXuat,bigint,Có,,UX lọc UX_BDK_XUAT,FK_BDK_XUAT → CHI_TIET_PHIEU_XUAT.MaChiTietXuat,"CK_BDK_CHIEU, CK_BDK_NGUON",Mã dòng xuất,1,NOT_APPLICABLE
+BIEN_DONG_KHO,MaChiTietChuyen,bigint,Có,,UX lọc UX_BDK_CHUYEN,FK_BDK_CHUYEN → CHI_TIET_CHUYEN_KHO.MaChiTietChuyen,"CK_BDK_CHIEU, CK_BDK_NGUON",Mã dòng chuyển,1,NOT_APPLICABLE
+BIEN_DONG_KHO,MaChiTietHoaDon,bigint,Có,,UX lọc UX_BDK_BAN,FK_BDK_BAN → CHI_TIET_HOA_DON.MaChiTietHoaDon,"CK_BDK_CHIEU, CK_BDK_NGUON",Mã dòng hóa đơn,1,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,MaChenhLech,bigint,Không,,PK PK_CHENH_LECH_CHUYEN_KHO,,,Mã chênh lệch,1,IDENTITY
+CHENH_LECH_CHUYEN_KHO,MaChiTietChuyen,bigint,Không,,UQ UQ_CHENH_LECH_CHUYEN_KHO_MaChiTietChuyen,FK_CLCK_CHITIET → CHI_TIET_CHUYEN_KHO.MaChiTietChuyen,,Mã dòng chuyển,1,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,SoLuongKiemDem,int,Không,,,,CK_CLCK_SOLUONG,Số đếm tại kho nhận,2,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,SoLuongThatThoat,int,Không,((0)),,,"CK_CLCK_SOLUONG, CK_CLCK_XULY",Số lượng thất thoát,5,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,LyDoChenhLech,nvarchar(500),Có,,,,CK_CLCK_XULY,Căn cứ xử lý chênh lệch,thiếu đã xác minh,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,MaNVXuLy,varchar(32),Có,,,FK_CLCK_NHANVIEN → TAI_KHOAN.MaNhanVien,CK_CLCK_XULY,Người xử lý chênh lệch,NV04,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,ThoiGianXuLy,datetimeoffset(7),Có,,,,CK_CLCK_XULY,Thời điểm xử lý,2026-12-01 09:00+07,NOT_APPLICABLE
+CHENH_LECH_CHUYEN_KHO,TrangThaiXuLy,varchar(20),Không,('CHO_XU_LY'),,,"CK_CLCK_TRANGTHAI, CK_CLCK_XULY",Trạng thái xử lý sai lệch,DA_XU_LY,NOT_APPLICABLE
+CHI_NHANH,MaChiNhanh,varchar(32),Không,,PK PK_CHI_NHANH,,,Mã chi nhánh,CN01,NOT_APPLICABLE
+CHI_NHANH,TenChiNhanh,nvarchar(150),Không,,,,,Tên chi nhánh,Tên mẫu,NOT_APPLICABLE
+CHI_NHANH,DiaChi,nvarchar(255),Không,,,,,Địa chỉ liên hệ,Địa chỉ giả lập A,NOT_APPLICABLE
+CHI_NHANH,SoDienThoai,varchar(32),Không,,,,,"Chuỗi điện thoại, giữ số 0 đầu",0900000001,NOT_APPLICABLE
+CHI_NHANH,TrangThai,bit,Không,((1)),,,,Trạng thái vòng đời theo bảng,1,NOT_APPLICABLE
+CHI_TIET_CHUYEN_KHO,MaChiTietChuyen,bigint,Không,,PK PK_CHI_TIET_CHUYEN_KHO,,,Mã dòng chuyển,1,IDENTITY
+CHI_TIET_CHUYEN_KHO,MaPhieuChuyen,varchar(32),Không,,UQ UQ_CTCK_HANGHOA,FK_CTCK_PHIEUCHUYEN → PHIEU_CHUYEN_KHO.MaPhieuChuyen,,Mã phiếu chuyển,PC01,NOT_APPLICABLE
+CHI_TIET_CHUYEN_KHO,MaHangHoa,varchar(32),Không,,UQ UQ_CTCK_HANGHOA,FK_CTCK_HANGHOA → HANG_HOA.MaHangHoa,,Mã hàng,HH001,NOT_APPLICABLE
+CHI_TIET_CHUYEN_KHO,SoLuongYeuCau,int,Không,,,,CK_CTCK_YEUCAU,Số lượng yêu cầu,5,NOT_APPLICABLE
+CHI_TIET_CHUYEN_KHO,SoLuongThucGui,int,Có,,,,"CK_CTCK_THUCGUI, CK_CTCK_THUCNHAN",Số lượng thực gửi,5,NOT_APPLICABLE
+CHI_TIET_CHUYEN_KHO,SoLuongThucNhan,int,Có,,,,CK_CTCK_THUCNHAN,Số lượng thực nhận,5,NOT_APPLICABLE
+CHI_TIET_HOA_DON,MaChiTietHoaDon,bigint,Không,,PK PK_CHI_TIET_HOA_DON,,,Mã dòng hóa đơn,1,IDENTITY
+CHI_TIET_HOA_DON,MaHoaDon,varchar(32),Không,,UQ UQ_CTHD_HANGHOA,FK_CTHD_HOADON → HOA_DON.MaHoaDon,,Mã hóa đơn,HD01,NOT_APPLICABLE
+CHI_TIET_HOA_DON,MaHangHoa,varchar(32),Không,,UQ UQ_CTHD_HANGHOA,FK_CTHD_HANGHOA → HANG_HOA.MaHangHoa,,Mã hàng,HH001,NOT_APPLICABLE
+CHI_TIET_HOA_DON,SoLuongBan,int,Không,,,,CK_CTHD_SOLUONG,Số lượng bán,5,NOT_APPLICABLE
+CHI_TIET_HOA_DON,DonGiaBan,"decimal(18,0)",Không,,,,CK_CTHD_DONGIA,Đơn giá chốt trên dòng bán,4500,NOT_APPLICABLE
+CHI_TIET_PHIEU_NHAP,MaChiTietNhap,bigint,Không,,PK PK_CHI_TIET_PHIEU_NHAP,,,Dòng phiếu nhập nguồn,1,IDENTITY
+CHI_TIET_PHIEU_NHAP,MaPhieuNhap,varchar(32),Không,,,FK_CTPN_PHIEUNHAP → PHIEU_NHAP.MaPhieuNhap,,Mã phiếu nhập,PN01,NOT_APPLICABLE
+CHI_TIET_PHIEU_NHAP,MaHangHoa,varchar(32),Không,,,FK_CTPN_HANGHOA → HANG_HOA.MaHangHoa,,Mã hàng,HH001,NOT_APPLICABLE
+CHI_TIET_PHIEU_NHAP,SoLuongNhap,int,Không,,,,CK_CTPN_SOLUONG,Số lượng nhập,5,NOT_APPLICABLE
+CHI_TIET_PHIEU_NHAP,GiaNhap,"decimal(18,0)",Không,,,,CK_CTPN_GIANHAP,Giá mua lịch sử tại lần nhập,18000,NOT_APPLICABLE
+CHI_TIET_PHIEU_XUAT,MaChiTietXuat,bigint,Không,,PK PK_CHI_TIET_PHIEU_XUAT,,,Mã dòng xuất,1,IDENTITY
+CHI_TIET_PHIEU_XUAT,MaPhieuXuat,varchar(32),Không,,UQ UQ_CTPX_HANGHOA,FK_CTPX_PHIEUXUAT → PHIEU_XUAT.MaPhieuXuat,,Mã phiếu xuất,PX01,NOT_APPLICABLE
+CHI_TIET_PHIEU_XUAT,MaHangHoa,varchar(32),Không,,UQ UQ_CTPX_HANGHOA,FK_CTPX_HANGHOA → HANG_HOA.MaHangHoa,,Mã hàng,HH001,NOT_APPLICABLE
+CHI_TIET_PHIEU_XUAT,SoLuongXuat,int,Không,,,,CK_CTPX_SOLUONG,Số lượng xuất,5,NOT_APPLICABLE
+DANH_MUC,MaDanhMuc,varchar(32),Không,,PK PK_DANH_MUC,,CK_DANHMUC_CHA,Mã danh mục,DM01,NOT_APPLICABLE
+DANH_MUC,TenDanhMuc,nvarchar(150),Không,,,,,Tên danh mục,Tên mẫu,NOT_APPLICABLE
+DANH_MUC,MoTa,nvarchar(500),Có,,,,,Mô tả bổ sung,Mô tả mẫu,NOT_APPLICABLE
+DANH_MUC,MaDanhMucCha,varchar(32),Có,,,FK_DANHMUC_CHA → DANH_MUC.MaDanhMuc,CK_DANHMUC_CHA,Mã danh mục cha,DM01,NOT_APPLICABLE
+HANG_HOA,MaHangHoa,varchar(32),Không,,PK PK_HANG_HOA,,,Mã hàng,HH001,NOT_APPLICABLE
+HANG_HOA,TenHangHoa,nvarchar(200),Không,,,,,Tên hàng hóa,Tên mẫu,NOT_APPLICABLE
+HANG_HOA,MaDanhMuc,varchar(32),Không,,,FK_HANGHOA_DANHMUC → DANH_MUC.MaDanhMuc,,Mã danh mục,DM01,NOT_APPLICABLE
+HANG_HOA,DonViTinh,nvarchar(50),Không,,,,,Đơn vị cố định của mặt hàng,chai,NOT_APPLICABLE
+HANG_HOA,GiaBan,"decimal(18,0)",Không,,,,CK_HANGHOA_GIABAN,Giá bán hiện hành toàn chuỗi,25000,NOT_APPLICABLE
+HANG_HOA,LoaiQuanLyHSD,varchar(20),Không,,,,CK_HANGHOA_HSD,"Cờ quản lý hạn, chưa suy ra quản lý theo lô",KHONG_HSD,NOT_APPLICABLE
+HANG_HOA,TrangThai,bit,Không,((1)),,,,Trạng thái vòng đời theo bảng,1,NOT_APPLICABLE
+HANG_HOA,MaVach,varchar(64),Có,,,,,"Mã vạch tùy chọn, giữ số 0 đầu",0000000000123,NOT_APPLICABLE
+HANG_HOA,SysStartTime,datetime2(7),Không,,,,,Bắt đầu hiệu lực UTC,2026-01-01 00:00:00,AS_ROW_START
+HANG_HOA,SysEndTime,datetime2(7),Không,,,,,"Kết thúc hiệu lực UTC, không bao gồm mốc này",9999-12-31 23:59:59.9999999,AS_ROW_END
+HANG_HOA_HISTORY,MaHangHoa,varchar(32),Không,,,,,Phiên bản cũ · Mã hàng,HH001,NOT_APPLICABLE
+HANG_HOA_HISTORY,TenHangHoa,nvarchar(200),Không,,,,,Phiên bản cũ · Tên hàng hóa,Tên mẫu,NOT_APPLICABLE
+HANG_HOA_HISTORY,MaDanhMuc,varchar(32),Không,,,,,Phiên bản cũ · Mã danh mục,DM01,NOT_APPLICABLE
+HANG_HOA_HISTORY,DonViTinh,nvarchar(50),Không,,,,,Phiên bản cũ · Đơn vị cố định của mặt hàng,chai,NOT_APPLICABLE
+HANG_HOA_HISTORY,GiaBan,"decimal(18,0)",Không,,,,,Phiên bản cũ · Giá bán hiện hành toàn chuỗi,25000,NOT_APPLICABLE
+HANG_HOA_HISTORY,LoaiQuanLyHSD,varchar(20),Không,,,,,"Phiên bản cũ · Cờ quản lý hạn, chưa suy ra quản lý theo lô",KHONG_HSD,NOT_APPLICABLE
+HANG_HOA_HISTORY,TrangThai,bit,Không,,,,,Phiên bản cũ · Trạng thái vòng đời theo bảng,1,NOT_APPLICABLE
+HANG_HOA_HISTORY,MaVach,varchar(64),Có,,,,,"Phiên bản cũ · Mã vạch tùy chọn, giữ số 0 đầu",0000000000123,NOT_APPLICABLE
+HANG_HOA_HISTORY,SysStartTime,datetime2(7),Không,,,,,Phiên bản cũ · Bắt đầu hiệu lực UTC,2026-01-01 00:00:00,NOT_APPLICABLE
+HANG_HOA_HISTORY,SysEndTime,datetime2(7),Không,,,,,"Phiên bản cũ · Kết thúc hiệu lực UTC, không bao gồm mốc này",9999-12-31 23:59:59.9999999,NOT_APPLICABLE
+HOA_DON,MaHoaDon,varchar(32),Không,,PK PK_HOA_DON,,,Mã hóa đơn,HD01,NOT_APPLICABLE
+HOA_DON,MaChiNhanh,varchar(32),Không,,,FK_HD_CHINHANH → CHI_NHANH.MaChiNhanh,,Mã chi nhánh,CN01,NOT_APPLICABLE
+HOA_DON,MaNhanVien,varchar(32),Không,,,FK_HD_NHANVIEN → TAI_KHOAN.MaNhanVien,,Mã nhân viên,NV01,NOT_APPLICABLE
+HOA_DON,MaKhachHang,varchar(32),Có,,,FK_HD_KHACHHANG → KHACH_HANG.MaKhachHang,,Mã khách hàng,KH01,NOT_APPLICABLE
+HOA_DON,ThoiGianLap,datetimeoffset(7),Không,(sysdatetimeoffset()),,,CK_HD_THOIGIAN,Thời điểm lập,2026-12-01 09:00+07,NOT_APPLICABLE
+HOA_DON,ThoiGianHoanTat,datetimeoffset(7),Có,,,,CK_HD_THOIGIAN,Thời điểm hoàn tất,2026-12-01 09:00+07,NOT_APPLICABLE
+HOA_DON,TrangThai,varchar(20),Không,('NHAP'),,,"CK_HD_THOIGIAN, CK_HD_TRANGTHAI",Trạng thái vòng đời theo bảng,HOAN_TAT,NOT_APPLICABLE
+KHACH_HANG,MaKhachHang,varchar(32),Không,,PK PK_KHACH_HANG,,,Mã khách hàng,KH01,NOT_APPLICABLE
+KHACH_HANG,HoTen,nvarchar(150),Không,,,,,Tên hiển thị,Tên giả lập,NOT_APPLICABLE
+KHACH_HANG,SoDienThoai,varchar(32),Không,,UQ UQ_KHACH_HANG_SoDienThoai,,,"Chuỗi điện thoại, giữ số 0 đầu",0900000001,NOT_APPLICABLE
+KHACH_HANG,NgayDangKy,date,Không,"(CONVERT([date],sysdatetime()))",,,,Ngày đăng ký thành viên,2026-12-01,NOT_APPLICABLE
+KHACH_HANG,SoDiemHienCo,int,Không,((0)),,,CK_KH_DIEM,Số dư điểm thành viên,12,NOT_APPLICABLE
+KHO_HANG,MaKho,varchar(32),Không,,PK PK_KHO_HANG,,,Mã kho,KH01,NOT_APPLICABLE
+KHO_HANG,MaChiNhanh,varchar(32),Không,,UQ UQ_KHO_HANG_MaChiNhanh,FK_KHO_CHINHANH → CHI_NHANH.MaChiNhanh,,Mã chi nhánh,CN01,NOT_APPLICABLE
+KHO_HANG,TenKho,nvarchar(150),Không,,,,,Tên kho,Tên mẫu,NOT_APPLICABLE
+KHO_HANG,TrangThai,bit,Không,((1)),,,,Trạng thái vòng đời theo bảng,1,NOT_APPLICABLE
+LICH_SU_DIEM,MaLichSuDiem,bigint,Không,,PK PK_LICH_SU_DIEM,,,Mã lịch sử điểm,1,IDENTITY
+LICH_SU_DIEM,MaKhachHang,varchar(32),Không,,,FK_LSD_KHACHHANG → KHACH_HANG.MaKhachHang,,Mã khách hàng,KH01,NOT_APPLICABLE
+LICH_SU_DIEM,MaHoaDon,varchar(32),Không,,UQ UQ_LICH_SU_DIEM_MaHoaDon,FK_LSD_HOADON → HOA_DON.MaHoaDon,,Mã hóa đơn,HD01,NOT_APPLICABLE
+LICH_SU_DIEM,SoDiemThayDoi,int,Không,,,,CK_LSD_DIEM,Số điểm cộng vào tài khoản,2,NOT_APPLICABLE
+LICH_SU_DIEM,ThoiGianBienDong,datetimeoffset(7),Không,(sysdatetimeoffset()),,,,Thời điểm biến động,2026-12-01 09:00+07,NOT_APPLICABLE
+NHA_CUNG_CAP,MaNhaCungCap,varchar(32),Không,,PK PK_NHA_CUNG_CAP,,,Mã nhà cung cấp,NCC01,NOT_APPLICABLE
+NHA_CUNG_CAP,TenNhaCungCap,nvarchar(200),Không,,,,,Tên nhà cung cấp,Tên mẫu,NOT_APPLICABLE
+NHA_CUNG_CAP,DiaChi,nvarchar(255),Không,,,,,Địa chỉ liên hệ,Địa chỉ giả lập A,NOT_APPLICABLE
+NHA_CUNG_CAP,SoDienThoai,varchar(32),Không,,,,,"Chuỗi điện thoại, giữ số 0 đầu",0900000001,NOT_APPLICABLE
+NHA_CUNG_CAP,NguoiLienHe,nvarchar(150),Có,,,,,Người liên hệ nhà cung cấp,Liên hệ mẫu,NOT_APPLICABLE
+NHAT_KY_HE_THONG,MaNhatKy,bigint,Không,,PK PK_NHAT_KY_HE_THONG,,,Mã nhật ký,1,IDENTITY
+NHAT_KY_HE_THONG,MaNhanVien,varchar(32),Có,,,FK_NK_NHANVIEN → TAI_KHOAN.MaNhanVien,,Mã nhân viên,NV01,NOT_APPLICABLE
+NHAT_KY_HE_THONG,NguonThaoTac,nvarchar(30),Không,,,,,Nguồn sự kiện audit,trigger,NOT_APPLICABLE
+NHAT_KY_HE_THONG,ThoiGianThaoTac,datetimeoffset(7),Không,(sysdatetimeoffset()),,,,Thời điểm thao tác,2026-12-01 09:00+07,NOT_APPLICABLE
+NHAT_KY_HE_THONG,LoaiHanhDong,nvarchar(100),Không,,,,,Hành động được ghi nhận,xác nhận nhập,NOT_APPLICABLE
+NHAT_KY_HE_THONG,LoaiDoiTuong,nvarchar(100),Có,,,,,Loại đối tượng bị tác động,PHIEU_NHAP,NOT_APPLICABLE
+NHAT_KY_HE_THONG,MaDoiTuong,varchar(256),Có,,,,,Mã của đối tượng theo loại,PN01,NOT_APPLICABLE
+NHAT_KY_HE_THONG,DuLieuTruoc,nvarchar(max),Có,,,,CK_NK_JSON_TRUOC,Ảnh chụp trường cho phép trước thao tác,{},NOT_APPLICABLE
+NHAT_KY_HE_THONG,DuLieuSau,nvarchar(max),Có,,,,CK_NK_JSON_SAU,Ảnh chụp trường cho phép sau thao tác,{},NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,MaPhieuChuyen,varchar(32),Không,,PK PK_PHIEU_CHUYEN_KHO,,,Mã phiếu chuyển,PC01,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,MaKhoNguon,varchar(32),Không,,,FK_PCK_KHONGUON → KHO_HANG.MaKho,CK_PCK_KHO,Mã kho nguồn,KH01,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,MaKhoDich,varchar(32),Không,,,FK_PCK_KHODICH → KHO_HANG.MaKho,CK_PCK_KHO,Mã kho đích,KH02,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,MaNVLap,varchar(32),Không,,,FK_PCK_NVLAP → TAI_KHOAN.MaNhanVien,,Nhân viên lập phiếu,NV01,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,MaNVXuat,varchar(32),Có,,,FK_PCK_NVXUAT → TAI_KHOAN.MaNhanVien,CK_PCK_NHANVIEN,Nhân viên xác nhận xuất chuyển,NV02,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,MaNVNhan,varchar(32),Có,,,FK_PCK_NVNHAN → TAI_KHOAN.MaNhanVien,CK_PCK_NHANVIEN,Nhân viên xác nhận nhận ở đích,NV03,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,ThoiGianLap,datetimeoffset(7),Không,(sysdatetimeoffset()),,,CK_PCK_THOIGIAN,Thời điểm lập,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,ThoiGianXuat,datetimeoffset(7),Có,,,,"CK_PCK_GIAIDOAN, CK_PCK_NHANVIEN, CK_PCK_THOIGIAN",Thời điểm xuất,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,ThoiGianNhan,datetimeoffset(7),Có,,,,"CK_PCK_GIAIDOAN, CK_PCK_NHANVIEN, CK_PCK_THOIGIAN",Thời điểm nhận,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_CHUYEN_KHO,TrangThai,varchar(20),Không,('NHAP'),,,"CK_PCK_GIAIDOAN, CK_PCK_TRANGTHAI",Trạng thái vòng đời theo bảng,HOAN_TAT,NOT_APPLICABLE
+PHIEU_NHAP,MaPhieuNhap,varchar(32),Không,,PK PK_PHIEU_NHAP,,,Mã phiếu nhập,PN01,NOT_APPLICABLE
+PHIEU_NHAP,MaKho,varchar(32),Không,,,FK_PN_KHO → KHO_HANG.MaKho,,Mã kho,KH01,NOT_APPLICABLE
+PHIEU_NHAP,MaNhaCungCap,varchar(32),Không,,,FK_PN_NCC → NHA_CUNG_CAP.MaNhaCungCap,,Mã nhà cung cấp,NCC01,NOT_APPLICABLE
+PHIEU_NHAP,MaNhanVien,varchar(32),Không,,,FK_PN_NV → TAI_KHOAN.MaNhanVien,,Mã nhân viên,NV01,NOT_APPLICABLE
+PHIEU_NHAP,ThoiGianLap,datetimeoffset(7),Không,(sysdatetimeoffset()),,,CK_PN_THOIGIAN,Thời điểm lập,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_NHAP,ThoiGianXacNhan,datetimeoffset(7),Có,,,,CK_PN_THOIGIAN,Thời điểm xác nhận,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_NHAP,TrangThai,varchar(20),Không,('NHAP'),,,"CK_PN_THOIGIAN, CK_PN_TRANGTHAI",Trạng thái vòng đời theo bảng,NHAP,NOT_APPLICABLE
+PHIEU_XUAT,MaPhieuXuat,varchar(32),Không,,PK PK_PHIEU_XUAT,,,Mã phiếu xuất,PX01,NOT_APPLICABLE
+PHIEU_XUAT,MaKho,varchar(32),Không,,,FK_PX_KHO → KHO_HANG.MaKho,,Mã kho,KH01,NOT_APPLICABLE
+PHIEU_XUAT,MaNhanVien,varchar(32),Không,,,FK_PX_NV → TAI_KHOAN.MaNhanVien,,Mã nhân viên,NV01,NOT_APPLICABLE
+PHIEU_XUAT,ThoiGianLap,datetimeoffset(7),Không,(sysdatetimeoffset()),,,CK_PX_THOIGIAN,Thời điểm lập,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_XUAT,ThoiGianXacNhan,datetimeoffset(7),Có,,,,CK_PX_THOIGIAN,Thời điểm xác nhận,2026-12-01 09:00+07,NOT_APPLICABLE
+PHIEU_XUAT,LyDoXuat,nvarchar(255),Không,,,,CK_PX_LYDO,Lý do xuất kho,hủy hàng hết hạn,NOT_APPLICABLE
+PHIEU_XUAT,TrangThai,varchar(20),Không,('NHAP'),,,"CK_PX_THOIGIAN, CK_PX_TRANGTHAI",Trạng thái vòng đời theo bảng,NHAP,NOT_APPLICABLE
+TAI_KHOAN,MaNhanVien,varchar(32),Không,,PK PK_TAI_KHOAN,,,Mã nhân viên,NV01,NOT_APPLICABLE
+TAI_KHOAN,HoTen,nvarchar(150),Không,,,,,Tên hiển thị,Tên giả lập,NOT_APPLICABLE
+TAI_KHOAN,TenDangNhap,nvarchar(100),Không,,UQ UQ_TAI_KHOAN_TenDangNhap,,,Tên đăng nhập duy nhất,nv_mau,NOT_APPLICABLE
+TAI_KHOAN,MatKhauHash,nvarchar(255),Không,,,,,"Giá trị băm xác thực, không xuất",[ẩn],NOT_APPLICABLE
+TAI_KHOAN,MaVaiTro,varchar(32),Không,,,FK_TK_VAITRO → VAI_TRO.MaVaiTro,,Mã vai trò,VT01,NOT_APPLICABLE
+TAI_KHOAN,MaChiNhanh,varchar(32),Có,,,FK_TK_CHINHANH → CHI_NHANH.MaChiNhanh,,Mã chi nhánh,CN01,NOT_APPLICABLE
+TAI_KHOAN,TrangThai,bit,Không,((1)),,,,Trạng thái vòng đời theo bảng,1,NOT_APPLICABLE
+THANH_TOAN,MaThanhToan,bigint,Không,,PK PK_THANH_TOAN,,,Mã thanh toán,1,IDENTITY
+THANH_TOAN,MaHoaDon,varchar(32),Không,,UQ UQ_THANH_TOAN_MaHoaDon,FK_TT_HOADON → HOA_DON.MaHoaDon,,Mã hóa đơn,HD01,NOT_APPLICABLE
+THANH_TOAN,PhuongThucThanhToan,varchar(20),Có,,,,CK_TT_PHUONGTHUC,Phương thức giao nhận tiền,TIEN_MAT,NOT_APPLICABLE
+THANH_TOAN,SoTienThanhToan,"decimal(18,0)",Không,,,,"CK_TT_PHUONGTHUC, CK_TT_SOTIEN",Số tiền thanh toán,25000,NOT_APPLICABLE
+THANH_TOAN,ThoiGianThanhToan,datetimeoffset(7),Không,(sysdatetimeoffset()),,,,Thời điểm thanh toán,2026-12-01 09:00+07,NOT_APPLICABLE
+TON_KHO,MaKho,varchar(32),Không,,PK PK_TONKHO,FK_TKHO_KHO → KHO_HANG.MaKho,,Mã kho,KH01,NOT_APPLICABLE
+TON_KHO,MaHangHoa,varchar(32),Không,,PK PK_TONKHO,FK_TKHO_HANGHOA → HANG_HOA.MaHangHoa,,Mã hàng,HH001,NOT_APPLICABLE
+TON_KHO,SoLuongTon,int,Không,((0)),,,CK_TKHO_SOLUONG,Tồn hiện tại của cặp kho và hàng,3,NOT_APPLICABLE
+VAI_TRO,MaVaiTro,varchar(32),Không,,PK PK_VAI_TRO,,,Mã vai trò,VT01,NOT_APPLICABLE
+VAI_TRO,TenVaiTro,nvarchar(100),Không,,UQ UQ_VAI_TRO_TenVaiTro,,,Tên vai trò,Tên mẫu,NOT_APPLICABLE
+VAI_TRO,MoTa,nvarchar(500),Có,,,,,Mô tả bổ sung,Mô tả mẫu,NOT_APPLICABLE
+WebComposeMigration,Name,nvarchar(128),Không,,PK PK__WebCompo__737584F73C15843A,,,Tên migration,001_foundation.sql,NOT_APPLICABLE
+WebComposeMigration,AppliedAt,datetime2(7),Không,(sysutcdatetime()),,,,Thời điểm ghi nhận triển khai,2026-01-01 10:00,NOT_APPLICABLE

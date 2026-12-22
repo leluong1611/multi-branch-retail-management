@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram version="1" name="06-So-kho-021" time="20261216100000">
+  <entities>
+    <data-source id="microsoft-1a2640ec1e9-622ca995cf12793e">
+      <entity id="1" name="KHO_HANG" fq-name="MultiBranchRetailCore.dbo.KHO_HANG" x="40" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="2" name="TON_KHO" fq-name="MultiBranchRetailCore.dbo.TON_KHO" x="475" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="3" name="HANG_HOA" fq-name="MultiBranchRetailCore.dbo.HANG_HOA" x="910" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="4" name="CHI_TIET_PHIEU_NHAP" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_PHIEU_NHAP" x="40" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="5" name="BIEN_DONG_KHO" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO" x="475" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="6" name="CHI_TIET_PHIEU_XUAT" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_PHIEU_XUAT" x="910" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="7" name="CHI_TIET_CHUYEN_KHO" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_CHUYEN_KHO" x="40" y="790" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="8" name="CHI_TIET_HOA_DON" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_HOA_DON" x="910" y="790" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+    </data-source>
+  </entities>
+  <notes>
+    <note id="100" x="1340" y="50" w="560" h="348">Tồn kho và nguồn biến động • dbo
+UQ = UNIQUE • UX* = UNIQUE có lọc
+UQ KHO_HANG (MaChiNhanh)
+TON_KHO • PK (MaKho, MaHangHoa)
+UX* BIEN_DONG_KHO (MaChiTietHoaDon)
+UX* BIEN_DONG_KHO (MaChiTietChuyen,LoaiBienDong)
+UX* BIEN_DONG_KHO (MaChiTietNhap)
+UX* BIEN_DONG_KHO (MaChiTietXuat)
+UQ CHI_TIET_PHIEU_XUAT (MaPhieuXuat,MaHangHoa)
+UQ CHI_TIET_CHUYEN_KHO (MaPhieuChuyen,MaHangHoa)
+UQ CHI_TIET_HOA_DON (MaHoaDon,MaHangHoa)</note>
+  </notes>
+  <relations>
+    <relation name="FK_BDK_BAN" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_BAN" type="fk" pk-ref="8" fk-ref="5" />
+    <relation name="FK_BDK_CHUYEN" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_CHUYEN" type="fk" pk-ref="7" fk-ref="5" />
+    <relation name="FK_BDK_NHAP" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_NHAP" type="fk" pk-ref="4" fk-ref="5" />
+    <relation name="FK_BDK_TONKHO" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_TONKHO" type="fk" pk-ref="2" fk-ref="5" />
+    <relation name="FK_BDK_XUAT" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_XUAT" type="fk" pk-ref="6" fk-ref="5" />
+    <relation name="FK_CTCK_HANGHOA" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_CHUYEN_KHO.FK_CTCK_HANGHOA" type="fk" pk-ref="3" fk-ref="7" />
+    <relation name="FK_CTHD_HANGHOA" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_HOA_DON.FK_CTHD_HANGHOA" type="fk" pk-ref="3" fk-ref="8" />
+    <relation name="FK_CTPN_HANGHOA" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_PHIEU_NHAP.FK_CTPN_HANGHOA" type="fk" pk-ref="3" fk-ref="4" />
+    <relation name="FK_CTPX_HANGHOA" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_PHIEU_XUAT.FK_CTPX_HANGHOA" type="fk" pk-ref="3" fk-ref="6" />
+    <relation name="FK_TKHO_HANGHOA" fq-name="MultiBranchRetailCore.dbo.TON_KHO.FK_TKHO_HANGHOA" type="fk" pk-ref="3" fk-ref="2" />
+    <relation name="FK_TKHO_KHO" fq-name="MultiBranchRetailCore.dbo.TON_KHO.FK_TKHO_KHO" type="fk" pk-ref="1" fk-ref="2" />
+  </relations>
+</diagram>

@@ -1,0 +1,3 @@
+-- Chạy trong giao dịch của migrate.psql để cài đồng thời định nghĩa và quyền.
+\ir ../views/001_reporting_views.sql
+\ir ../functions/001_business_functions.sql

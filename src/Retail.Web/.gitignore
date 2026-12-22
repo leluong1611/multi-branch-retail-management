@@ -1,0 +1,25 @@
+# Local configuration and storage
+.env
+.env.*
+!.env.example
+.retail-local/
+*.env
+*.bak
+*.mdf
+*.ndf
+*.ldf
+*.pfx
+*.key
+*.pem
+*.zip
+**/bin/
+**/obj/
+**/TestResults/
+*.trx
+*.log
+**/__pycache__/
+# Regenerable artifacts and local evidence bundles
+/docs/*.txt
+/docs/benchmark-audit/
+/docs/report-evidence/
+/docs/final-review/

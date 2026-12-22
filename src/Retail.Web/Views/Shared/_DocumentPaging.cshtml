@@ -1,0 +1,21 @@
+﻿@model int
+@{
+    var page = int.TryParse(Context.Request.Query["page"], out var current) ? Math.Clamp(current, 1, 10000) : 1;
+    var search = Context.Request.Query["search"].ToString();
+    var from = Context.Request.Query["from"].ToString();
+    var to = Context.Request.Query["to"].ToString();
+}
+@if (Model == 0)
+{
+    <p>Không có chứng từ phù hợp.</p>
+}
+<nav aria-label="Phân trang" class="d-flex gap-2">
+    @if (page > 1)
+    {
+        <a class="btn btn-outline-secondary" asp-route-page="@(page - 1)" asp-route-search="@search" asp-route-from="@from" asp-route-to="@to">Trang trước</a>
+    }
+    @if (Model > 25 && page < 10000)
+    {
+        <a class="btn btn-outline-secondary" asp-route-page="@(page + 1)" asp-route-search="@search" asp-route-from="@from" asp-route-to="@to">Trang sau</a>
+    }
+</nav>

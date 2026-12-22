@@ -1,0 +1,378 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="2370" viewBox="0 0 2480 2370"><title>Bán hàng và tích điểm · DT02</title><rect width="100%" height="100%" fill="#F1F5F9"/>
+<rect x="0" y="0" width="2480" height="184" rx="0" fill="#142D45"/>
+<text x="62" y="46.480000000000004" font-size="22" font-weight="700" text-anchor="start" fill="#89DACA" font-family="Segoe UI,Arial,sans-serif">RETAIL CORE     /     DT02      •      SQL SERVER 2022      /      dbo      •      021</text>
+<text x="60" y="119.34" font-size="51" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">Bán hàng và tích điểm</text>
+<text x="2415" y="106.9" font-size="35" font-weight="700" text-anchor="end" fill="#B6D5EB" font-family="Segoe UI,Arial,sans-serif">05   /   06</text>
+<text x="64" y="162.82" font-size="23" font-weight="400" text-anchor="start" fill="#D6E6F1" font-family="Segoe UI,Arial,sans-serif">Hóa đơn có tối đa một thanh toán và một lần tích điểm. Khách lẻ có thể không gắn mã thành viên.</text>
+<rect x="144" y="310" width="600" height="280" rx="12" fill="#DDE6EF"/>
+<rect x="140" y="304" width="600" height="280" rx="12" fill="#116B79"/>
+<rect x="142" y="362" width="596" height="220" rx="9" fill="#FFFFFF"/>
+<rect x="142" y="360" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="158" y="340.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">CHI_NHANH</text>
+<text x="724" y="337.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="155" y="391.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="277" y="392.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaChiNhanh</text>
+<text x="531" y="391.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="721" y="390.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="143" y="406" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="155" y="431.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="432.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TenChiNhanh</text>
+<text x="531" y="431.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(150)</text>
+<text x="721" y="430.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="155" y="471.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="472.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">DiaChi</text>
+<text x="531" y="471.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(255)</text>
+<text x="721" y="470.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="143" y="486" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="155" y="511.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="512.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SoDienThoai</text>
+<text x="531" y="511.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="721" y="510.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="155" y="551.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="552.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TrangThai</text>
+<text x="531" y="551.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">bit</text>
+<text x="721" y="550.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="944" y="310" width="600" height="360" rx="12" fill="#DDE6EF"/>
+<rect x="940" y="304" width="600" height="360" rx="12" fill="#116B79"/>
+<rect x="942" y="362" width="596" height="300" rx="9" fill="#FFFFFF"/>
+<rect x="942" y="360" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="958" y="340.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">TAI_KHOAN</text>
+<text x="1524" y="337.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="955" y="391.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="1077" y="392.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaNhanVien</text>
+<text x="1331" y="391.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="390.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="406" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="431.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="432.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">HoTen</text>
+<text x="1331" y="431.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(150)</text>
+<text x="1521" y="430.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="955" y="471.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">UQ</text>
+<text x="1077" y="472.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TenDangNhap</text>
+<text x="1331" y="471.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(100)</text>
+<text x="1521" y="470.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="486" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="511.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="512.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MatKhauHash</text>
+<text x="1331" y="511.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(255)</text>
+<text x="1521" y="510.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="955" y="551.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="1077" y="552.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaVaiTro</text>
+<text x="1331" y="551.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="550.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="566" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="591.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="1077" y="592.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaChiNhanh</text>
+<text x="1331" y="591.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="590.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NULL</text>
+<text x="955" y="631.12" font-size="18" font-weight="700" text-anchor="start" fill="#116B79" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="632.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TrangThai</text>
+<text x="1331" y="631.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">bit</text>
+<text x="1521" y="630.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="144" y="950" width="600" height="280" rx="12" fill="#DDE6EF"/>
+<rect x="140" y="944" width="600" height="280" rx="12" fill="#AA405E"/>
+<rect x="142" y="1002" width="596" height="220" rx="9" fill="#FFFFFF"/>
+<rect x="142" y="1000" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="158" y="980.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">KHACH_HANG</text>
+<text x="724" y="977.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="155" y="1031.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="277" y="1032.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaKhachHang</text>
+<text x="531" y="1031.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="721" y="1030.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="143" y="1046" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="155" y="1071.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="1072.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">HoTen</text>
+<text x="531" y="1071.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(150)</text>
+<text x="721" y="1070.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="155" y="1111.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">UQ</text>
+<text x="277" y="1112.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SoDienThoai</text>
+<text x="531" y="1111.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="721" y="1110.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="143" y="1126" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="155" y="1151.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="1152.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">NgayDangKy</text>
+<text x="531" y="1151.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">date</text>
+<text x="721" y="1150.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="155" y="1191.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="1192.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SoDiemHienCo</text>
+<text x="531" y="1191.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">int</text>
+<text x="721" y="1190.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="944" y="950" width="600" height="360" rx="12" fill="#DDE6EF"/>
+<rect x="940" y="944" width="600" height="360" rx="12" fill="#AA405E"/>
+<rect x="942" y="1002" width="596" height="300" rx="9" fill="#FFFFFF"/>
+<rect x="942" y="1000" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="958" y="980.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">HOA_DON</text>
+<text x="1524" y="977.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="955" y="1031.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="1077" y="1032.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaHoaDon</text>
+<text x="1331" y="1031.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="1030.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="1046" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="1071.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="1077" y="1072.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaChiNhanh</text>
+<text x="1331" y="1071.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="1070.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="955" y="1111.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="1077" y="1112.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaNhanVien</text>
+<text x="1331" y="1111.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="1110.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="1126" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="1151.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="1077" y="1152.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaKhachHang</text>
+<text x="1331" y="1151.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="1150.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NULL</text>
+<text x="955" y="1191.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="1192.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">ThoiGianLap</text>
+<text x="1331" y="1191.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">datetimeoffset(7)</text>
+<text x="1521" y="1190.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="1206" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="1231.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="1232.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">ThoiGianHoanTat</text>
+<text x="1331" y="1231.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">datetimeoffset(7)</text>
+<text x="1521" y="1230.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NULL</text>
+<text x="955" y="1271.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="1272.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TrangThai</text>
+<text x="1331" y="1271.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(20)</text>
+<text x="1521" y="1270.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1744" y="950" width="600" height="280" rx="12" fill="#DDE6EF"/>
+<rect x="1740" y="944" width="600" height="280" rx="12" fill="#AA405E"/>
+<rect x="1742" y="1002" width="596" height="220" rx="9" fill="#FFFFFF"/>
+<rect x="1742" y="1000" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="1758" y="980.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">CHI_TIET_HOA_DON</text>
+<text x="2324" y="977.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1755" y="1031.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="1877" y="1032.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaChiTietHoaDon</text>
+<text x="2131" y="1031.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">bigint</text>
+<text x="2321" y="1030.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="1046" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="1071.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">UQ1 FK</text>
+<text x="1877" y="1072.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaHoaDon</text>
+<text x="2131" y="1071.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="2321" y="1070.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="1755" y="1111.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">UQ2 FK</text>
+<text x="1877" y="1112.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaHangHoa</text>
+<text x="2131" y="1111.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="2321" y="1110.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="1126" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="1151.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1152.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SoLuongBan</text>
+<text x="2131" y="1151.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">int</text>
+<text x="2321" y="1150.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="1755" y="1191.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1192.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">DonGiaBan</text>
+<text x="2131" y="1191.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">decimal(18,0)</text>
+<text x="2321" y="1190.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="144" y="1590" width="600" height="280" rx="12" fill="#DDE6EF"/>
+<rect x="140" y="1584" width="600" height="280" rx="12" fill="#AA405E"/>
+<rect x="142" y="1642" width="596" height="220" rx="9" fill="#FFFFFF"/>
+<rect x="142" y="1640" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="158" y="1620.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">LICH_SU_DIEM</text>
+<text x="724" y="1617.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="155" y="1671.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="277" y="1672.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaLichSuDiem</text>
+<text x="531" y="1671.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">bigint</text>
+<text x="721" y="1670.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="143" y="1686" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="155" y="1711.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="277" y="1712.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaKhachHang</text>
+<text x="531" y="1711.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="721" y="1710.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="155" y="1751.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">UQ FK</text>
+<text x="277" y="1752.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaHoaDon</text>
+<text x="531" y="1751.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="721" y="1750.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="143" y="1766" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="155" y="1791.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="1792.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SoDiemThayDoi</text>
+<text x="531" y="1791.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">int</text>
+<text x="721" y="1790.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="155" y="1831.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="277" y="1832.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">ThoiGianBienDong</text>
+<text x="531" y="1831.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">datetimeoffset(7)</text>
+<text x="721" y="1830.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="944" y="1590" width="600" height="280" rx="12" fill="#DDE6EF"/>
+<rect x="940" y="1584" width="600" height="280" rx="12" fill="#AA405E"/>
+<rect x="942" y="1642" width="596" height="220" rx="9" fill="#FFFFFF"/>
+<rect x="942" y="1640" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="958" y="1620.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">THANH_TOAN</text>
+<text x="1524" y="1617.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="955" y="1671.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="1077" y="1672.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaThanhToan</text>
+<text x="1331" y="1671.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">bigint</text>
+<text x="1521" y="1670.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="943" y="1686" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="1711.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">UQ FK</text>
+<text x="1077" y="1712.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaHoaDon</text>
+<text x="1331" y="1711.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="1521" y="1710.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="955" y="1751.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="1752.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">PhuongThucThanhToan</text>
+<text x="1331" y="1751.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(20)</text>
+<text x="1521" y="1750.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NULL</text>
+<rect x="943" y="1766" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="955" y="1791.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="1792.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SoTienThanhToan</text>
+<text x="1331" y="1791.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">decimal(18,0)</text>
+<text x="1521" y="1790.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="955" y="1831.12" font-size="18" font-weight="700" text-anchor="start" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1077" y="1832.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">ThoiGianThanhToan</text>
+<text x="1331" y="1831.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">datetimeoffset(7)</text>
+<text x="1521" y="1830.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1744" y="1590" width="600" height="480" rx="12" fill="#DDE6EF"/>
+<rect x="1740" y="1584" width="600" height="480" rx="12" fill="#3659A0"/>
+<rect x="1742" y="1642" width="596" height="420" rx="9" fill="#FFFFFF"/>
+<rect x="1742" y="1640" width="596" height="20" rx="0" fill="#FFFFFF"/>
+<text x="1758" y="1620.5" font-size="25" font-weight="700" text-anchor="start" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif">HANG_HOA</text>
+<text x="2324" y="1617.78" font-size="17" font-weight="700" text-anchor="end" fill="#ECF8FF" font-family="Segoe UI,Arial,sans-serif">TEMPORAL</text>
+<text x="1755" y="1671.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="1877" y="1672.48" font-size="22" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaHangHoa</text>
+<text x="2131" y="1671.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="2321" y="1670.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="1686" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="1711.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1712.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TenHangHoa</text>
+<text x="2131" y="1711.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(200)</text>
+<text x="2321" y="1710.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="1755" y="1751.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="1877" y="1752.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaDanhMuc</text>
+<text x="2131" y="1751.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(32)</text>
+<text x="2321" y="1750.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="1766" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="1791.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1792.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">DonViTinh</text>
+<text x="2131" y="1791.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">nvarchar(50)</text>
+<text x="2321" y="1790.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="1755" y="1831.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1832.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">GiaBan</text>
+<text x="2131" y="1831.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">decimal(18,0)</text>
+<text x="2321" y="1830.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="1846" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="1871.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1872.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">LoaiQuanLyHSD</text>
+<text x="2131" y="1871.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(20)</text>
+<text x="2321" y="1870.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<text x="1755" y="1911.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1912.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">TrangThai</text>
+<text x="2131" y="1911.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">bit</text>
+<text x="2321" y="1910.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="1926" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="1951.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1952.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">MaVach</text>
+<text x="2131" y="1951.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">varchar(64)</text>
+<text x="2321" y="1950.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NULL</text>
+<text x="1755" y="1991.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="1992.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SysStartTime</text>
+<text x="2131" y="1991.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">datetime2(7)</text>
+<text x="2321" y="1990.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<rect x="1743" y="2006" width="594" height="39" rx="0" fill="#F1F6FA"/>
+<text x="1755" y="2031.12" font-size="18" font-weight="700" text-anchor="start" fill="#3659A0" font-family="Segoe UI,Arial,sans-serif"></text>
+<text x="1877" y="2032.48" font-size="22" font-weight="400" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">SysEndTime</text>
+<text x="2131" y="2031.46" font-size="19" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">datetime2(7)</text>
+<text x="2321" y="2030.44" font-size="16" font-weight="700" text-anchor="end" fill="#496078" font-family="Segoe UI,Arial,sans-serif">NN</text>
+<polyline points="1780,1224 1780,1584" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="1780,1224 1780,1584" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="980,944 980,664" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="980,944 980,664" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="180,1584 180,1224" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="180,1584 180,1224" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="980,1584 980,1304" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="980,1584 980,1304" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="1740,984 1540,984" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="1740,984 1540,984" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="940,1004 740,1004" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="940,1004 740,1004" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="940,344 740,344" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="940,344 740,344" stroke="#116B79" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="1040,944 1040,744 700,744 700,584" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="1040,944 1040,744 700,744 700,584" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="740,1624 840,1624 840,1244 940,1244" stroke="#F1F5F9" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<polyline points="740,1624 840,1624 840,1244 940,1244" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="1790.0,1224.0 1780.0,1242.0 1770.0,1224.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="1780.0" cy="1252.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="1780.0" cy="1280.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="1780.0" y="1285.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">10</text>
+<polyline points="1771.0,1574.0 1789.0,1574.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="1771.0,1560.0 1789.0,1560.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="1780.0" cy="1528.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="1780.0" y="1533.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">10</text>
+<polyline points="970.0,944.0 980.0,926.0 990.0,944.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="980.0" cy="916.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="980.0" cy="888.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="980.0" y="893.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">20</text>
+<polyline points="989.0,674.0 971.0,674.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="989.0,688.0 971.0,688.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="980.0" cy="720.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="980.0" y="725.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">20</text>
+<polyline points="170.0,1584.0 180.0,1566.0 190.0,1584.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="180.0" cy="1556.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="180.0" cy="1528.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="180.0" y="1533.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">23</text>
+<polyline points="189.0,1234.0 171.0,1234.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="189.0,1248.0 171.0,1248.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="180.0" cy="1280.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="180.0" y="1285.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">23</text>
+<polyline points="971.0,1574.0 989.0,1574.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="980.0" cy="1556.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="980.0" cy="1528.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="980.0" y="1533.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">37</text>
+<polyline points="989.0,1314.0 971.0,1314.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="989.0,1328.0 971.0,1328.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="980.0" cy="1360.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="980.0" y="1365.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">37</text>
+<polyline points="1740.0,994.0 1722.0,984.0 1740.0,974.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="1712.0" cy="984.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="1684.0" cy="984.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="1684.0" y="989.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">11</text>
+<polyline points="1550.0,975.0 1550.0,993.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="1564.0,975.0 1564.0,993.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="1596.0" cy="984.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="1596.0" y="989.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">11</text>
+<polyline points="940.0,1014.0 922.0,1004.0 940.0,994.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="912.0" cy="1004.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="884.0" cy="1004.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="884.0" y="1009.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">19</text>
+<polyline points="750.0,995.0 750.0,1013.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="768.0" cy="1004.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="796.0" cy="1004.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="796.0" y="1009.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">19</text>
+<polyline points="940.0,354.0 922.0,344.0 940.0,334.0" stroke="#116B79" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="912.0" cy="344.0" r="7" fill="#FFFFFF" stroke="#116B79" stroke-width="2"/>
+<circle cx="884.0" cy="344.0" r="16" fill="#FFFFFF" stroke="#116B79" stroke-width="2"/>
+<text x="884.0" y="349.44" font-size="16" font-weight="700" text-anchor="middle" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">35</text>
+<polyline points="750.0,335.0 750.0,353.0" stroke="#116B79" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="768.0" cy="344.0" r="7" fill="#FFFFFF" stroke="#116B79" stroke-width="2"/>
+<circle cx="796.0" cy="344.0" r="16" fill="#FFFFFF" stroke="#116B79" stroke-width="2"/>
+<text x="796.0" y="349.44" font-size="16" font-weight="700" text-anchor="middle" fill="#116B79" font-family="Segoe UI,Arial,sans-serif">35</text>
+<polyline points="1030.0,944.0 1040.0,926.0 1050.0,944.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="1040.0" cy="916.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="1040.0" cy="888.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="1040.0" y="893.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">18</text>
+<polyline points="709.0,594.0 691.0,594.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="709.0,608.0 691.0,608.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="700.0" cy="640.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="700.0" y="645.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">18</text>
+<polyline points="750.0,1615.0 750.0,1633.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="768.0" cy="1624.0" r="7" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<circle cx="796.0" cy="1624.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="796.0" y="1629.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">22</text>
+<polyline points="930.0,1253.0 930.0,1235.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="916.0,1253.0 916.0,1235.0" stroke="#AA405E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="884.0" cy="1244.0" r="16" fill="#FFFFFF" stroke="#AA405E" stroke-width="2"/>
+<text x="884.0" y="1249.44" font-size="16" font-weight="700" text-anchor="middle" fill="#AA405E" font-family="Segoe UI,Arial,sans-serif">22</text>
+<rect x="0" y="2224" width="2480" height="146" rx="0" fill="#FFFFFF"/>
+<polyline points="60,2262 119,2262" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="70.0,2253.0 70.0,2271.0" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="84.0,2253.0 84.0,2271.0" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="135" y="2268.8" font-size="20" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">1 bắt buộc</text>
+<polyline points="325,2262 384,2262" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="335.0,2253.0 335.0,2271.0" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="353.0" cy="2262.0" r="7" fill="#FFFFFF" stroke="#142D45" stroke-width="2"/>
+<text x="400" y="2268.8" font-size="20" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">0 hoặc 1</text>
+<polyline points="590,2262 649,2262" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<polyline points="590.0,2252.0 608.0,2262.0 590.0,2272.0" stroke="#142D45" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<circle cx="618.0" cy="2262.0" r="7" fill="#FFFFFF" stroke="#142D45" stroke-width="2"/>
+<text x="665" y="2268.8" font-size="20" font-weight="700" text-anchor="start" fill="#142D45" font-family="Segoe UI,Arial,sans-serif">0 đến nhiều</text>
+<text x="890" y="2268.8" font-size="20" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">Số trên đường = mã FK trong danh mục   •   02 có tối đa 2 biến động chuyển</text>
+<text x="60" y="2319.14" font-size="21" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">PK = khóa chính    /    FK = khóa ngoại    /    UQ = UNIQUE    /    1, 2 = thứ tự trong khóa ghép    /    UX* = duy nhất có lọc    /    NN = NOT NULL</text>
+<text x="60" y="2352.12" font-size="18" font-weight="400" text-anchor="start" fill="#496078" font-family="Segoe UI,Arial,sans-serif">Dấu chân quạ nằm ở phía nhiều. Bảng lịch sử không có khóa ngoại vật lý về bảng hiện hành. Chỉ vẽ FK có cả hai đầu trong hình.</text>
+</svg>

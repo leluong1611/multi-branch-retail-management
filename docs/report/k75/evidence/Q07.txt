@@ -1,0 +1,10 @@
+DM01 Thực phẩm NULL 0 /DM01/
+DM05 Đồ uống NULL 0 /DM05/
+DM08 Hàng tiêu dùng NULL 0 /DM08/
+DM09 Chăm sóc cá nhân DM08 1 /DM08/DM09/
+DM10 Đồ dùng gia đình DM08 1 /DM08/DM10/
+DM06 Nước giải khát DM05 1 /DM05/DM06/
+DM07 Sữa và sản phẩm từ sữa DM05 1 /DM05/DM07/
+DM02 Mì và thực phẩm khô DM01 1 /DM01/DM02/
+DM03 Bánh kẹo DM01 1 /DM01/DM03/
+DM04 Thực phẩm đóng hộp DM01 1 /DM01/DM04/

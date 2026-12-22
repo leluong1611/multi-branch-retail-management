@@ -1,0 +1,2 @@
+\ir ../procedures/008_sale_compensation.sql
+\ir ../triggers/003_sale_compensation_protection.sql

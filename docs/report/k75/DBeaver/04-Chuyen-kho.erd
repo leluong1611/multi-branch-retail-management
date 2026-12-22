@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram version="1" name="04-Chuyen-kho" time="20261216100000">
+  <entities>
+    <data-source id="microsoft-1a2640ec1e9-622ca995cf12793e">
+      <entity id="1" name="KHO_HANG" fq-name="MultiBranchRetailCore.dbo.KHO_HANG" x="40" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="2" name="PHIEU_CHUYEN_KHO" fq-name="MultiBranchRetailCore.dbo.PHIEU_CHUYEN_KHO" x="475" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="3" name="TAI_KHOAN" fq-name="MultiBranchRetailCore.dbo.TAI_KHOAN" x="910" y="50" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="4" name="TON_KHO" fq-name="MultiBranchRetailCore.dbo.TON_KHO" x="40" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="5" name="CHI_TIET_CHUYEN_KHO" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_CHUYEN_KHO" x="475" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="6" name="CHENH_LECH_CHUYEN_KHO" fq-name="MultiBranchRetailCore.dbo.CHENH_LECH_CHUYEN_KHO" x="910" y="420" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="7" name="HANG_HOA" fq-name="MultiBranchRetailCore.dbo.HANG_HOA" x="40" y="790" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+      <entity id="8" name="BIEN_DONG_KHO" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO" x="475" y="790" showAttrs="ALL">
+        <path name="dbo" />
+        <path name="MultiBranchRetailCore" />
+      </entity>
+    </data-source>
+  </entities>
+  <notes>
+    <note id="100" x="1340" y="50" w="560" h="348">Chuyển kho và chênh lệch • dbo
+UQ = UNIQUE • UX* = UNIQUE có lọc
+UQ KHO_HANG (MaChiNhanh)
+UQ TAI_KHOAN (TenDangNhap)
+TON_KHO • PK (MaKho, MaHangHoa)
+UQ CHI_TIET_CHUYEN_KHO (MaPhieuChuyen,MaHangHoa)
+UQ CHENH_LECH_CHUYEN_KHO (MaChiTietChuyen)
+UX* BIEN_DONG_KHO (MaChiTietHoaDon)
+UX* BIEN_DONG_KHO (MaChiTietChuyen,LoaiBienDong)
+UX* BIEN_DONG_KHO (MaChiTietNhap)
+UX* BIEN_DONG_KHO (MaChiTietXuat)</note>
+  </notes>
+  <relations>
+    <relation name="FK_BDK_CHUYEN" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_CHUYEN" type="fk" pk-ref="5" fk-ref="8" />
+    <relation name="FK_BDK_TONKHO" fq-name="MultiBranchRetailCore.dbo.BIEN_DONG_KHO.FK_BDK_TONKHO" type="fk" pk-ref="4" fk-ref="8" />
+    <relation name="FK_CLCK_CHITIET" fq-name="MultiBranchRetailCore.dbo.CHENH_LECH_CHUYEN_KHO.FK_CLCK_CHITIET" type="fk" pk-ref="5" fk-ref="6" />
+    <relation name="FK_CLCK_NHANVIEN" fq-name="MultiBranchRetailCore.dbo.CHENH_LECH_CHUYEN_KHO.FK_CLCK_NHANVIEN" type="fk" pk-ref="3" fk-ref="6" />
+    <relation name="FK_CTCK_HANGHOA" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_CHUYEN_KHO.FK_CTCK_HANGHOA" type="fk" pk-ref="7" fk-ref="5" />
+    <relation name="FK_CTCK_PHIEUCHUYEN" fq-name="MultiBranchRetailCore.dbo.CHI_TIET_CHUYEN_KHO.FK_CTCK_PHIEUCHUYEN" type="fk" pk-ref="2" fk-ref="5" />
+    <relation name="FK_PCK_KHODICH" fq-name="MultiBranchRetailCore.dbo.PHIEU_CHUYEN_KHO.FK_PCK_KHODICH" type="fk" pk-ref="1" fk-ref="2" />
+    <relation name="FK_PCK_KHONGUON" fq-name="MultiBranchRetailCore.dbo.PHIEU_CHUYEN_KHO.FK_PCK_KHONGUON" type="fk" pk-ref="1" fk-ref="2" />
+    <relation name="FK_PCK_NVLAP" fq-name="MultiBranchRetailCore.dbo.PHIEU_CHUYEN_KHO.FK_PCK_NVLAP" type="fk" pk-ref="3" fk-ref="2" />
+    <relation name="FK_PCK_NVNHAN" fq-name="MultiBranchRetailCore.dbo.PHIEU_CHUYEN_KHO.FK_PCK_NVNHAN" type="fk" pk-ref="3" fk-ref="2" />
+    <relation name="FK_PCK_NVXUAT" fq-name="MultiBranchRetailCore.dbo.PHIEU_CHUYEN_KHO.FK_PCK_NVXUAT" type="fk" pk-ref="3" fk-ref="2" />
+    <relation name="FK_TKHO_HANGHOA" fq-name="MultiBranchRetailCore.dbo.TON_KHO.FK_TKHO_HANGHOA" type="fk" pk-ref="7" fk-ref="4" />
+    <relation name="FK_TKHO_KHO" fq-name="MultiBranchRetailCore.dbo.TON_KHO.FK_TKHO_KHO" type="fk" pk-ref="1" fk-ref="4" />
+  </relations>
+</diagram>
