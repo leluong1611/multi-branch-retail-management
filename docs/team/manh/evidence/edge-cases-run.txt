@@ -1,0 +1,53 @@
+﻿Server=DESKTOP-IURRM77\SQLEXPRESS | DB=RetailCore_ManhTest_021 | SQL=16.0.1000.6 (Express Edition (64-bit)) | Tables=23 | Cols=144 | fn_TongTienHoaDon_is_inlineable=True | Date=2026-12-23 22:23:31 +07:00
+INDEX BIEN_DONG_KHO.IX_BDK_KHO_HH_TIME | KEY=(MaKho,MaHangHoa,ThoiGianBienDong) | INCLUDE=(LoaiBienDong,SoLuongBienDong)
+INDEX CHI_TIET_HOA_DON.IX_CTHD_HH | KEY=(MaHangHoa) | INCLUDE=(MaHoaDon,SoLuongBan,DonGiaBan)
+INDEX HOA_DON.IX_HD_CN_TIME | KEY=(MaChiNhanh,ThoiGianHoanTat) | INCLUDE=(MaHoaDon,TrangThai,MaKhachHang)
+INDEX PHIEU_CHUYEN_KHO.IX_PCK_DICH_STATUS | KEY=(MaKhoDich,TrangThai) | INCLUDE=(MaKhoNguon,ThoiGianXuat)
+INDEX PHIEU_NHAP.IX_PN_KHO_TIME | KEY=(MaKho,ThoiGianXacNhan) | INCLUDE=(MaNhaCungCap,TrangThai)
+=== BẮT ĐẦU KIỂM TRA TRƯỜNG HỢP BIÊN CORE 021 ===
+Warning: Null value is eliminated by an aggregate or other SET operation.
+PASS TC01 Q03: ON giữ đúng hàng chỉ có hóa đơn NHAP (1), WHERE làm mất dòng (0).
+Warning: Null value is eliminated by an aggregate or other SET operation.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+PASS TC02 Q04: GROUP BY cũ gộp còn 1 dòng; Q04 hiện tại tách đúng A=15000, B=30000; INNER JOIN ẩn C=0.
+PASS TC03 Q06: Đồng giá trả 0; hàng ngừng bán (50000) kéo TB=30000 và tự xuất hiện trong kết quả.
+PASS TC04 Q07 (phát hiện hạn chế thật): mã 'TCA/TCB' bị lọc nhầm bởi CHARINDEX và chu trình mồ côi CYC1<->CYC2 bị bỏ sót.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+PASS TC05 Q08: Đồng hạng (5,5,2) cho DENSE_RANK=2 khác RANK=3.
+PASS TC06 Q09: NOT EXISTS trả đúng 1 khi có khách lẻ NULL; NOT IN bị bẫy NULL trả 0.
+PASS TC07 Q10: Có chốt EXISTS trả 0; bỏ chốt bị chân lý rỗng trả nhầm 100 mặt hàng.
+PASS TC08 Q15/fn_TongTienHoaDon: Hóa đơn rỗng và mã không tồn tại đều trả 0 (không NULL).
+PASS TC09 Q16/fn_GiaTaiThoiDiem: Giá tại mốc UTC=12000, giá mới=13000, số phiên bản=2.
+PASS TC10 vw_DoanhThuNgay: 2026-06-15 18:30 UTC được quy đúng sang ngày VN 2026-06-16.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+PASS TC11 Q18: Tồn 0 không báo giả; tồn 5 thiếu biến động bị phát hiện (1 dòng lệch).
+Warning: Null value is eliminated by an aggregate or other SET operation.
+PASS TC12 Q19 (điểm mù thật): Q19 bắt được DRFT=1 nhưng bỏ sót hóa đơn 25k INSERT thẳng HOAN_TAT (0=0); truy vấn đề xuất bắt được 1.
+PASS TC13 Q20: Hóa đơn 0 đồng được gom vào nhóm PhuongThucThanhToan IS NULL.
+PASS TC14 Views & Perms: vw_DanhMucCongKhai lọc hàng ngừng KD; db_readonly chỉ đọc view công khai; db_app không đọc trực tiếp HOA_DON.
+PASS TC15 Indexes: Đủ 5/5 nonclustered index của migration 009.
+=== TỔNG KẾT: PASS=15 | FAIL=0 ===
+SMOKE Q01: OK (rows=500)
+SMOKE Q02: OK (rows=0)
+Warning: Null value is eliminated by an aggregate or other SET operation.
+SMOKE Q03: OK (rows=100)
+SMOKE Q04: OK (rows=0)
+SMOKE Q05: OK (rows=0)
+SMOKE Q06: OK (rows=41)
+SMOKE Q07: OK (rows=10)
+SMOKE Q08: OK (rows=0)
+SMOKE Q09: OK (rows=500)
+SMOKE Q10: OK (rows=0)
+SMOKE Q11: OK (rows=0)
+SMOKE Q12: OK (rows=0)
+SMOKE Q13: OK (rows=0)
+SMOKE Q14: OK (rows=0)
+SMOKE Q15: OK (rows=0)
+SMOKE Q16: OK (rows=1)
+SMOKE Q17: OK (rows=0)
+Warning: Null value is eliminated by an aggregate or other SET operation.
+SMOKE Q18: OK (rows=0)
+Warning: Null value is eliminated by an aggregate or other SET operation.
+SMOKE Q19: OK (rows=0)
+SMOKE Q20: OK (rows=0)
+SMOKE Q01-Q20 result sets executed: 20
