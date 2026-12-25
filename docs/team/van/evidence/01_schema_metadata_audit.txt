@@ -1,0 +1,92 @@
+﻿DatabaseName ServerName ProductVersion Edition MajorVersion VersionNote CheckedAt
+------------ ---------- -------------- ------- ------------ ----------- ---------
+RetailCore021_VanTest DESKTOP-Q8PACFL\SQLEXPRESS01 15.0.2000.5 Express Edition (64-bit) 15 WARN (Khong phai SQL Server 2022; ghi nhan phien ban thuc te khi bao cao) 2026-12-25 13:58:09.6664307 +07:00
+CheckName ExpectedVal ActualVal Status Note
+--------- ----------- --------- ------ ----
+Tables (dbo, is_ms_shipped=0) 24 24 PASS 21 nghiep vu + 1 audit + 1 temporal history + 1 WebComposeMigration
+Columns (all 24 tables) 146 146 PASS ERD gom 144 cot (bo WebComposeMigration 2 cot)
+Primary Keys (PK) 23 23 PASS HANG_HOA_HISTORY khong co PK; ERD co 22 PK
+Foreign Keys (constraints) 39 39 PASS Dem theo rang buoc sys.foreign_keys
+Foreign Key Columns 40 40 PASS FK_BDK_TONKHO gom 2 cot (MaKho, MaHangHoa)
+Composite Foreign Keys 1 1 PASS Chi FK_BDK_TONKHO
+Unique Constraints (UQ) 10 10 PASS Rang buoc UNIQUE toan bang (khong tinh UX loc)
+Filtered Unique Indexes (UX) 4 4 PASS UX_BDK_BAN/CHUYEN/NHAP/XUAT
+CHECK Constraints 37 37 PASS 021 da bo CK_LSD_LOAI
+DEFAULT Constraints 22 22 PASS 021 da bo DEFAULT cua LoaiBienDong
+Triggers (table DML) 2 2 PASS trg_HoaDon_TichDiem, trg_HangHoa_Audit
+Migrations in WebComposeMigration 19 19 PASS 001..010, 013..021
+LICH_SU_DIEM.LoaiBienDong exists 0 0 PASS 021 da loai bo cot hang LoaiBienDong
+TableName Category ExpectedCols ActualCols ExpectedHasPK ActualHasPK Status
+--------- -------- ------------ ---------- ------------- ----------- ------
+BIEN_DONG_KHO Nghiep vu (so kho) 10 10 1 1 PASS
+CHENH_LECH_CHUYEN_KHO Nghiep vu 8 8 1 1 PASS
+CHI_NHANH Nghiep vu 5 5 1 1 PASS
+CHI_TIET_CHUYEN_KHO Nghiep vu 6 6 1 1 PASS
+CHI_TIET_HOA_DON Nghiep vu 5 5 1 1 PASS
+CHI_TIET_PHIEU_NHAP Nghiep vu 5 5 1 1 PASS
+CHI_TIET_PHIEU_XUAT Nghiep vu 4 4 1 1 PASS
+DANH_MUC Nghiep vu 4 4 1 1 PASS
+HANG_HOA Nghiep vu (temporal) 10 10 1 1 PASS
+HANG_HOA_HISTORY Lich su temporal 10 10 0 0 PASS
+HOA_DON Nghiep vu 7 7 1 1 PASS
+KHACH_HANG Nghiep vu 5 5 1 1 PASS
+KHO_HANG Nghiep vu 4 4 1 1 PASS
+LICH_SU_DIEM Nghiep vu (so diem) 5 5 1 1 PASS
+NHA_CUNG_CAP Nghiep vu 5 5 1 1 PASS
+NHAT_KY_HE_THONG Ky thuat (audit) 9 9 1 1 PASS
+PHIEU_CHUYEN_KHO Nghiep vu 10 10 1 1 PASS
+PHIEU_NHAP Nghiep vu 7 7 1 1 PASS
+PHIEU_XUAT Nghiep vu 7 7 1 1 PASS
+TAI_KHOAN Nghiep vu 7 7 1 1 PASS
+THANH_TOAN Nghiep vu 5 5 1 1 PASS
+TON_KHO Nghiep vu (PK ghep) 3 3 1 1 PASS
+VAI_TRO Nghiep vu 3 3 1 1 PASS
+WebComposeMigration Ky thuat (trien khai) 2 2 1 1 PASS
+TableName column_id ColumnName PrevColumnId
+--------- --------- ---------- ------------
+LICH_SU_DIEM 1 MaLichSuDiem NULL
+LICH_SU_DIEM 2 MaKhachHang 1
+LICH_SU_DIEM 3 MaHoaDon 2
+LICH_SU_DIEM 5 SoDiemThayDoi 3
+LICH_SU_DIEM 6 ThoiGianBienDong 5
+KeyType TableName ConstraintName KeyColumns
+------- --------- -------------- ----------
+PK_COMPOSITE TON_KHO PK_TONKHO MaKho, MaHangHoa
+UQ_COMPOSITE CHI_TIET_CHUYEN_KHO UQ_CTCK_HANGHOA MaPhieuChuyen, MaHangHoa
+UQ_COMPOSITE CHI_TIET_HOA_DON UQ_CTHD_HANGHOA MaHoaDon, MaHangHoa
+UQ_COMPOSITE CHI_TIET_PHIEU_XUAT UQ_CTPX_HANGHOA MaPhieuXuat, MaHangHoa
+FILTERED_UX BIEN_DONG_KHO UX_BDK_BAN MaChiTietHoaDon WHERE ([MaChiTietHoaDon] IS NOT NULL)
+FILTERED_UX BIEN_DONG_KHO UX_BDK_CHUYEN MaChiTietChuyen, LoaiBienDong WHERE ([MaChiTietChuyen] IS NOT NULL)
+FILTERED_UX BIEN_DONG_KHO UX_BDK_NHAP MaChiTietNhap WHERE ([MaChiTietNhap] IS NOT NULL)
+FILTERED_UX BIEN_DONG_KHO UX_BDK_XUAT MaChiTietXuat WHERE ([MaChiTietXuat] IS NOT NULL)
+FK_COMPOSITE BIEN_DONG_KHO FK_BDK_TONKHO MaKho, MaHangHoa -> TON_KHO(MaKho, MaHangHoa)
+ObjectType TableName ObjectName is_disabled is_not_trusted ExtraInfo
+---------- --------- ---------- ----------- -------------- ---------
+Kind TableName ConstraintName
+---- --------- --------------
+AUTO_NAMED_DF BIEN_DONG_KHO DF__BIEN_DONG__ThoiG__3493CFA7
+AUTO_NAMED_DF CHENH_LECH_CHUYEN_KHO DF__CHENH_LEC__SoLuo__40F9A68C
+AUTO_NAMED_DF CHENH_LECH_CHUYEN_KHO DF__CHENH_LEC__Trang__41EDCAC5
+AUTO_NAMED_DF CHI_NHANH DF__CHI_NHANH__Trang__36B12243
+AUTO_NAMED_DF HANG_HOA DF__HANG_HOA__TrangT__47DBAE45
+AUTO_NAMED_DF HOA_DON DF__HOA_DON__ThoiGia__5EBF139D
+AUTO_NAMED_DF HOA_DON DF__HOA_DON__TrangTh__5FB337D6
+AUTO_NAMED_DF KHACH_HANG DF__KHACH_HAN__NgayD__3A81B327
+AUTO_NAMED_DF KHACH_HANG DF__KHACH_HAN__SoDie__3B75D760
+AUTO_NAMED_DF KHO_HANG DF__KHO_HANG__TrangT__4F7CD00D
+AUTO_NAMED_DF LICH_SU_DIEM DF__LICH_SU_D__ThoiG__693CA210
+AUTO_NAMED_DF NHAT_KY_HE_THONG DF__NHAT_KY_H__ThoiG__6FE99F9F
+AUTO_NAMED_DF PHIEU_CHUYEN_KHO DF__PHIEU_CHU__ThoiG__75A278F5
+AUTO_NAMED_DF PHIEU_CHUYEN_KHO DF__PHIEU_CHU__Trang__76969D2E
+AUTO_NAMED_DF PHIEU_NHAP DF__PHIEU_NHA__ThoiG__02FC7413
+AUTO_NAMED_DF PHIEU_NHAP DF__PHIEU_NHA__Trang__03F0984C
+AUTO_NAMED_DF PHIEU_XUAT DF__PHIEU_XUA__ThoiG__0B91BA14
+AUTO_NAMED_DF PHIEU_XUAT DF__PHIEU_XUA__Trang__0C85DE4D
+AUTO_NAMED_DF TAI_KHOAN DF__TAI_KHOAN__Trang__5441852A
+AUTO_NAMED_DF THANH_TOAN DF__THANH_TOA__ThoiG__151B244E
+AUTO_NAMED_DF TON_KHO DF__TON_KHO__SoLuong__59063A47
+AUTO_NAMED_DF WebComposeMigration DF__WebCompos__Appli__498EEC8D
+AUTO_NAMED_PK WebComposeMigration PK__WebCompo__737584F7091BF754
+collation_name ColumnCount
+-------------- -----------
+SQL_Latin1_General_CP1_CI_AS 90

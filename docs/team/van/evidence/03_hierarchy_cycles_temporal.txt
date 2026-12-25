@@ -1,0 +1,38 @@
+﻿CheckCode Status IssueCount Description
+--------- ------ ---------- -----------
+DM_SELF_REF PASS 0 Danh muc tu tro lam cha chinh no (CK_DANHMUC_CHA)
+CheckCode Status IssueCount Description
+--------- ------ ---------- -----------
+DM_ORPHAN_PARENT PASS 0 Danh muc co MaDanhMucCha khong ton tai
+CheckCode Status CyclePathsDetected Description
+--------- ------ ------------------ -----------
+DM_MULTI_CYCLE PASS 0 Chu trinh da cap trong DANH_MUC (sp_WebLuuDanhSach chan, nhung DML truc tiep co the tao ra)
+StartId Depth PathIds
+------- ----- -------
+ReachableNodes TotalNodes MaxDepth Status
+-------------- ---------- -------- ------
+10 10 1 PASS
+CheckCode Status IssueCount Description
+--------- ------ ---------- -----------
+PCK_SELF_TRANSFER PASS 0 Phieu chuyen co MaKhoNguon = MaKhoDich
+CheckCode Status ActiveCyclePaths Description
+--------- ------ ---------------- -----------
+PCK_ACTIVE_CYCLE PASS 0 Canh bao vong lap phieu chuyen dang mo (vi du A->B va B->A cung luc)
+CheckCode Status temporal_type_desc HistoryTable StartCol EndCol
+--------- ------ ------------------ ------------ -------- ------
+TEMP_CONFIG PASS SYSTEM_VERSIONED_TEMPORAL_TABLE HANG_HOA_HISTORY SysStartTime SysEndTime
+CheckCode Status MismatchedColumns Description
+--------- ------ ----------------- -----------
+TEMP_COL_PARITY PASS 0 So sanh cau truc cot giua HANG_HOA va HANG_HOA_HISTORY
+CheckCode Status KeyConstraints ForeignKeys Triggers
+--------- ------ -------------- ----------- --------
+TEMP_HIST_CONSTRAINTS PASS 0 0 0
+CheckCode Status IssueCount Description
+--------- ------ ---------- -----------
+TEMP_CURR_OPEN_END PASS 0 Ban hien hanh co SysEndTime <> 9999-12-31 23:59:59.9999999 hoac SysStartTime > SysEndTime
+TEMP_HIST_INVALID_RANGE PASS 0 Ban lich su co SysEndTime = MAX hoac SysStartTime > SysEndTime
+TEMP_HIST_ZERO_LEN PASS 0 Ban lich su co khoang rong (SysStartTime = SysEndTime) do nhieu UPDATE trong cung 1 giao dich
+TEMP_HIST_DUP_KEY_TIME PASS 0 Trung (MaHangHoa, SysStartTime, SysEndTime) trong lich su - minh chung khong tu gan PK cho history
+CheckCode Status OverlapCount Description
+--------- ------ ------------ -----------
+TEMP_INTERVAL_OVERLAP PASS 0 Cac phien ban thoi gian (co do dai > 0) bi chong lap cung MaHangHoa
