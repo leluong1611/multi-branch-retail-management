@@ -1,0 +1,33 @@
+﻿CheckCode Severity CheckName IssueCount Expected
+--------- -------- --------- ---------- --------
+INFO_CN_DUP_TEN INFO Ten chi nhanh trung nhau tren CHI_NHANH (rui ro GROUP BY ten nhu Q04) 0 0
+INFO_CTPN_PAIR INFO Cap lap CHI_TIET_PHIEU_NHAP(MaPhieuNhap, MaHangHoa) - khong co UQ 0 Theo doi (cho phep khac gia nhap)
+INFO_HH_MAVACH_DUP INFO MaVach trung nhau (khac NULL) tren HANG_HOA - khong co UQ 0 Theo doi (BR-03 chi rang buoc MaHangHoa)
+INFO_HH_MAVACH_NULL INFO So mat hang co MaVach IS NULL 100 Ghi nhan (seed = 100/100)
+SEM_HD_NV_CN_DIFF INFO HOA_DON.MaChiNhanh khac TAI_KHOAN.MaChiNhanh hien tai (co the do dieu chuyen NV) 0 Theo doi (khong tu ket luan loi)
+BLANK_TEXT PASS Gia tri chuoi rong/khoang trang o cot ten/SDT/ma bat buoc 0 0
+DUP_BDK_BAN PASS Trung lap UX loc BIEN_DONG_KHO(MaChiTietHoaDon) 0 0
+DUP_BDK_CHUYEN PASS Trung lap UX loc BIEN_DONG_KHO(MaChiTietChuyen, LoaiBienDong) 0 0
+DUP_BDK_NHAP PASS Trung lap UX loc BIEN_DONG_KHO(MaChiTietNhap) 0 0
+DUP_BDK_XUAT PASS Trung lap UX loc BIEN_DONG_KHO(MaChiTietXuat) 0 0
+DUP_CLCK_CT PASS Trung lap UQ CHENH_LECH_CHUYEN_KHO(MaChiTietChuyen) 0 0
+DUP_CTCK_PAIR PASS Trung lap UQ ghep CHI_TIET_CHUYEN_KHO(MaPhieuChuyen, MaHangHoa) 0 0
+DUP_CTHD_PAIR PASS Trung lap UQ ghep CHI_TIET_HOA_DON(MaHoaDon, MaHangHoa) 0 0
+DUP_CTPX_PAIR PASS Trung lap UQ ghep CHI_TIET_PHIEU_XUAT(MaPhieuXuat, MaHangHoa) 0 0
+DUP_KH_SDT PASS Trung lap UQ KHACH_HANG(SoDienThoai) 0 0
+DUP_KHO_CN PASS Trung lap UQ KHO_HANG(MaChiNhanh) 0 0
+DUP_LSD_HD PASS Trung lap UQ LICH_SU_DIEM(MaHoaDon) 0 0
+DUP_TK_USER PASS Trung lap UQ TAI_KHOAN(TenDangNhap) 0 0
+DUP_TONKHO_PK PASS Trung lap PK ghep TON_KHO(MaKho, MaHangHoa) 0 0
+DUP_TT_HD PASS Trung lap UQ THANH_TOAN(MaHoaDon) 0 0
+DUP_VT_TEN PASS Trung lap UQ VAI_TRO(TenVaiTro) 0 0
+ORPHAN_SUMMARY PASS Tong so FK phat hien du lieu mo coi (tren 39 FK) 0 0
+SEM_BDK_BAN_MISM PASS BIEN_DONG_KHO(XUAT_BAN) lech kho/hang/so luong so voi CHI_TIET_HOA_DON 0 0
+SEM_BDK_CHUYEN_MISM PASS BIEN_DONG_KHO(CHUYEN) lech kho/hang so voi PHIEU_CHUYEN_KHO 0 0
+SEM_BDK_NHAP_MISM PASS BIEN_DONG_KHO(NHAP_KHO) lech kho/hang/so luong so voi CHI_TIET_PHIEU_NHAP 0 0
+SEM_BDK_XOR_SRC PASS BIEN_DONG_KHO vi pham dung 1 trong 4 nguon chung tu 0 0
+SEM_BDK_XUAT_MISM PASS BIEN_DONG_KHO(XUAT_KHO) lech kho/hang/so luong so voi CHI_TIET_PHIEU_XUAT 0 0
+SEM_CLCK_MATH PASS CHENH_LECH_CHUYEN_KHO lech toan hoc: SoLuongKiemDem + SoLuongThatThoat <> SoLuongThucGui (DA_XU_LY) 0 0
+SEM_CN_NO_KHO PASS Chi nhanh chua co KHO_HANG (DB cho phep 0..1; CBR-02 ky vong 1..1) 0 0
+SEM_LSD_KH_MISM PASS LICH_SU_DIEM sai khach hang, sai trang thai HD hoac sai cong thuc diem (10.000 = 1) 0 0
+SEM_TK_ROLE_CN PASS TAI_KHOAN sai quy tac MaChiNhanh theo vai tro (VT01/02 NULL; VT03-05 NOT NULL) 0 0

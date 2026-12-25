@@ -1,0 +1,14 @@
+﻿CaseId CaseName Expected Actual Status
+------ -------- -------- ------ ------
+EC-01 CK_DANHMUC_CHA cho phep chu trinh 2 cap; CTE phat hien duoc Cycles >= 2 Cycles = 2 PASS
+EC-02 DANH_MUC tu tro chinh no phai bi chan (547) Error 547 Error 547 PASS
+EC-03 Phat hien FK disabled/untrusted va du lieu mo coi KHO_HANG untrusted=1, orph=1 untrusted=1, orph=1 PASS
+EC-04 CHI_NHANH khong co KHO_HANG hop le o DDL (1-0..1) noKho = 1 noKho = 1 PASS
+EC-05 VT05 voi MaChiNhanh NULL lot qua DDL (can sp_WebLuuDanhSach) badRole = 1 badRole = 1 PASS
+EC-06 Chuoi khoang trang tren CHI_NHANH lot qua DDL blankCnt = 1 blankCnt = 1 PASS
+EC-07 THANH_TOAN = 0 & NULL phuong thuc hop le (doi chieu BR-26 vs CBR-18) zeroPay = 1 zeroPay = 1 PASS
+EC-08 CHI_TIET_PHIEU_NHAP cho phep 2 dong cung hang khac gia nhap dupLines = 2 dupLines = 2 PASS
+EC-09 2 UPDATE cung giao dich tren HANG_HOA tao history khoang rong (SysStart=SysEnd) hist>=2, zeroLen>=1 hist=2, zeroLen=1 PASS
+CheckCode Status DanhMucRows HangHoaRows HistoryRows
+--------- ------ ----------- ----------- -----------
+POST_CHECK_CLEAN PASS 10 100 0
